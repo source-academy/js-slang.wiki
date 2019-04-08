@@ -1,5 +1,7 @@
 # A Journey through the Development of the Transpiler
 
+A shortened version with just code explanations might be in the works.
+
 Read this to find out what worked and what failed during the process of development. Of course, stuff that failed might just mean I didn't put more thought into how to get it to work, so don't let it deter you from exploring paths I say didn't work. Similarly, you can try figuring out how to break stuff with the methods I say do work, and the maintainers of this repository will hopefully fix it.
 
 I hope this page helps anyone who reads my code to understand what I'm trying to accomplish more clearly, and also for those out there who want a 'cleaner' subset of JavaScript.
