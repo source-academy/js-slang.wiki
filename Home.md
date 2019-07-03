@@ -3,7 +3,7 @@ Welcome to the js-slang wiki!
 Documentation:
 [Transpiler](transpiler)
 
-The language documentation is generated in folder `doc` and deployed here: [Source §x](https://sicp.comp.nus.edu.sg/source/)
+The language documentation is generated in folder `doc` and deployed here: [Source §x](https://sicp.comp.nus.edu.sg/source/).
 
 Please edit this wiki and add information about how stuff around here works, for the benefit of its future maintainers.
 
