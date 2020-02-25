@@ -4,7 +4,7 @@ This page serves as a repository for preliminary specification of a virtual mach
 
 Let's have a few bytes in the beginning to indicate what kind of byte code it is, similar to the JVM, as well as a version number:
 
-* Something similar to JVM's 0xCAFEBABE
+* Something similar to JVM's 0x505ACADE
 * Version number: 2 bytes for minor, 2 bytes for major
 * Constant pool count
 * Constant pool
