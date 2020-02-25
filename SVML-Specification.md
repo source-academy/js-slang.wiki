@@ -12,6 +12,6 @@ Let's have a few bytes in the beginning to indicate what kind of byte code it is
 
 See here for comparison: https://en.wikipedia.org/wiki/Java_class_file
 
-## [Instruction set](Instruction set)
+## [Instruction set](instructionset)
 
 ...
