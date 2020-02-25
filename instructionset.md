@@ -1,0 +1,28 @@
+# SVMB Instruction Set
+
+Each instruction consists of one byte representing the instruction itself, possibly followed by more bytes that contain data.
+
+## Misc instructions
+
+* `start`
+* `done`
+
+## Arithmetic operators
+
+We have the following number types: g (generic, meant to be boxed), d (double), i (integer, size?)
+
+Examples:
+
+* `ggplus`: take two generic values from the operand stack, try to add them and push the generic result on the operand stack
+* `ddplus`: take two double values from the operand stack, add them and push the double result back onto the operand stack
+
+## Jumps
+
+* `jof` (relative or absolute addressing?)
+* `goto` (relative or absolute addressing?)
+
+## Functions
+
+* `ldf`
+* `invoke`
+* `invokeprimitive`
