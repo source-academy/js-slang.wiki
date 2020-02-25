@@ -1,4 +1,4 @@
-# SVMB Instruction Set
+# SVML Instruction Set
 
 Each instruction consists of one byte representing the instruction itself, possibly followed by more bytes that contain data.
 
