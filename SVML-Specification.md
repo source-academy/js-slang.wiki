@@ -8,7 +8,7 @@ The assembly code consists of an array of arrays. Each element array represents 
 
 Header:
 
-* Something similar to JVM's 0x5005ACAD
+* Magic word: 0x5005ACAD
 * Version number: 2 bytes for minor, 2 bytes for major
 * Constant pool count
 * Constant pool
@@ -20,4 +20,11 @@ See here for comparison: https://en.wikipedia.org/wiki/Java_class_file
 
 ## [Instruction set](SVML_Instruction_Set)
 
-...
+(click on the link)
+
+## Constant pool
+
+Each constant pool entry has:
+* 1 byte: Type of constant pool entry
+* 2 bytes: Length of constant pool entry in bytes (including 1 + 2)
+* remaining bytes: data of constant pool entry (for example the string, in unicode)
