@@ -1,14 +1,20 @@
 This page serves as a repository for preliminary specification of a virtual machine code (byte code) format for Virtual Machine implementations of Source.
 
-# Overall format
+# Assembly code format
 
-Let's have a few bytes in the beginning to indicate what kind of byte code it is, similar to the JVM, as well as a version number:
+The assembly code consists of an array of arrays. Each element array represents one instruction. Each instruction has the opcode in position 0, followed by the arguments, which might include numbers, boolean values or strings, depending on the instruction.
 
-* Something similar to JVM's 0x505ACADE
+# Bytecode format
+
+Header:
+
+* Something similar to JVM's 0x5005ACAD
 * Version number: 2 bytes for minor, 2 bytes for major
 * Constant pool count
 * Constant pool
 * code
+
+The code is a sequence of bytes, with segments of length 1 to 3 representing individual instructions. The first byte is the opcode, and the following bytes are the arguments.
 
 See here for comparison: https://en.wikipedia.org/wiki/Java_class_file
 
