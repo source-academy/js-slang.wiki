@@ -21,7 +21,7 @@ represented in the instruction mnemonic by a letter:
 
 Format: `opcode <operand1: type> <operand2: type>` (N bytes)
 
-The byte count is omitted for instructions with no operands. They are 1 byte long.
+The binary format byte count is omitted for instructions with no operands. They are 1 byte long.
 
 Stack before: ..., `value1: type`, `value2: type` &#9632;
 Stack after: ..., `value3: type` &#9632;
