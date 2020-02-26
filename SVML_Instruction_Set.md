@@ -1,4 +1,4 @@
-Each instruction consists of one byte representing the instruction itself, possibly followed by more bytes that contain data, called __arguments__ below. The assembler code is a string, and assembly instructions are pairs whose head is the assembly code and whose tail is the list of arguments. Example: `list(`ldf`, 45, 88)` represents an `ldf` instruction whose arguments are 45 and 88.
+Each instruction consists of one byte representing the instruction itself, possibly followed by more bytes that contain data, called __arguments__ below. The assembler code is a string, and assembly instructions are pairs whose head is the assembly code and whose tail is the list of arguments. Example: `list("ldf", 45, 88)` represents an `ldf` instruction whose arguments are 45 and 88.
 
 ## Misc instructions
 
