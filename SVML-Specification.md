@@ -1,10 +1,10 @@
 This page serves as a repository for preliminary specification of a virtual machine code (byte code) format for Virtual Machine implementations of Source.
 
-# Assembly code format
+## Assembly code format
 
 The assembly code consists of an array of arrays. Each element array represents one instruction. Each instruction has the opcode in position 0, followed by the arguments, which might include numbers, boolean values or strings, depending on the instruction.
 
-# Bytecode format
+## Bytecode format
 
 Header:
 
@@ -18,6 +18,6 @@ The code is a sequence of bytes, with segments of length 1 to 3 representing ind
 
 See here for comparison: https://en.wikipedia.org/wiki/Java_class_file
 
-## [Instruction set](instructionset)
+## [Instruction set](Instruction_Set)
 
 ...
