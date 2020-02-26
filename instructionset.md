@@ -4,8 +4,10 @@ Each instruction consists of one byte representing the instruction itself, possi
 
 ## Misc instructions
 
-* `start`
-* `done`
+| Assembler code | byte      | Arguments  |
+| -------------  | --------- | ---------- |
+| `start`        | `00`      | none       |
+| `done`         | `FF`      | none       |
 
 ## Arithmetic operators
 
