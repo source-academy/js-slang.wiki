@@ -1,28 +1,1148 @@
-Each instruction consists of one byte representing the instruction itself, possibly followed by more bytes that contain data, called __arguments__ below. The assembler code is a string, and assembly instructions are pairs whose head is the assembly code and whose tail is the list of arguments. Example: `list("ldf", 45, 88)` represents an `ldf` instruction whose arguments are 45 and 88.
+# Source VM instruction set
 
-## Misc instructions
+## Mnemonic conventions
 
-| Assembly code | byte      | Arguments  |
-| -------------  | --------- | ---------- |
-| `start`        | `00`      | none       |
-| `done`         | `FF`      | none       |
+For instructions that operate on values, the type of the operand(s) is
+represented in the instruction mnemonic by a letter:
 
-## Arithmetic operators
+* `u` undefined
+* `n` null
+* `b` boolean
+* `i` integer
+* `f` number (float)
+* `s` string
+* `a` array
+* `c` function
+* `g` boxed value
 
-We have the following number types: g (generic, meant to be boxed), d (double), i (integer, size?)
+## Instruction entry format
 
-Examples:
+### `mnemonic`: instruction name
 
-* `ggplus`: take two generic values from the operand stack, try to add them and push the generic result on the operand stack
-* `ddplus`: take two double values from the operand stack, add them and push the double result back onto the operand stack
+Format: `opcode <operand1: type> <operand2: type>` (N bytes)
 
-## Jumps
+The byte count is omitted for instructions with no operands. They are 1 byte long.
 
-* `jof` (relative or absolute addressing?)
-* `goto` (relative or absolute addressing?)
+Stack before: ..., `value1: type`, `value2: type` &#9632;
+Stack after: ..., `value3: type` &#9632;
 
-## Functions
+&#9632; represents the top of the stack.
 
-* `ldf`
-* `invoke`
-* `invokeprimitive` (will we need this?)
+The rest of the entry details what the opcode does, and any possible faults.
+
+## Instructions
+
+### `nop`: no-op
+
+Format: `0x00`
+
+Does not modify the stack.
+
+Does nothing.
+
+### `ldc.i`: load constant integer
+
+Format: `0x01 <value: u32>` (5 bytes)
+
+Stack before: ... &#9632;
+
+Stack after: ..., `<value>: integer` &#9632;
+
+Pushes an integer with value equal to `<value>` onto the stack.
+
+### `lbc.i`: load boxed constant integer
+
+Format: `0x02 <value: u32>` (5 bytes)
+
+Stack before: ... &#9632;
+
+Stack after: ..., `<value>: boxed (integer)` &#9632;
+
+Pushes a boxed integer with value equal to `<value>` onto the stack.
+
+### `ldc.f`: load constant number
+
+Format: `0x03 <number: f32 | f64>` (5 or 9 bytes)
+
+Stack before: ... &#9632;
+
+Stack after: ..., `<number>: number` &#9632;
+
+Pushes a number with value equal to `<number>` onto the stack.
+
+Note that the width of the floating-point operand is set by a flag in the binary header.
+
+### `lbc.f`: load boxed constant number
+
+Format: `0x04 <number: f32>` (5 or 9 bytes)
+
+Stack before: ... &#9632;
+
+Stack after: ..., `<number>: boxed (number)` &#9632;
+
+Pushes a boxed number with value equal to `<number>` onto the stack.
+
+Note that the width of the floating-point operand is set by a flag in the binary header.
+
+### `ldc.b.0`: load constant false
+
+Format: `0x05`
+
+Stack before: ... &#9632;
+
+Stack after: ..., `false: boolean` &#9632;
+
+Pushes the boolean `false` onto the stack.
+
+### `ldc.b.1`: load constant true
+
+Format: `0x06`
+
+Stack before: ... &#9632;
+
+Stack after: ..., `true: boolean` &#9632;
+
+Pushes the boolean `true` onto the stack.
+
+### `lbc.b.0`: load boxed constant false
+
+Format: `0x07`
+
+Stack before: ... &#9632;
+
+Stack after: ..., `false: boxed (boolean)` &#9632;
+
+Pushes a boxed boolean `false` onto the stack.
+
+### `lbc.b.1`: load boxed constant true
+
+Format: `0x08`
+
+Stack before: ... &#9632;
+
+Stack after: ..., `true: boxed (boolean)` &#9632;
+
+Pushes a boxed boolean `true` onto the stack.
+
+### `ldc.u`: load constant undefined
+
+Format: `0x09`
+
+Stack before: ... &#9632;
+
+Stack after: ..., `undefined: undefined` &#9632;
+
+Pushes `undefined` onto the stack.
+
+### `lbc.u`: load boxed constant undefined
+
+Format: `0x0A`
+
+Stack before: ... &#9632;
+
+Stack after: ..., `undefined: boxed (undefined)` &#9632;
+
+Pushes a boxed `undefined` onto the stack.
+
+### `ldc.n`: load constant null
+
+Format: `0x0B`
+
+Stack before: ... &#9632;
+
+Stack after: ..., `null: null` &#9632;
+
+Pushes `null` onto the stack.
+
+### `lbc.n`: load boxed constant null
+
+Format: `0x0C`
+
+Stack before: ... &#9632;
+
+Stack after: ..., `null: boxed (null)` &#9632;
+
+Pushes a boxed `null` onto the stack.
+
+### `ldc.s`: load constant string
+
+Format: `0x0D <address>` (5 bytes)
+
+Stack before: ... &#9632;
+
+Stack after: ..., `<string>: boxed (string)` &#9632;
+
+Pushes the string at the given address onto the stack.
+
+The string at the given address should be null-terminated.
+
+### `pop`: pop from stack
+
+Format: `0x0E`
+
+Pops the topmost value off the stack.
+
+### `add.g`: add boxed values
+
+Format: `0x0F`
+
+Stack before: ..., `<a>: boxed`, `<b>: boxed` &#9632;
+
+Stack after: ..., `<c>: boxed` &#9632;
+
+Pops `<a>` and `<b>` off the stack.
+
+If `<a>` and `<b>` are not boxed values, behaviour is undefined.
+
+If `<a>` and `<b>` are strings, pushes their concatenation `<c> = <a> + <b>` onto the stack.
+
+If `<a>` and `<b>` are numbers, pushes their sum `<c> = <a> + <b>` onto the stack.
+
+Otherwise, a fault occurs.
+
+### `add.f`: add numbers
+
+Format: `0x10`
+
+Stack before: ..., `<a>: number`, `<b>: number` &#9632;
+
+Stack after: ..., `<c>: number` &#9632;
+
+Pops `<a>` and `<b>` off the stack, then pushes their sum `<c> = <a> + <b>` onto the stack.
+
+If `<a>` and `<b>` are not numbers, behaviour is undefined.
+
+### `sub.g`: subtract boxed values
+
+Format: `0x11`
+
+Stack before: ..., `<a>: boxed`, `<b>: boxed` &#9632;
+
+Stack after: ..., `<c>: boxed` &#9632;
+
+Pops `<a>` and `<b>` off the stack.
+
+If `<a>` and `<b>` are not boxed values, behaviour is undefined.
+
+If `<a>` and `<b>` are numbers, pushes their difference `<c> = <a> - <b>` onto the stack.
+
+Otherwise, a fault occurs.
+
+### `sub.f`: subtract numbers
+
+Format: `0x12`
+
+Stack before: ..., `<a>: number`, `<b>: number` &#9632;
+
+Stack after: ..., `<c>: number` &#9632;
+
+Pops `<a>` and `<b>` off the stack, then pushes their difference `<c> = <a> - <b>` onto the stack.
+
+If `<a>` and `<b>` are not numbers, behaviour is undefined.
+
+### `mul.g`: multiply boxed values
+
+Format: `0x13`
+
+Stack before: ..., `<a>: boxed`, `<b>: boxed` &#9632;
+
+Stack after: ..., `<c>: boxed` &#9632;
+
+Pops `<a>` and `<b>` off the stack.
+
+If `<a>` and `<b>` are not boxed values, behaviour is undefined.
+
+If `<a>` and `<b>` are numbers, pushes their product `<c> = <a> * <b>` onto the stack.
+
+Otherwise, a fault occurs.
+
+### `mul.f`: multiply numbers
+
+Format: `0x14`
+
+Stack before: ..., `<a>: number`, `<b>: number` &#9632;
+
+Stack after: ..., `<c>: number` &#9632;
+
+Pops `<a>` and `<b>` off the stack, then pushes their product `<c> = <a> * <b>` onto the stack.
+
+If `<a>` and `<b>` are not numbers, behaviour is undefined.
+
+### `div.g`: divide boxed values
+
+Format: `0x15`
+
+Stack before: ..., `<a>: boxed`, `<b>: boxed` &#9632;
+
+Stack after: ..., `<c>: boxed` &#9632;
+
+Pops `<a>` and `<b>` off the stack.
+
+If `<a>` and `<b>` are not boxed values, behaviour is undefined.
+
+If `<a>` and `<b>` are numbers, pushes their quotient `<c> = <a> / <b>` onto the stack.
+
+Otherwise, a fault occurs.
+
+### `div.f`: divide numbers
+
+Format: `0x16`
+
+Stack before: ..., `<a>: number`, `<b>: number` &#9632;
+
+Stack after: ..., `<c>: number` &#9632;
+
+Pops `<a>` and `<b>` off the stack, then pushes their quotient `<c> = <a> / <b>` onto the stack.
+
+If `<a>` and `<b>` are not numbers, behaviour is undefined.
+
+### `mod.g`: modulo boxed values
+
+Format: `0x17`
+
+Stack before: ..., `<a>: boxed`, `<b>: boxed` &#9632;
+
+Stack after: ..., `<c>: boxed` &#9632;
+
+Pops `<a>` and `<b>` off the stack.
+
+If `<a>` and `<b>` are not boxed values, behaviour is undefined.
+
+If `<a>` and `<b>` are numbers, pushes `<c> = <a> % <b>` onto the stack.
+
+Otherwise, a fault occurs.
+
+### `mod.f`: modulo numbers
+
+Format: `0x18`
+
+Stack before: ..., `<a>: number`, `<b>: number` &#9632;
+
+Stack after: ..., `<c>: number` &#9632;
+
+Pops `<a>` and `<b>` off the stack, then pushes `<c> = <a> % <b>` onto the stack.
+
+If `<a>` and `<b>` are not numbers, behaviour is undefined.
+
+### `not.g`: negate boxed value
+
+Format: `0x19`
+
+Stack before: ..., `<a>: boxed` &#9632;
+
+Stack after: ..., `<b>: boxed` &#9632;
+
+Pops `<a>` off the stack.
+
+If `<a>` is a boolean, pushes its negation `<b>` onto the stack.
+
+Otherwise, a fault occurs.
+
+### `not.b`: negate boolean
+
+Format: `0x1A`
+
+Stack before: ..., `<a>: boolean` &#9632;
+
+Stack after: ..., `<b>: boolean` &#9632;
+
+Pops `<a>` off the stack, then pushes its negation `<b>` onto the stack.
+
+If `<a>` is not a boolean, behaviour is undefined.
+
+### `lt.g`: less than, boxed operands
+
+Format: `0x1B`
+
+Stack before: ..., `<a>: boxed`, `<b>: boxed` &#9632;
+
+Stack after: ..., `<c>: boolean` &#9632;
+
+Pops `<a>` and `<b>` off the stack.
+
+If `<a>` and `<b>` are not boxed values, behaviour is undefined.
+
+If `<a>` and `<b>` are both strings or both numbers, pushes `<c> = <a> < <b>`,
+with the obvious meaning if both operands are numbers, and comparing the
+operands by lexicographical order if they are strings.
+
+Otherwise, a fault occurs.
+
+### `lt.f`: less than, number operands
+
+Format: `0x1C`
+
+Stack before: ..., `<a>: number`, `<b>: number` &#9632;
+
+Stack after: ..., `<c>: boolean` &#9632;
+
+Pops `<a>` and `<b>` off the stack, then pushes `<c> = <a> < <b>` onto the
+stack.
+
+If `<a>` and `<b>` are not numbers, behaviour is undefined.
+
+### `gt.g`: greater than, boxed operands
+
+Format: `0x1D`
+
+Stack before: ..., `<a>: boxed`, `<b>: boxed` &#9632;
+
+Stack after: ..., `<c>: boolean` &#9632;
+
+Pops `<a>` and `<b>` off the stack.
+
+If `<a>` and `<b>` are not boxed values, behaviour is undefined.
+
+If `<a>` and `<b>` are both strings or both numbers, pushes `<c> = <a> > <b>`,
+with the obvious meaning if both operands are numbers, and comparing the
+operands by lexicographical order if they are strings.
+
+Otherwise, a fault occurs.
+
+### `gt.f`: greater than, number operands
+
+Format: `0x1E`
+
+Stack before: ..., `<a>: number`, `<b>: number` &#9632;
+
+Stack after: ..., `<c>: boolean` &#9632;
+
+Pops `<a>` and `<b>` off the stack, then pushes `<c> = <a> > <b>` onto the
+stack.
+
+If `<a>` and `<b>` are not numbers, behaviour is undefined.
+
+### `le.g`: less than or equal to, boxed operands
+
+Format: `0x1F`
+
+Stack before: ..., `<a>: boxed`, `<b>: boxed` &#9632;
+
+Stack after: ..., `<c>: boolean` &#9632;
+
+Pops `<a>` and `<b>` off the stack.
+
+If `<a>` and `<b>` are not boxed values, behaviour is undefined.
+
+If `<a>` and `<b>` are both strings or both numbers, pushes `<c> = <a> <= <b>`,
+with the obvious meaning if both operands are numbers, and comparing the
+operands by lexicographical order if they are strings.
+
+Otherwise, a fault occurs.
+
+### `le.f`: less than or equal to, number operands
+
+Format: `0x20`
+
+Stack before: ..., `<a>: number`, `<b>: number` &#9632;
+
+Stack after: ..., `<c>: boolean` &#9632;
+
+Pops `<a>` and `<b>` off the stack, then pushes `<c> = <a> <= <b>` onto the
+stack.
+
+If `<a>` and `<b>` are not numbers, behaviour is undefined.
+
+### `ge.g`: greater than or equal to, boxed operands
+
+Format: `0x21`
+
+Stack before: ..., `<a>: boxed`, `<b>: boxed` &#9632;
+
+Stack after: ..., `<c>: boolean` &#9632;
+
+Pops `<a>` and `<b>` off the stack.
+
+If `<a>` and `<b>` are not boxed values, behaviour is undefined.
+
+If `<a>` and `<b>` are both strings or both numbers, pushes `<c> = <a> >= <b>`,
+with the obvious meaning if both operands are numbers, and comparing the
+operands by lexicographical order if they are strings.
+
+Otherwise, a fault occurs.
+
+### `ge.f`: greater than or equal to, number operands
+
+Format: `0x22`
+
+Stack before: ..., `<a>: number`, `<b>: number` &#9632;
+
+Stack after: ..., `<c>: boolean` &#9632;
+
+Pops `<a>` and `<b>` off the stack, then pushes `<c> = <a> >= <b>` onto the
+stack.
+
+If `<a>` and `<b>` are not numbers, behaviour is undefined.
+
+### `eq.g`: equal, boxed operands
+
+Format: `0x23`
+
+Stack before: ..., `<a>: boxed`, `<b>: boxed` &#9632;
+
+Stack after: ..., `<c>: boolean` &#9632;
+
+Pops `<a>` and `<b>` off the stack.
+
+If `<a>` and `<b>` are not boxed values, behaviour is undefined.
+
+If `<a>` and `<b>` are of different types, pushes `false` onto the stack.
+
+If `<a>` and `<b>` are both `undefined` or both `null`, pushes `true` onto the
+stack.
+
+If `<a>` and `<b>` are both booleans, both numbers or both strings, pushes `true`
+onto the stack if they have the same value, otherwise pushes `false` onto the
+stack.
+
+If `<a>` and `<b>` are both functions or both arrays, pushes `true` onto the stack
+if they are referentially equal i.e. they refer to the exact same array or
+function object, otherwise pushes `false` onto the stack.
+
+The above cases are exhaustive.
+
+### `eq.f`: equal, number operands
+
+Format: `0x24`
+
+Stack before: ..., `<a>: number`, `<b>: number` &#9632;
+
+Stack after: ..., `<c>: boolean` &#9632;
+
+Pops `<a>` and `<b>` off the stack, then pushes `<c> = <a> == <b>` onto the
+stack.
+
+If `<a>` and `<b>` are not numbers, behaviour is undefined.
+
+### `eq.b`: equal, boolean operands
+
+Format: `0x25`
+
+Stack before: ..., `<a>: boolean`, `<b>: boolean` &#9632;
+
+Stack after: ..., `<c>: boolean` &#9632;
+
+Pops `<a>` and `<b>` off the stack, then pushes `<c> = <a> == <b>` onto the
+stack.
+
+If `<a>` and `<b>` are not booleans, behaviour is undefined.
+
+### `new.c`: create function
+
+Format: `0x26 <address>` (5 bytes)
+
+Stack before: ... &#9632;
+
+Stack after: ..., `<c>: function` &#9632;
+
+Pushes a new function object `<c>` onto the stack referring to the function at
+the given address.
+
+### `new.a`: create array
+
+Format: `0x27`
+
+Stack before: ... &#9632;
+
+Stack after: ..., `<a>: array` &#9632;
+
+Pushes a new empty array onto the stack.
+
+### `ldl.g`: load boxed value from current environment
+
+Format: `0x28 <index: u8>` (2 bytes)
+
+Stack before: ... &#9632;
+
+Stack after: ..., `<a>: boxed` &#9632;
+
+Pushes the value `<a>` at index `index` in the current environment onto the stack.
+
+If the value at index `index` in the current environment is not a boxed value,
+behaviour is undefined.
+
+### `ldl.f`: load number from current environment
+
+Format: `0x29 <index: u8>` (2 bytes)
+
+Stack before: ... &#9632;
+
+Stack after: ..., `<a>: number` &#9632;
+
+Pushes the value `<a>` at index `index` in the current environment onto the stack.
+
+If the value at index `index` in the current environment is not a number,
+behaviour is undefined.
+
+### `ldl.b`: load boolean from current environment
+
+Format: `0x2A <index: u8>` (2 bytes)
+
+Stack before: ... &#9632;
+
+Stack after: ..., `<a>: boolean` &#9632;
+
+Pushes the value `<a>` at index `index` in the current environment onto the stack.
+
+If the value at index `index` in the current environment is not a boolean,
+behaviour is undefined.
+
+### `stl.g`: store boxed value into current environment
+
+Format: `0x2B <index: u8>` (2 bytes)
+
+Stack before: ..., `<a>: boxed` &#9632;
+
+Stack after: ... &#9632;
+
+Pops `<a>` off the stack and stores it in index `index` in the current
+environment.
+
+If `<a>` is not a boxed value, behaviour is undefined.
+
+### `stl.b`: store boolean into current environment
+
+Format: `0x2C <index: u8>` (2 bytes)
+
+Stack before: ..., `<a>: boolean` &#9632;
+
+Stack after: ... &#9632;
+
+Pops `<a>` off the stack and stores it in index `index` in the current
+environment.
+
+If `<a>` is not a boolean, behaviour is undefined.
+
+### `stl.f`: store number into current environment
+
+Format: `0x2D <index: u8>` (2 bytes)
+
+Stack before: ..., `<a>: number` &#9632;
+
+Stack after: ... &#9632;
+
+Pops `<a>` off the stack and stores it in index `index` in the current
+environment.
+
+If `<a>` is not a number, behaviour is undefined.
+
+### `ldp.g`: load boxed value from (parent) environment
+
+Format: `0x2E <index: u8> <envindex: u8>` (3 bytes)
+
+Stack before: ... &#9632;
+
+Stack after: ..., `<a>: boxed` &#9632;
+
+Pushes the value at index `index` in the `envindex`th parent of the current
+environment onto the stack. If `envindex` is `0`, this is equivalent to
+`ldl.g`.
+
+If the value is not a boxed value, behaviour is undefined.
+
+### `ldp.f`: load number from (parent) environment
+
+Format: `0x2F <index: u8> <envindex: u8>` (3 bytes)
+
+Stack before: ... &#9632;
+
+Stack after: ..., `<a>: number` &#9632;
+
+Pushes the value at index `index` in the `envindex`th parent of the current
+environment onto the stack. If `envindex` is `0`, this is equivalent to
+`ldl.f`.
+
+If the value is not a number, behaviour is undefined.
+
+### `ldp.b`: load boolean from (parent) environment
+
+Format: `0x30 <index: u8> <envindex: u8>` (3 bytes)
+
+Stack before: ... &#9632;
+
+Stack after: ..., `<a>: boolean` &#9632;
+
+Pushes the value at index `index` in the `envindex`th parent of the current
+environment onto the stack. If `envindex` is `0`, this is equivalent to
+`ldl.f`.
+
+If the value is not a boolean, behaviour is undefined.
+
+### `stp.g`: store boxed value into (parent) environment
+
+Format: `0x31 <index: u8>` (2 bytes)
+
+Stack before: ..., `<a>: boxed` &#9632;
+
+Stack after: ... &#9632;
+
+Pops `<a>` off the stack, and stores `<a>` into index `index` in the
+`envindex`th parent of the current environment.
+
+If `<a>` is not a boxed value, behaviour is undefined.
+
+### `stp.b`: store boolean into (parent) environment
+
+Format: `0x32 <index: u8>` (2 bytes)
+
+Stack before: ..., `<a>: boolean` &#9632;
+
+Stack after: ... &#9632;
+
+Pops `<a>` off the stack, and stores `<a>` into index `index` in the
+`envindex`th parent of the current environment.
+
+If `<a>` is not a boolean, behaviour is undefined.
+
+### `stp.f`: store number into (parent) environment
+
+Format: `0x33 <index: u8>` (2 bytes)
+
+Stack before: ..., `<a>: number` &#9632;
+
+Stack after: ... &#9632;
+
+Pops `<a>` off the stack, and stores `<a>` into index `index` in the
+`envindex`th parent of the current environment.
+
+If `<a>` is not a number, behaviour is undefined.
+
+### `lda.g`: load boxed value from array
+
+Format: `0x34`
+
+Stack before: ..., `<array>: array`, `<index>: number` &#9632;
+
+Stack after: ..., `<value>: boxed` &#9632;
+
+Pops `index` and `array` off the stack.
+
+If `index` is a non-negative integer, pushes the value at index `index` in
+`array` onto the stack.
+
+Otherwise, a fault occurs.
+
+Behaviour is undefined if the value at index `index` in array is not a boxed
+value.
+
+### `lda.b`: load boolean from array
+
+Format: `0x35`
+
+Stack before: ..., `<array>: array`, `<index>: number` &#9632;
+
+Stack after: ..., `<value>: boolean` &#9632;
+
+Pops `index` and `array` off the stack.
+
+If `index` is a non-negative integer, pushes the value at index `index` in
+`array` onto the stack.
+
+Otherwise, a fault occurs.
+
+Behaviour is undefined if the value at index `index` in array is not a boolean.
+
+### `lda.f`: load number from array
+
+Format: `0x36`
+
+Stack before: ..., `<array>: array`, `<index>: number` &#9632;
+
+Stack after: ..., `<value>: number` &#9632;
+
+Pops `index` and `array` off the stack.
+
+If `index` is a non-negative integer, pushes the value at index `index` in
+`array` onto the stack.
+
+Otherwise, a fault occurs.
+
+Behaviour is undefined if the value at index `index` in array is not a number.
+
+### `sta.g`: store boxed value into array
+
+Format: `0x37`
+
+Stack before: ..., `<array>: array`, `<index>: number`, `<value>: boxed value` &#9632;
+
+Stack after: ... &#9632;
+
+Pops `value`, `index` and `array` off the stack.
+
+If `index` is a non-negative integer, stores `value` into index `index` in
+`array`.
+
+Otherwise, a fault occurs.
+
+Behaviour is undefined if `value` is not a boxed value.
+
+### `sta.b`: store boolean into array
+
+Format: `0x38`
+
+Stack before: ..., `<array>: array`, `<index>: number`, `<value>: boolean` &#9632;
+
+Stack after: ... &#9632;
+
+Pops `value`, `index` and `array` off the stack.
+
+If `index` is a non-negative integer, stores `value` into index `index` in
+`array`.
+
+Otherwise, a fault occurs.
+
+Behaviour is undefined if `value` is not a boolean.
+
+### `sta.f`: store number into array
+
+Format: `0x39`
+
+Stack before: ..., `<array>: array`, `<index>: number`, `<value>: number` &#9632;
+
+Stack after: ... &#9632;
+
+Pops `value`, `index` and `array` off the stack.
+
+If `index` is a non-negative integer, stores `value` into index `index` in
+`array`.
+
+Otherwise, a fault occurs.
+
+Behaviour is undefined if `value` is not a number.
+
+### `br.t`: branch if true
+
+Format: `0x3A <offset>`
+
+Stack before: ..., `<condition>: boolean` &#9632;
+
+Stack after: ... &#9632;
+
+Pops `condition` off the stack.
+
+If `condition` is a boolean and is true, skips `offset` bytes starting from
+after the current instruction. That is, `br.t 0` is a no-op.
+
+Note that `offset` can be negative.
+
+If `condition` is a boolean and is false, does nothing.
+
+Otherwise, a fault occurs.
+
+### `br`: branch
+
+Format: `0x3B <offset>`
+
+Does not modify the stack.
+
+Skips `offset` bytes starting from after the current instruction. That is, `br
+0` is a no-op.
+
+Note that `offset` can be negative.
+
+### `jmp`: jump
+
+Format: `0x3C <address>`
+
+Jumps to `address`. Note: the current environment and stack are unchanged.
+
+### `call`: call function
+
+Format: `0x3D`
+
+Stack before: ..., `<a1>`, `<a2>`, ..., `<aN>`, `<f>: function` &#9632;
+
+Stack after: ..., `<r>` &#9632;
+
+Pops the function to be called, followed by the arguments to be passed to the
+function off the stack in reverse order. That is, pop the function, then last
+argument, followed by the second last, and so on, until the first argument.
+
+Calls the function, and then pushes the return value of the function onto the
+stack.
+
+The number and type of arguments to be popped, and the type of the return
+value, is determined by the function object, as specified in the function
+header referred to by the function object.
+
+Behaviour is undefined if arguments on the stack are of different types
+compared to the types specified in the function header.
+
+### `call.t`: tail call function
+
+Format: `0x3E`
+
+Stack before: ..., `<a1>`, `<a2>`, ..., `<aN>`, `<f>: function` &#9632;
+
+Stack after: (the stack is destroyed)
+
+Pops the function to be called, followed by the arguments to be passed to the
+function off the stack in reverse order. That is, pop the function, then last
+argument, followed by the second last, and so on, until the first argument.
+
+Calls the function. The return value of the callee function will become the
+return value of the current function, and execution returns to the caller of
+the current function.
+
+The number and type of arguments to be popped, and the type of the return
+value, is determined by the function object, as specified in the function
+header referred to by the function object.
+
+Behaviour is undefined if arguments on the stack are of different types
+compared to the types specified in the function header.
+
+### `call.p`: call primitive function
+
+Format: `0x3F <id: u8> <numargs: u8>` (3 bytes)
+
+Stack before: ..., `<a1>`, `<a2>`, ..., `<aN>` &#9632;
+
+Stack after: ..., `<r>` &#9632;
+
+Pops the arguments to be passed to the function off the stack in reverse order.
+That is, pop the last argument, followed by the second last, and so on, until
+the first argument.
+
+Calls the primitive function with the given `id`, and then pushes the return
+value of the function onto the stack.
+
+The types of the arguments are as specified in the list of primitive functions.
+
+Behaviour is undefined if arguments on the stack are of different types
+compared to the specified types.
+
+### `call.t.p`: tail call primitive function
+
+Format: `0x40 <id: u8> <numargs: u8>` (3 bytes)
+
+Stack before: ..., `<a1>`, `<a2>`, ..., `<aN>` &#9632;
+
+Stack after: (the stack is destroyed)
+
+Pops the arguments to be passed to the function off the stack in reverse order.
+That is, pop the last argument, followed by the second last, and so on, until
+the first argument.
+
+Calls the primitive function with the given `id`. The return value of the
+primitive function will become the return value of the current function, and
+execution returns to the caller of the current function.
+
+The types of the arguments are as specified in the list of primitive functions.
+
+Behaviour is undefined if arguments on the stack are of different types
+compared to the specified types.
+
+### `call.v`: call VM-internal function/native function
+
+Format: `0x41 <id: u8> <numargs: u8>`
+
+Stack before: ..., `<a1>`, `<a2>`, ..., `<aN>` &#9632;
+
+Stack after: ..., `<r>` &#9632;
+
+Pops the arguments to be passed to the function off the stack in reverse order.
+That is, pop the last argument, followed by the second last, and so on, until
+the first argument.
+
+Calls the VM-internal function with the given `id`, and then pushes the return
+value of the function onto the stack.
+
+VM-internal functions are specified by the VM implementation.
+
+Behaviour is undefined if arguments on the stack are of different types
+compared to the specified types.
+
+### `call.t.v`: tail call VM-internal function/native function
+
+Format: `0x42 <id: u8> <numargs: u8>`
+
+Stack before: ..., `<a1>`, `<a2>`, ..., `<aN>` &#9632;
+
+Stack after: (the stack is destroyed)
+
+Pops the arguments to be passed to the function off the stack in reverse order.
+That is, pop the last argument, followed by the second last, and so on, until
+the first argument.
+
+Calls the VM-internal function with the given `id`. The return value of the
+VM-internal function will become the return value of the current function, and
+execution returns to the caller of the current function.
+
+VM-internal functions are specified by the VM implementation.
+
+Behaviour is undefined if arguments on the stack are of different types
+compared to the specified types.
+
+### `ret.g`: return boxed value
+
+Format: `0x43`
+
+Stack before: ..., `<retval>: boxed` &#9632;
+
+Stack after: (the stack is destroyed)
+
+Pops `retval` off the stack. Makes `retval` the return value of the current
+function, and returns execution to the caller of the current function.
+
+A fault occurs if the current function's signature indicates that the type of
+the return value is not a boxed value.
+
+Behaviour is undefined if `retval` is not a boxed value.
+
+### `ret.f`: return number
+
+Format: `0x44`
+
+Stack before: ..., `<retval>: number` &#9632;
+
+Stack after: (the stack is destroyed)
+
+Pops `retval` off the stack. Makes `retval` the return value of the current
+function, and returns execution to the caller of the current function.
+
+A fault occurs if the current function's signature indicates that the type of
+the return value is not a number.
+
+Behaviour is undefined if `retval` is not a number.
+
+### `ret.b`: return boolean
+
+Format: `0x45`
+
+Stack before: ..., `<retval>: boolean` &#9632;
+
+Stack after: (the stack is destroyed)
+
+Pops `retval` off the stack. Makes `retval` the return value of the current
+function, and returns execution to the caller of the current function.
+
+A fault occurs if the current function's signature indicates that the type of
+the return value is not a boolean.
+
+Behaviour is undefined if `retval` is not a boolean.
+
+### `ret.u`: return undefined
+
+Format: `0x46`
+
+Stack before: ... &#9632;
+
+Stack after: (the stack is destroyed)
+
+Makes `undefined` the return value of the current function, and returns
+execution to the caller of the current function.
+
+A fault occurs if the current function's signature indicates that the type of
+the return value is not undefined.
+
+### `ret.n`: return null
+
+Format: `0x47`
+
+Stack before: ... &#9632;
+
+Stack after: (the stack is destroyed)
+
+Makes `null` the return value of the current function, and returns execution to
+the caller of the current function.
+
+A fault occurs if the current function's signature indicates that the type of
+the return value is not undefined.
+
+## Primitive functions
+
+The functions below correspond to the functions defined in the [Source language
+documentation](https://sicp.comp.nus.edu.sg/source/source_4/).
+
+The behaviours of `display` and `error` are implementation-defined.
+
+- 0x00 accumulate
+- 0x01 append
+- 0x02 array_length
+- 0x03 build_list
+- 0x04 build_stream
+- 0x05 display
+- 0x06 draw_data
+- 0x07 enum_list
+- 0x08 enum_stream
+- 0x09 equal
+- 0x0a error
+- 0x0b eval_stream
+- 0x0c filter
+- 0x0d for_each
+- 0x0e head
+- 0x0f integers_from
+- 0x10 is_array
+- 0x11 is_boolean
+- 0x12 is_function
+- 0x13 is_list
+- 0x14 is_null
+- 0x15 is_number
+- 0x16 is_pair
+- 0x17 is_stream
+- 0x18 is_string
+- 0x19 is_undefined
+- 0x1a length
+- 0x1b list
+- 0x1c list_ref
+- 0x1d list_to_stream
+- 0x1e list_to_string
+- 0x1f map
+- 0x20 math_abs
+- 0x21 math_acos
+- 0x22 math_acosh
+- 0x23 math_asin
+- 0x24 math_asinh
+- 0x25 math_atan
+- 0x26 math_atan2
+- 0x27 math_atanh
+- 0x28 math_cbrt
+- 0x29 math_ceil
+- 0x2a math_clz32
+- 0x2b math_cos
+- 0x2c math_cosh
+- 0x2d math_exp
+- 0x2e math_expm1
+- 0x2f math_floor
+- 0x30 math_fround
+- 0x31 math_hypot
+- 0x32 math_imul
+- 0x33 math_log
+- 0x34 math_log1p
+- 0x35 math_log2
+- 0x36 math_log10
+- 0x37 math_max
+- 0x38 math_min
+- 0x39 math_pow
+- 0x3a math_random
+- 0x3b math_round
+- 0x3c math_sign
+- 0x3d math_sin
+- 0x3e math_sinh
+- 0x3f math_sqrt
+- 0x40 math_tan
+- 0x41 math_tanh
+- 0x42 math_trunc
+- 0x43 member
+- 0x44 pair
+- 0x45 parse_int
+- 0x46 remove
+- 0x47 remove_all
+- 0x48 reverse
+- 0x49 runtime
+- 0x4a set_head
+- 0x4b set_tail
+- 0x4c stream
+- 0x4d stream_append
+- 0x4e stream_filter
+- 0x4f stream_for_each
+- 0x50 stream_length
+- 0x51 stream_map
+- 0x52 stream_member
+- 0x53 stream_ref
+- 0x54 stream_remove
+- 0x55 stream_remove_all
+- 0x56 stream_reverse
+- 0x57 stream_tail
+- 0x58 stream_to_list
+- 0x59 tail
