@@ -18,6 +18,6 @@ The code is a sequence of bytes, with segments of length 1 to 3 representing ind
 
 See here for comparison: https://en.wikipedia.org/wiki/Java_class_file
 
-## [Instruction set](Instruction_Set)
+## [Instruction set](SVML_Instruction_Set)
 
 ...
