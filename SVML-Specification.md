@@ -12,9 +12,31 @@ Header:
 * Version number: 2 bytes for minor, 2 bytes for major
 * Constant pool count
 * Constant pool
-* code
+* Code
 
 The code is a sequence of bytes, with segments of length 1 to 3 representing individual instructions. The first byte is the opcode, and the following bytes are the arguments.
+
+- Instructions are byte-aligned.
+- All instruction opcodes are one byte long.
+- All operands are in target device endianness.
+- We use the integer and float type names from Rust to denote operand types in instruction entries.
+  - E.g. `u8` refers to an 8-bit unsigned integer; `i32` refers to a 32-bit signed integer; `f32` refers to a 32-bit (single-precision) floating point.
+- An `address` is a 32-bit unsigned integer `u32` that refers to an offset from the start of the program.
+- An `offset` is a 32-bit signed integer `u8` that refers to an offset from the start of the _next_ instruction.
+
+Instructions should be concatenated with no padding between instructions, as
+well as their operands. Operands should be encoded in target device endianness.
+For example, the following instructions
+
+```
+ldc.i 123
+pop
+```
+
+should result in the following (hex) bytes, when targetting a little-endian
+device:
+
+`01 7B 00 00 00 08`
 
 See here for comparison: https://en.wikipedia.org/wiki/Java_class_file
 
