@@ -1,10 +1,24 @@
+# Source Virtual Machine Language
+
 This page serves as a repository for preliminary specification of a virtual machine code (byte code) format for Virtual Machine implementations of Source.
 
-## Assembly code format
+## [Instruction set](SVML-Instruction-Set)
+
+(click on the link)
+
+## Program representations
+
+There are two standard representations of a SVML program. VM implementations are free to accept the representation that works best for them.
+
+### Assembly code format
+
+_TODO_
 
 The assembly code consists of an array of arrays. Each element array represents one instruction. Each instruction has the opcode in position 0, followed by the arguments, which might include numbers, boolean values or strings, depending on the instruction.
 
-## Bytecode format
+### Bytecode format
+
+_TODO_
 
 Header:
 
@@ -40,11 +54,7 @@ device:
 
 See here for comparison: https://en.wikipedia.org/wiki/Java_class_file
 
-## [Instruction set](SVML-Instruction-Set)
-
-(click on the link)
-
-## Constant pool
+### Constant pool
 
 Each constant pool entry has:
 * 1 byte: Type of constant pool entry
