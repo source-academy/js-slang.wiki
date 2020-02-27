@@ -34,8 +34,8 @@ We need a language to describe types, just like ESTree is a language to describe
 
 ```json
 { "kind" : "function",
-  "argumentTypes" : Type[]
-  "resultType" : Type
+  "argumentTypes" : Type []
+  "resultType" :  Type
 }
 ```
 
