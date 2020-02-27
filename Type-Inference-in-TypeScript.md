@@ -1,5 +1,33 @@
 ## Representing types
 
+We need a language to describe types, just like ESTree is a language to describe programs. So we need a meta-type, to distinguish the different types. Let us call these meta-types __kinds__. All types collectively are considered members of `Type`:
+
+* Primitive types: 
+```json
+{ "kind" : "primitive",
+  "name" : "number"
+}```
+```json
+{ "kind" : "primitive",
+  "name" : "bool"
+}```
+```json
+{ "kind" : "primitive",
+  "name" : "undefined"
+}```
+
+* Type variables: 
+```json
+{ "kind" : "variable",
+  "name" : <b>string</b>
+ }`
+* Function types: 
+```json
+{ "kind" : "function",
+  "argumentTypes" : <b>Type[]</b>
+  "resultType" : <b>Type</b>
+}```
+
 ## Representing syntax trees
 
 To represent inferred types, let's put them on the "inferredType" field:
@@ -16,7 +44,7 @@ represented as
 "end": 5,
 "left": {
   "type": "Literal",
-  "inferredType": "Number",
+  "inferredType": { "kind" : "primitive", "name" : "number" },
   "start": 0,
   "end": 1,
   "value": 1,
@@ -24,7 +52,7 @@ represented as
 },
 "operator": "+",
 "right": {
-  "type": "Literal",
+  "type": { "kind" : "primitive", "name" : "number" },
   "inferredType": "number",
   "start": 4,
   "end": 5,
