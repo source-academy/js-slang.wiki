@@ -24,7 +24,7 @@ We need a language to describe types, just like ESTree is a language to describe
 
 * Type variables: 
 
-```
+```json
 { "kind" : "variable",
   "name" : string
  }
@@ -32,10 +32,18 @@ We need a language to describe types, just like ESTree is a language to describe
 
 * Function types: 
 
-```Properties
+```json
 { "kind" : "function",
   "argumentTypes" : Type[]
   "resultType" : Type
+}
+```
+
+* List types: 
+
+```json
+{ "kind" : "list",
+  "elementType" : Type
 }
 ```
 
