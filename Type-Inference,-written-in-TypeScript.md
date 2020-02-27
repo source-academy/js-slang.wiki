@@ -15,7 +15,7 @@ We need a language to describe types, just like ESTree is a language to describe
   "name" : "integer"
 }
 ```
-Type inferencers are allowed and encouraged to infer integer types whenever possible.
+Type inferencers are allowed and encouraged to infer `integer` types whenever possible.
 
 ```json
 { "kind" : "primitive",
