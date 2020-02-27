@@ -58,7 +58,7 @@ represented as
 ```json
 {
 "type": "BinaryExpression",
-"inferredType": "number",
+"inferredType": { "kind" : "primitive", "name" : "number" },,
 "start": 0,
 "end": 5,
 "left": {
@@ -71,8 +71,8 @@ represented as
 },
 "operator": "+",
 "right": {
-  "type": { "kind" : "primitive", "name" : "number" },
-  "inferredType": "number",
+  "type": "Literal",
+  "inferredType": { "kind" : "primitive", "name" : "number" },
   "start": 4,
   "end": 5,
   "value": 1,
