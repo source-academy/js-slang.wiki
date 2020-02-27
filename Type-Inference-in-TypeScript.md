@@ -26,16 +26,16 @@ We need a language to describe types, just like ESTree is a language to describe
 
 ```
 { "kind" : "variable",
-  "name" : <b>string</b>
+  "name" : string
  }
 ```
 
 * Function types: 
 
-```json
+```yaml
 { "kind" : "function",
-  "argumentTypes" : <b>Type[]</b>
-  "resultType" : <b>Type</b>
+  "argumentTypes" : Type[]
+  "resultType" : Type
 }
 ```
 
