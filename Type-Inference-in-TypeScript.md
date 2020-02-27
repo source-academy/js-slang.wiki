@@ -32,7 +32,7 @@ We need a language to describe types, just like ESTree is a language to describe
 
 * Function types: 
 
-```yaml
+```Properties
 { "kind" : "function",
   "argumentTypes" : Type[]
   "resultType" : Type
