@@ -24,7 +24,7 @@ We need a language to describe types, just like ESTree is a language to describe
 
 * Type variables: 
 
-```json
+```
 { "kind" : "variable",
   "name" : <b>string</b>
  }
