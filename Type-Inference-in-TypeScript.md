@@ -1,6 +1,6 @@
 ## Representing types
 
-We need a language to describe types, just like ESTree is a language to describe programs. So we need a meta-type, to distinguish the different types. Let us call these meta-types __kinds__. All types collectively are considered members of `Type`:
+We need a language to describe types, just like ESTree is a language to describe programs. So we need a meta-type, to distinguish the different types. Let us call these meta-types __kinds__. All types collectively are considered members of `Type`.
 
 * Primitive types: 
 
