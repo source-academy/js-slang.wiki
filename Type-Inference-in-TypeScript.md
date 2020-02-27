@@ -7,24 +7,28 @@ We need a language to describe types, just like ESTree is a language to describe
 ```json
 { "kind" : "primitive",
   "name" : "number"
-}```
+}
+```
 
 ```json
 { "kind" : "primitive",
   "name" : "bool"
-}```
+}
+```
 
 ```json
 { "kind" : "primitive",
   "name" : "undefined"
-}```
+}
+```
 
 * Type variables: 
 
 ```json
 { "kind" : "variable",
   "name" : <b>string</b>
- }```
+ }
+```
 
 * Function types: 
 
@@ -32,7 +36,8 @@ We need a language to describe types, just like ESTree is a language to describe
 { "kind" : "function",
   "argumentTypes" : <b>Type[]</b>
   "resultType" : <b>Type</b>
-}```
+}
+```
 
 ## Representing syntax trees
 
