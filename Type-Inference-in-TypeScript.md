@@ -3,25 +3,31 @@
 We need a language to describe types, just like ESTree is a language to describe programs. So we need a meta-type, to distinguish the different types. Let us call these meta-types __kinds__. All types collectively are considered members of `Type`:
 
 * Primitive types: 
+
 ```json
 { "kind" : "primitive",
   "name" : "number"
 }```
+
 ```json
 { "kind" : "primitive",
   "name" : "bool"
 }```
+
 ```json
 { "kind" : "primitive",
   "name" : "undefined"
 }```
 
 * Type variables: 
+
 ```json
 { "kind" : "variable",
   "name" : <b>string</b>
- }`
+ }```
+
 * Function types: 
+
 ```json
 { "kind" : "function",
   "argumentTypes" : <b>Type[]</b>
