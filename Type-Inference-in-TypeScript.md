@@ -12,6 +12,12 @@ We need a language to describe types, just like ESTree is a language to describe
 
 ```json
 { "kind" : "primitive",
+  "name" : "integer"
+}
+```
+
+```json
+{ "kind" : "primitive",
   "name" : "bool"
 }
 ```
