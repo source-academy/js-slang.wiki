@@ -280,7 +280,8 @@ Each `Function` should be aligned to 4 bytes.
 #### `Instruction` structure
 
 An instruction consists of the `u8` opcode plus any arguments. There is no
-padding or alignment between arguments. Instructions are concatenated directly
+padding or alignment between arguments. Instructions are concatenated with no
+padding or alignment between instructions.
 
 For example, the following instructions
 
