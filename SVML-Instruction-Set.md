@@ -173,15 +173,45 @@ Pushes the string at the given address onto the stack.
 
 The string at the given address should be null-terminated.
 
-### `pop`: pop from stack
+### `pop.g`: pop boxed value from stack
 
 Format: `0x0E`
 
-Pops the topmost value off the stack.
+Stack before: ..., `<value>: boxed` &#9632;
+
+Stack after: ... &#9632;
+
+Pops a boxed value off the stack.
+
+Behaviour is undefined if `<value>` is not a boxed value.
+
+### `pop.b`: pop boolean from stack
+
+Format: `0x0F`
+
+Stack before: ..., `<value>: boolean` &#9632;
+
+Stack after: ... &#9632;
+
+Pops a boolean off the stack.
+
+Behaviour is undefined if `<value>` is not a boolean.
+
+### `pop.f`: pop number from stack
+
+Format: `0x10`
+
+Stack before: ..., `<value>: number` &#9632;
+
+Stack after: ... &#9632;
+
+Pops a number off the stack.
+
+Behaviour is undefined if `<value>` is not a number.
 
 ### `add.g`: add boxed values
 
-Format: `0x0F`
+Format: `0x11`
 
 Stack before: ..., `<a>: boxed`, `<b>: boxed` &#9632;
 
@@ -199,7 +229,7 @@ Otherwise, a fault occurs.
 
 ### `add.f`: add numbers
 
-Format: `0x10`
+Format: `0x12`
 
 Stack before: ..., `<a>: number`, `<b>: number` &#9632;
 
@@ -211,7 +241,7 @@ If `<a>` and `<b>` are not numbers, behaviour is undefined.
 
 ### `sub.g`: subtract boxed values
 
-Format: `0x11`
+Format: `0x13`
 
 Stack before: ..., `<a>: boxed`, `<b>: boxed` &#9632;
 
@@ -227,7 +257,7 @@ Otherwise, a fault occurs.
 
 ### `sub.f`: subtract numbers
 
-Format: `0x12`
+Format: `0x14`
 
 Stack before: ..., `<a>: number`, `<b>: number` &#9632;
 
@@ -239,7 +269,7 @@ If `<a>` and `<b>` are not numbers, behaviour is undefined.
 
 ### `mul.g`: multiply boxed values
 
-Format: `0x13`
+Format: `0x15`
 
 Stack before: ..., `<a>: boxed`, `<b>: boxed` &#9632;
 
@@ -255,7 +285,7 @@ Otherwise, a fault occurs.
 
 ### `mul.f`: multiply numbers
 
-Format: `0x14`
+Format: `0x16`
 
 Stack before: ..., `<a>: number`, `<b>: number` &#9632;
 
@@ -267,7 +297,7 @@ If `<a>` and `<b>` are not numbers, behaviour is undefined.
 
 ### `div.g`: divide boxed values
 
-Format: `0x15`
+Format: `0x17`
 
 Stack before: ..., `<a>: boxed`, `<b>: boxed` &#9632;
 
@@ -283,7 +313,7 @@ Otherwise, a fault occurs.
 
 ### `div.f`: divide numbers
 
-Format: `0x16`
+Format: `0x18`
 
 Stack before: ..., `<a>: number`, `<b>: number` &#9632;
 
@@ -295,7 +325,7 @@ If `<a>` and `<b>` are not numbers, behaviour is undefined.
 
 ### `mod.g`: modulo boxed values
 
-Format: `0x17`
+Format: `0x19`
 
 Stack before: ..., `<a>: boxed`, `<b>: boxed` &#9632;
 
@@ -311,7 +341,7 @@ Otherwise, a fault occurs.
 
 ### `mod.f`: modulo numbers
 
-Format: `0x18`
+Format: `0x1A`
 
 Stack before: ..., `<a>: number`, `<b>: number` &#9632;
 
@@ -323,7 +353,7 @@ If `<a>` and `<b>` are not numbers, behaviour is undefined.
 
 ### `not.g`: negate boxed value
 
-Format: `0x19`
+Format: `0x1B`
 
 Stack before: ..., `<a>: boxed` &#9632;
 
@@ -337,7 +367,7 @@ Otherwise, a fault occurs.
 
 ### `not.b`: negate boolean
 
-Format: `0x1A`
+Format: `0x1C`
 
 Stack before: ..., `<a>: boolean` &#9632;
 
@@ -349,7 +379,7 @@ If `<a>` is not a boolean, behaviour is undefined.
 
 ### `lt.g`: less than, boxed operands
 
-Format: `0x1B`
+Format: `0x1D`
 
 Stack before: ..., `<a>: boxed`, `<b>: boxed` &#9632;
 
@@ -367,7 +397,7 @@ Otherwise, a fault occurs.
 
 ### `lt.f`: less than, number operands
 
-Format: `0x1C`
+Format: `0x1E`
 
 Stack before: ..., `<a>: number`, `<b>: number` &#9632;
 
@@ -380,7 +410,7 @@ If `<a>` and `<b>` are not numbers, behaviour is undefined.
 
 ### `gt.g`: greater than, boxed operands
 
-Format: `0x1D`
+Format: `0x1F`
 
 Stack before: ..., `<a>: boxed`, `<b>: boxed` &#9632;
 
@@ -398,7 +428,7 @@ Otherwise, a fault occurs.
 
 ### `gt.f`: greater than, number operands
 
-Format: `0x1E`
+Format: `0x20`
 
 Stack before: ..., `<a>: number`, `<b>: number` &#9632;
 
@@ -411,7 +441,7 @@ If `<a>` and `<b>` are not numbers, behaviour is undefined.
 
 ### `le.g`: less than or equal to, boxed operands
 
-Format: `0x1F`
+Format: `0x21`
 
 Stack before: ..., `<a>: boxed`, `<b>: boxed` &#9632;
 
@@ -429,7 +459,7 @@ Otherwise, a fault occurs.
 
 ### `le.f`: less than or equal to, number operands
 
-Format: `0x20`
+Format: `0x22`
 
 Stack before: ..., `<a>: number`, `<b>: number` &#9632;
 
@@ -442,7 +472,7 @@ If `<a>` and `<b>` are not numbers, behaviour is undefined.
 
 ### `ge.g`: greater than or equal to, boxed operands
 
-Format: `0x21`
+Format: `0x23`
 
 Stack before: ..., `<a>: boxed`, `<b>: boxed` &#9632;
 
@@ -460,7 +490,7 @@ Otherwise, a fault occurs.
 
 ### `ge.f`: greater than or equal to, number operands
 
-Format: `0x22`
+Format: `0x24`
 
 Stack before: ..., `<a>: number`, `<b>: number` &#9632;
 
@@ -473,7 +503,7 @@ If `<a>` and `<b>` are not numbers, behaviour is undefined.
 
 ### `eq.g`: equal, boxed operands
 
-Format: `0x23`
+Format: `0x25`
 
 Stack before: ..., `<a>: boxed`, `<b>: boxed` &#9632;
 
@@ -500,7 +530,7 @@ The above cases are exhaustive.
 
 ### `eq.f`: equal, number operands
 
-Format: `0x24`
+Format: `0x26`
 
 Stack before: ..., `<a>: number`, `<b>: number` &#9632;
 
@@ -513,7 +543,7 @@ If `<a>` and `<b>` are not numbers, behaviour is undefined.
 
 ### `eq.b`: equal, boolean operands
 
-Format: `0x25`
+Format: `0x27`
 
 Stack before: ..., `<a>: boolean`, `<b>: boolean` &#9632;
 
@@ -526,7 +556,7 @@ If `<a>` and `<b>` are not booleans, behaviour is undefined.
 
 ### `new.c`: create function
 
-Format: `0x26 <address>` (5 bytes)
+Format: `0x28 <address>` (5 bytes)
 
 Stack before: ... &#9632;
 
@@ -537,7 +567,7 @@ the given address.
 
 ### `new.a`: create array
 
-Format: `0x27`
+Format: `0x29`
 
 Stack before: ... &#9632;
 
@@ -547,7 +577,7 @@ Pushes a new empty array onto the stack.
 
 ### `ldl.g`: load boxed value from current environment
 
-Format: `0x28 <index: u8>` (2 bytes)
+Format: `0x2A <index: u8>` (2 bytes)
 
 Stack before: ... &#9632;
 
@@ -560,7 +590,7 @@ behaviour is undefined.
 
 ### `ldl.f`: load number from current environment
 
-Format: `0x29 <index: u8>` (2 bytes)
+Format: `0x2B <index: u8>` (2 bytes)
 
 Stack before: ... &#9632;
 
@@ -573,7 +603,7 @@ behaviour is undefined.
 
 ### `ldl.b`: load boolean from current environment
 
-Format: `0x2A <index: u8>` (2 bytes)
+Format: `0x2C <index: u8>` (2 bytes)
 
 Stack before: ... &#9632;
 
@@ -586,7 +616,7 @@ behaviour is undefined.
 
 ### `stl.g`: store boxed value into current environment
 
-Format: `0x2B <index: u8>` (2 bytes)
+Format: `0x2D <index: u8>` (2 bytes)
 
 Stack before: ..., `<a>: boxed` &#9632;
 
@@ -599,7 +629,7 @@ If `<a>` is not a boxed value, behaviour is undefined.
 
 ### `stl.b`: store boolean into current environment
 
-Format: `0x2C <index: u8>` (2 bytes)
+Format: `0x2E <index: u8>` (2 bytes)
 
 Stack before: ..., `<a>: boolean` &#9632;
 
@@ -612,7 +642,7 @@ If `<a>` is not a boolean, behaviour is undefined.
 
 ### `stl.f`: store number into current environment
 
-Format: `0x2D <index: u8>` (2 bytes)
+Format: `0x2F <index: u8>` (2 bytes)
 
 Stack before: ..., `<a>: number` &#9632;
 
@@ -625,7 +655,7 @@ If `<a>` is not a number, behaviour is undefined.
 
 ### `ldp.g`: load boxed value from (parent) environment
 
-Format: `0x2E <index: u8> <envindex: u8>` (3 bytes)
+Format: `0x30 <index: u8> <envindex: u8>` (3 bytes)
 
 Stack before: ... &#9632;
 
@@ -639,7 +669,7 @@ If the value is not a boxed value, behaviour is undefined.
 
 ### `ldp.f`: load number from (parent) environment
 
-Format: `0x2F <index: u8> <envindex: u8>` (3 bytes)
+Format: `0x31 <index: u8> <envindex: u8>` (3 bytes)
 
 Stack before: ... &#9632;
 
@@ -653,7 +683,7 @@ If the value is not a number, behaviour is undefined.
 
 ### `ldp.b`: load boolean from (parent) environment
 
-Format: `0x30 <index: u8> <envindex: u8>` (3 bytes)
+Format: `0x32 <index: u8> <envindex: u8>` (3 bytes)
 
 Stack before: ... &#9632;
 
@@ -667,7 +697,7 @@ If the value is not a boolean, behaviour is undefined.
 
 ### `stp.g`: store boxed value into (parent) environment
 
-Format: `0x31 <index: u8>` (2 bytes)
+Format: `0x33 <index: u8>` (2 bytes)
 
 Stack before: ..., `<a>: boxed` &#9632;
 
@@ -680,7 +710,7 @@ If `<a>` is not a boxed value, behaviour is undefined.
 
 ### `stp.b`: store boolean into (parent) environment
 
-Format: `0x32 <index: u8>` (2 bytes)
+Format: `0x34 <index: u8>` (2 bytes)
 
 Stack before: ..., `<a>: boolean` &#9632;
 
@@ -693,7 +723,7 @@ If `<a>` is not a boolean, behaviour is undefined.
 
 ### `stp.f`: store number into (parent) environment
 
-Format: `0x33 <index: u8>` (2 bytes)
+Format: `0x35 <index: u8>` (2 bytes)
 
 Stack before: ..., `<a>: number` &#9632;
 
@@ -706,7 +736,7 @@ If `<a>` is not a number, behaviour is undefined.
 
 ### `lda.g`: load boxed value from array
 
-Format: `0x34`
+Format: `0x36`
 
 Stack before: ..., `<array>: boxed (array)`, `<index>: number` &#9632;
 
@@ -724,7 +754,7 @@ value.
 
 ### `lda.b`: load boolean from array
 
-Format: `0x35`
+Format: `0x37`
 
 Stack before: ..., `<array>: boxed (array)`, `<index>: number` &#9632;
 
@@ -741,7 +771,7 @@ Behaviour is undefined if the value at index `index` in array is not a boolean.
 
 ### `lda.f`: load number from array
 
-Format: `0x36`
+Format: `0x38`
 
 Stack before: ..., `<array>: boxed (array)`, `<index>: number` &#9632;
 
@@ -758,7 +788,7 @@ Behaviour is undefined if the value at index `index` in array is not a number.
 
 ### `sta.g`: store boxed value into array
 
-Format: `0x37`
+Format: `0x39`
 
 Stack before: ..., `<array>: boxed (array)`, `<index>: number`, `<value>: boxed` &#9632;
 
@@ -775,7 +805,7 @@ Behaviour is undefined if `value` is not a boxed value.
 
 ### `sta.b`: store boolean into array
 
-Format: `0x38`
+Format: `0x3A`
 
 Stack before: ..., `<array>: boxed (array)`, `<index>: number`, `<value>: boolean` &#9632;
 
@@ -792,7 +822,7 @@ Behaviour is undefined if `value` is not a boolean.
 
 ### `sta.f`: store number into array
 
-Format: `0x39`
+Format: `0x3B`
 
 Stack before: ..., `<array>: boxed (array)`, `<index>: number`, `<value>: number` &#9632;
 
@@ -809,7 +839,7 @@ Behaviour is undefined if `value` is not a number.
 
 ### `br.t`: branch if true
 
-Format: `0x3A <offset>`
+Format: `0x3C <offset>`
 
 Stack before: ..., `<condition>: boolean` &#9632;
 
@@ -828,7 +858,7 @@ Otherwise, a fault occurs.
 
 ### `br`: branch
 
-Format: `0x3B <offset>`
+Format: `0x3D <offset>`
 
 Does not modify the stack.
 
@@ -839,13 +869,13 @@ Note that `offset` can be negative.
 
 ### `jmp`: jump
 
-Format: `0x3C <address>`
+Format: `0x3E <address>`
 
 Jumps to `address`. Note: the current environment and stack are unchanged.
 
 ### `call`: call function
 
-Format: `0x3D <numargs: u8>` (2 bytes)
+Format: `0x3F <numargs: u8>` (2 bytes)
 
 Stack before: ..., `<f>: boxed (function)`, `<a1>`, `<a2>`, ..., `<aN>` &#9632;
 
@@ -866,7 +896,7 @@ compared to the types specified in the function header.
 
 ### `call.t`: tail call function
 
-Format: `0x3E`
+Format: `0x40`
 
 Stack before: ..., `<f>: boxed (function)`, `<a1>`, `<a2>`, ..., `<aN>` &#9632;
 
@@ -888,7 +918,7 @@ compared to the types specified in the function header.
 
 ### `call.p`: call primitive function
 
-Format: `0x3F <id: u8> <numargs: u8>` (3 bytes)
+Format: `0x41 <id: u8> <numargs: u8>` (3 bytes)
 
 Stack before: ..., `<a1>`, `<a2>`, ..., `<aN>` &#9632;
 
@@ -908,7 +938,7 @@ compared to the specified types.
 
 ### `call.t.p`: tail call primitive function
 
-Format: `0x40 <id: u8> <numargs: u8>` (3 bytes)
+Format: `0x42 <id: u8> <numargs: u8>` (3 bytes)
 
 Stack before: ..., `<a1>`, `<a2>`, ..., `<aN>` &#9632;
 
@@ -929,7 +959,7 @@ compared to the specified types.
 
 ### `call.v`: call VM-internal function/native function
 
-Format: `0x41 <id: u8> <numargs: u8>`
+Format: `0x43 <id: u8> <numargs: u8>`
 
 Stack before: ..., `<a1>`, `<a2>`, ..., `<aN>` &#9632;
 
@@ -949,7 +979,7 @@ compared to the specified types.
 
 ### `call.t.v`: tail call VM-internal function/native function
 
-Format: `0x42 <id: u8> <numargs: u8>`
+Format: `0x44 <id: u8> <numargs: u8>`
 
 Stack before: ..., `<a1>`, `<a2>`, ..., `<aN>` &#9632;
 
@@ -970,7 +1000,7 @@ compared to the specified types.
 
 ### `ret.g`: return boxed value
 
-Format: `0x43`
+Format: `0x45`
 
 Stack before: ..., `<retval>: boxed` &#9632;
 
@@ -986,7 +1016,7 @@ Behaviour is undefined if `retval` is not a boxed value.
 
 ### `ret.f`: return number
 
-Format: `0x44`
+Format: `0x46`
 
 Stack before: ..., `<retval>: number` &#9632;
 
@@ -1002,7 +1032,7 @@ Behaviour is undefined if `retval` is not a number.
 
 ### `ret.b`: return boolean
 
-Format: `0x45`
+Format: `0x47`
 
 Stack before: ..., `<retval>: boolean` &#9632;
 
@@ -1018,7 +1048,7 @@ Behaviour is undefined if `retval` is not a boolean.
 
 ### `ret.u`: return undefined
 
-Format: `0x46`
+Format: `0x48`
 
 Stack before: ... &#9632;
 
@@ -1032,7 +1062,7 @@ the return value is not undefined.
 
 ### `ret.n`: return null
 
-Format: `0x47`
+Format: `0x49`
 
 Stack before: ... &#9632;
 
