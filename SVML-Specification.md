@@ -2,6 +2,44 @@
 
 This page serves as a repository for preliminary specification of a virtual machine code (byte code) format for Virtual Machine implementations of Source.
 
+## VM structure
+
+### Frames
+
+A frame consists of a
+
+### Data types
+
+The SVM recognises these distinct types:
+
+* undefined, a singleton
+* null, also a singleton
+* boolean, either `true` or `false`
+* number
+* string
+* array
+* function
+
+#### Numbers
+
+Implementations are recommended to implement number semantics following the IEEE 754 double-precision floating point specification where possible. As an allowance for platforms for which this would be too expensive, implementations may implement number semantics following the single-precision floating point specification instead.
+
+#### Strings
+
+Strings are arbitrary sequences of bytes (including the zero byte). SVM defines no operations on strings other than concatenation, so character encoding does not affect SVM string semantics.
+
+#### Arrays
+
+Arrays are maps from non-negative integer numbers (indexes) to any value. Loading an unassigned index results in `undefined`.
+
+Arrays have a `length` property, accessed by the primitive function `array_length`, that returns one plus the highest index that has been assigned to, or 0 if no index has been assigned to.
+
+Note: assigning `undefined` to an array index is indistinguishable except for the effect of the assignment on the array's `length`.
+
+#### Functions
+
+_TODO_
+
 ## [Instruction set](SVML-Instruction-Set)
 
 (click on the link)
