@@ -219,7 +219,7 @@ type Program = [
 
 A program is a `Program`.
 
-#### `Program`
+#### `Program` structure
 
 | Field       | Type          |
 | ----------- | ------------- |
@@ -230,7 +230,7 @@ A program is a `Program`.
 
 Each `Constant` and `Function` is aligned to 4 bytes.
 
-#### `Header`
+#### `Header` structure
 
 | Field               | Type          |
 | ------------------- | ------------- |
@@ -245,7 +245,7 @@ Each `Constant` and `Function` is aligned to 4 bytes.
 
 `Header` is 16 bytes.
 
-#### `Constant`
+#### `Constant` structure
 
 Each `Constant` should be aligned to 4 bytes.
 
@@ -265,7 +265,7 @@ Each `Constant` should be aligned to 4 bytes.
 
 * The length of Data is equal to Length in the constant header.
 
-#### `Function`
+#### `Function` structure
 
 Each `Function` should be aligned to 4 bytes.
 
@@ -277,7 +277,7 @@ Each `Function` should be aligned to 4 bytes.
 | Padding (alignment) | `u8`            |
 | Code                | `Instruction[]` |
 
-#### `Instruction`
+#### `Instruction` structure
 
 An instruction consists of the `u8` opcode plus any arguments. There is no
 padding or alignment between arguments. Instructions are concatenated directly
