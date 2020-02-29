@@ -1,6 +1,6 @@
 ## Overview
 
-![](https://imgur.com/AOMNzHW)
+![](https://i.imgur.com/kldhn2m.png)
 
 Documentation:
 * [Parser specifications](https://sicp.comp.nus.edu.sg/source)
