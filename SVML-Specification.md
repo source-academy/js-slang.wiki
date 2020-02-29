@@ -206,30 +206,82 @@ type Program = [
 
 ### Binary format
 
-_TODO_
-
-Header:
-
-* Magic word: 0x5005ACAD
-* Version number: 2 bytes for minor, 2 bytes for major
-* Constant pool count
-* Constant pool
-* Code
-
-The code is a sequence of bytes, with segments of length 1 to 3 representing
-individual instructions. The first byte is the opcode, and the following bytes
-are the arguments.
-
-- Instructions are byte-aligned.
+- There is no padding between any values unless explicitly specified.
 - All instruction opcodes are one byte long.
-- All operands are in target device endianness.
+- All values are in little-endian.
 - We use the integer and float type names from Rust to denote operand types in instruction entries.
   - E.g. `u8` refers to an 8-bit unsigned integer; `i32` refers to a 32-bit signed integer; `f32` refers to a 32-bit (single-precision) floating point.
 - An `address` is a 32-bit unsigned integer `u32` that refers to an offset from the start of the program.
 - An `offset` is a 32-bit signed integer `u8` that refers to an offset from the start of the _next_ instruction.
+- A structure _aligned to N bytes_ means:
+  - if `address % N == 0`, then the structure may begin there
+  - otherwise, skip `N - address % N` bytes, and then begin the structure
 
-Instructions should be concatenated with no padding between instructions, as
-well as their operands. Operands should be encoded in target device endianness.
+A program is a `Program`.
+
+#### `Program`
+
+| Field       | Type          |
+| ----------- | ------------- |
+| Header      | `Header`      |
+| Constant    | `Constant[]`  |
+| Alignment   | to 4-bytes    |
+| Functions   | `Function[]`  |
+
+Each `Constant` and `Function` is aligned to 4 bytes.
+
+#### `Header`
+
+| Field               | Type          |
+| ------------------- | ------------- |
+| Magic               | `u32`         |
+| Major version       | `u16`         |
+| Minor version       | `u16`         |
+| Entry point         | `address`     |
+| Constant pool count | `u32`         |
+
+- Magic is the value `0x5005ACAD`
+- The entry point must point to a `Function`
+
+`Header` is 16 bytes.
+
+#### `Constant`
+
+Each `Constant` should be aligned to 4 bytes.
+
+| Field               | Type            |
+| ------------------- | --------------- |
+| Type                | `u16`           |
+| Length              | `u32`           |
+| Data                | Depends on type |
+
+`Constant` is `6 + Length` bytes.
+
+##### String (type `1`)
+
+| Field               | Type            |
+| ------------------- | --------------- |
+| Data                | `u8[]`          |
+
+* The length of Data is equal to Length in the constant header.
+
+#### `Function`
+
+Each `Function` should be aligned to 4 bytes.
+
+| Field               | Type            |
+| ------------------- | --------------- |
+| Stack size          | `u8`            |
+| Environment size    | `u8`            |
+| Number of arguments | `u8`            |
+| Padding (alignment) | `u8`            |
+| Code                | `Instruction[]` |
+
+#### `Instruction`
+
+An instruction consists of the `u8` opcode plus any arguments. There is no
+padding or alignment between arguments. Instructions are concatenated directly
+
 For example, the following instructions
 
 ```
@@ -237,16 +289,6 @@ ldc.i 123
 pop
 ```
 
-should result in the following (hex) bytes, when targetting a little-endian
-device:
+should result in the following (hex) bytes:
 
 `01 7B 00 00 00 08`
-
-See here for comparison: https://en.wikipedia.org/wiki/Java_class_file
-
-### Constant pool
-
-Each constant pool entry has:
-* 1 byte: Type of constant pool entry
-* 2 bytes: Length of constant pool entry in bytes (including 1 + 2)
-* remaining bytes: data of constant pool entry (for example the string, in unicode)
