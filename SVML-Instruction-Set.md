@@ -60,7 +60,7 @@ Format: `0x01 <value: u32>` (5 bytes)
 
 Stack before: ... &#9632;
 
-Stack after: ..., `<value>: integer` &#9632;
+Stack after: ..., `<value>: number` &#9632;
 
 Pushes an integer with value equal to `<value>` onto the stack.
 
@@ -70,7 +70,7 @@ Format: `0x02 <value: u32>` (5 bytes)
 
 Stack before: ... &#9632;
 
-Stack after: ..., `<value>: boxed (integer)` &#9632;
+Stack after: ..., `<value>: boxed (number)` &#9632;
 
 Pushes a boxed integer with value equal to `<value>` onto the stack.
 
