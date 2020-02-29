@@ -51,7 +51,7 @@ Stack after: ..., `<value>: integer` &#9632;
 
 Pushes an integer with value equal to `<value>` onto the stack.
 
-### `lbc.i`: load boxed constant integer
+### `lgc.i`: load boxed constant integer
 
 Format: `0x02 <value: u32>` (5 bytes)
 
@@ -61,9 +61,9 @@ Stack after: ..., `<value>: boxed (integer)` &#9632;
 
 Pushes a boxed integer with value equal to `<value>` onto the stack.
 
-### `ldc.f`: load constant number
+### `ldc.f32`: load constant number (single-precision)
 
-Format: `0x03 <number: f32 | f64>` (5 or 9 bytes)
+Format: `0x03 <number: f32>` (5 bytes)
 
 Stack before: ... &#9632;
 
@@ -71,11 +71,9 @@ Stack after: ..., `<number>: number` &#9632;
 
 Pushes a number with value equal to `<number>` onto the stack.
 
-Note that the width of the floating-point operand is set by a flag in the binary header.
+### `lgc.f32`: load boxed constant number (single-precision)
 
-### `lbc.f`: load boxed constant number
-
-Format: `0x04 <number: f32>` (5 or 9 bytes)
+Format: `0x04 <number: f32>` (5 bytes)
 
 Stack before: ... &#9632;
 
@@ -83,11 +81,29 @@ Stack after: ..., `<number>: boxed (number)` &#9632;
 
 Pushes a boxed number with value equal to `<number>` onto the stack.
 
-Note that the width of the floating-point operand is set by a flag in the binary header.
+### `ldc.f64`: load constant number (double-precision)
+
+Format: `0x05 <number: f64>` (9 bytes)
+
+Stack before: ... &#9632;
+
+Stack after: ..., `<number>: number` &#9632;
+
+Pushes a number with value equal to `<number>` onto the stack.
+
+### `lgc.f64`: load boxed constant number (double-precision)
+
+Format: `0x06 <number: f64>` (9 bytes)
+
+Stack before: ... &#9632;
+
+Stack after: ..., `<number>: boxed (number)` &#9632;
+
+Pushes a boxed number with value equal to `<number>` onto the stack.
 
 ### `ldc.b.0`: load constant false
 
-Format: `0x05`
+Format: `0x07`
 
 Stack before: ... &#9632;
 
@@ -97,7 +113,7 @@ Pushes the boolean `false` onto the stack.
 
 ### `ldc.b.1`: load constant true
 
-Format: `0x06`
+Format: `0x08`
 
 Stack before: ... &#9632;
 
@@ -105,9 +121,9 @@ Stack after: ..., `true: boolean` &#9632;
 
 Pushes the boolean `true` onto the stack.
 
-### `lbc.b.0`: load boxed constant false
+### `lgc.b.0`: load boxed constant false
 
-Format: `0x07`
+Format: `0x09`
 
 Stack before: ... &#9632;
 
@@ -115,9 +131,9 @@ Stack after: ..., `false: boxed (boolean)` &#9632;
 
 Pushes a boxed boolean `false` onto the stack.
 
-### `lbc.b.1`: load boxed constant true
+### `lgc.b.1`: load boxed constant true
 
-Format: `0x08`
+Format: `0x0A`
 
 Stack before: ... &#9632;
 
@@ -125,19 +141,9 @@ Stack after: ..., `true: boxed (boolean)` &#9632;
 
 Pushes a boxed boolean `true` onto the stack.
 
-### `ldc.u`: load constant undefined
+### `lgc.u`: load boxed constant undefined
 
-Format: `0x09`
-
-Stack before: ... &#9632;
-
-Stack after: ..., `undefined: undefined` &#9632;
-
-Pushes `undefined` onto the stack.
-
-### `lbc.u`: load boxed constant undefined
-
-Format: `0x0A`
+Format: `0x0B`
 
 Stack before: ... &#9632;
 
@@ -145,17 +151,7 @@ Stack after: ..., `undefined: boxed (undefined)` &#9632;
 
 Pushes a boxed `undefined` onto the stack.
 
-### `ldc.n`: load constant null
-
-Format: `0x0B`
-
-Stack before: ... &#9632;
-
-Stack after: ..., `null: null` &#9632;
-
-Pushes `null` onto the stack.
-
-### `lbc.n`: load boxed constant null
+### `lgc.n`: load boxed constant null
 
 Format: `0x0C`
 
@@ -165,7 +161,7 @@ Stack after: ..., `null: boxed (null)` &#9632;
 
 Pushes a boxed `null` onto the stack.
 
-### `ldc.s`: load constant string
+### `lgc.s`: load constant string
 
 Format: `0x0D <address>` (5 bytes)
 
@@ -534,7 +530,7 @@ Format: `0x26 <address>` (5 bytes)
 
 Stack before: ... &#9632;
 
-Stack after: ..., `<c>: function` &#9632;
+Stack after: ..., `<c>: boxed (function)` &#9632;
 
 Pushes a new function object `<c>` onto the stack referring to the function at
 the given address.
@@ -545,7 +541,7 @@ Format: `0x27`
 
 Stack before: ... &#9632;
 
-Stack after: ..., `<a>: array` &#9632;
+Stack after: ..., `<a>: boxed (array)` &#9632;
 
 Pushes a new empty array onto the stack.
 
@@ -712,7 +708,7 @@ If `<a>` is not a number, behaviour is undefined.
 
 Format: `0x34`
 
-Stack before: ..., `<array>: array`, `<index>: number` &#9632;
+Stack before: ..., `<array>: boxed (array)`, `<index>: number` &#9632;
 
 Stack after: ..., `<value>: boxed` &#9632;
 
@@ -730,7 +726,7 @@ value.
 
 Format: `0x35`
 
-Stack before: ..., `<array>: array`, `<index>: number` &#9632;
+Stack before: ..., `<array>: boxed (array)`, `<index>: number` &#9632;
 
 Stack after: ..., `<value>: boolean` &#9632;
 
@@ -747,7 +743,7 @@ Behaviour is undefined if the value at index `index` in array is not a boolean.
 
 Format: `0x36`
 
-Stack before: ..., `<array>: array`, `<index>: number` &#9632;
+Stack before: ..., `<array>: boxed (array)`, `<index>: number` &#9632;
 
 Stack after: ..., `<value>: number` &#9632;
 
@@ -764,7 +760,7 @@ Behaviour is undefined if the value at index `index` in array is not a number.
 
 Format: `0x37`
 
-Stack before: ..., `<array>: array`, `<index>: number`, `<value>: boxed value` &#9632;
+Stack before: ..., `<array>: boxed (array)`, `<index>: number`, `<value>: boxed` &#9632;
 
 Stack after: ... &#9632;
 
@@ -781,7 +777,7 @@ Behaviour is undefined if `value` is not a boxed value.
 
 Format: `0x38`
 
-Stack before: ..., `<array>: array`, `<index>: number`, `<value>: boolean` &#9632;
+Stack before: ..., `<array>: boxed (array)`, `<index>: number`, `<value>: boolean` &#9632;
 
 Stack after: ... &#9632;
 
@@ -798,7 +794,7 @@ Behaviour is undefined if `value` is not a boolean.
 
 Format: `0x39`
 
-Stack before: ..., `<array>: array`, `<index>: number`, `<value>: number` &#9632;
+Stack before: ..., `<array>: boxed (array)`, `<index>: number`, `<value>: number` &#9632;
 
 Stack after: ... &#9632;
 
@@ -849,22 +845,21 @@ Jumps to `address`. Note: the current environment and stack are unchanged.
 
 ### `call`: call function
 
-Format: `0x3D`
+Format: `0x3D <numargs: u8>` (2 bytes)
 
-Stack before: ..., `<a1>`, `<a2>`, ..., `<aN>`, `<f>: function` &#9632;
+Stack before: ..., `<f>: boxed (function)`, `<a1>`, `<a2>`, ..., `<aN>` &#9632;
 
 Stack after: ..., `<r>` &#9632;
 
-Pops the function to be called, followed by the arguments to be passed to the
-function off the stack in reverse order. That is, pop the function, then last
-argument, followed by the second last, and so on, until the first argument.
+Pops the arguments to be passed to the function off the stack in reverse order,
+followed by the function to be called. That is, pop the last argument, followed
+by the second last, and so on, until the first argument, then the function.
 
 Calls the function, and then pushes the return value of the function onto the
 stack.
 
-The number and type of arguments to be popped, and the type of the return
-value, is determined by the function object, as specified in the function
-header referred to by the function object.
+The type of arguments to be popped, and the type of the return value, is
+determined by the function header as referred to by the function object.
 
 Behaviour is undefined if arguments on the stack are of different types
 compared to the types specified in the function header.
@@ -873,21 +868,20 @@ compared to the types specified in the function header.
 
 Format: `0x3E`
 
-Stack before: ..., `<a1>`, `<a2>`, ..., `<aN>`, `<f>: function` &#9632;
+Stack before: ..., `<f>: boxed (function)`, `<a1>`, `<a2>`, ..., `<aN>` &#9632;
 
 Stack after: (the stack is destroyed)
 
-Pops the function to be called, followed by the arguments to be passed to the
-function off the stack in reverse order. That is, pop the function, then last
-argument, followed by the second last, and so on, until the first argument.
+Pops the arguments to be passed to the function off the stack in reverse order,
+followed by the function to be called. That is, pop the last argument, followed
+by the second last, and so on, until the first argument, then the function.
 
 Calls the function. The return value of the callee function will become the
 return value of the current function, and execution returns to the caller of
 the current function.
 
-The number and type of arguments to be popped, and the type of the return
-value, is determined by the function object, as specified in the function
-header referred to by the function object.
+The type of arguments to be popped, and the type of the return value, is
+determined by the function header as referred to by the function object.
 
 Behaviour is undefined if arguments on the stack are of different types
 compared to the types specified in the function header.
