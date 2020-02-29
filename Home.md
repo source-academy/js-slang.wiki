@@ -1,11 +1,11 @@
-Welcome to the js-slang wiki!
+## Overview
+
+![](https://imgur.com/AOMNzHW)
 
 Documentation:
-[Transpiler](transpiler)
-
-The language documentation is generated in folder `doc` and deployed here: [Source §x](https://sicp.comp.nus.edu.sg/source/).
-
-Please edit this wiki and add information about how stuff around here works, for the benefit of its future maintainers.
+* [Parser specifications](https://sicp.comp.nus.edu.sg/source)
+* [Validity Checker](Validity-Checker)
+* [Type Inferencer](Type-Inferencer)
 
 ## Policy on Issues and PRs
 
