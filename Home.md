@@ -6,6 +6,7 @@ Documentation:
 * [Parser specifications](https://sicp.comp.nus.edu.sg/source)
 * [Validity Checker](Validity-Checker)
 * [Type Inferencer](Type-Inference,-in-TypeScript)
+* [Interpreter (Inspector)](Inspector)
 * [Transpiler](Transpiler)
 
 ## Policy on Issues and PRs
