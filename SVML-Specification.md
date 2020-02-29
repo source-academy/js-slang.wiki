@@ -1,12 +1,104 @@
 # Source Virtual Machine Language
 
-This page serves as a repository for preliminary specification of a virtual machine code (byte code) format for Virtual Machine implementations of Source.
+This page serves as a repository for preliminary specification of a virtual
+machine code (byte code) format for Virtual Machine implementations of Source.
 
 ## VM structure
 
+### Functions
+
+All code in an SVM program exists within functions. A function (distinct from a
+function value) consists of
+
+- the stack size for the function (number of entries)
+- the environment size for the function (number of entries)
+- the number of arguments expected by the function, which must be less than or equal to the environment size for the function
+- the function's code
+
+### Programs
+
+An SVM program consists of functions. One function is designated as the entry
+point of the program.
+
+### Execution
+
+Execution of a program begins by calling the entry point with zero arguments.
+The result of the program is then the value returned from the entry point
+function. (This avoids having special instructions to start and end a program.)
+
+Instructions are executed sequentially, unless an instruction that transfers
+execution to another location in the program is executed.
+
+#### Calling convention
+
+Functions are called using the `call` or `call.t` instructions. When a function
+is called,
+
+1. the arguments are popped off the caller's stack, as detailed in the entries for the `call` and `call.t` instructions
+1. a new frame is created, based on the information in the function's header
+1. the arguments passed by the caller are inserted into the new environment, with the first argument in slot 0 of the environment, the second in slot 1, and so on
+1. execution is transferred to the first instruction of the function
+
+When a function returns,
+
+1. the function's return value is pushed onto the stack of the caller, as detailed in the entries for the `call` and `call.t` instructions
+1. execution returns to the instruction in the caller immediately after the `call` or `call.t` instruction
+
+#### Faults
+
+Some instructions may produce faults. When a fault occurs, execution halts.
+
+Implementations are recommended to track the reason for a fault, and provide
+some mechanism for debugging a fault (such as providing a stack trace, etc).
+
+Faults are documented within each instruction's entry.
+
 ### Frames
 
-A frame consists of a
+A frame consists of an operand stack (hereafter referred to as just a stack)
+and an environment.
+
+A frame is created each time a function is called. When the function returns,
+its stack is destroyed; its environment may persist if there are new function
+values created that refer to its environment as their parent environment.
+
+#### Values in stacks and environments
+
+All SVM instructions do one of the following:
+
+- load values from an environment onto the executing function's environment
+- store values into an environment from the stack
+- operate on values on the stack only
+
+All values on stacks and in environments are either booleans, numbers, or boxed
+values (which may be any of the 7 SVM types, including booleans or numbers).
+Implementations are not required to be able to differentiate booleans, numbers
+or boxed values on stacks and in environments, but are required to track the
+types of values stored within a boxed value; this is required to implement
+instructions such as `add.g` that depend on the actual types of their operands.
+
+#### Stack
+
+A stack is used to store intermediate results and pass operands to
+instructions.
+
+When a function is called, an empty stack is created with size as specified in
+the function's header.
+
+Stacks are accessed in a strictly LIFO manner; all instructions only push or
+pop from the top of the executing function's stack.
+
+#### Environment
+
+An environment is used to store local variables and function arguments.
+
+When a function is called, a environment is created with size as specified in
+the function's header. The arguments passed to the function are placed in the
+first slots in the environment, with the first argument in slot 0, the second
+in slot 1, and so on.
+
+Environments are accessed only by the `ldl`, `ldp`, `stl` and `stp` instruction
+families, which load and store values in environments.
 
 ### Data types
 
@@ -22,23 +114,34 @@ The SVM recognises these distinct types:
 
 #### Numbers
 
-Implementations are recommended to implement number semantics following the IEEE 754 double-precision floating point specification where possible. As an allowance for platforms for which this would be too expensive, implementations may implement number semantics following the single-precision floating point specification instead.
+Implementations are recommended to implement number semantics following the
+IEEE 754 double-precision floating point specification where possible. As an
+allowance for platforms for which this would be too expensive, implementations
+may implement number semantics following the single-precision floating point
+specification instead.
 
 #### Strings
 
-Strings are arbitrary sequences of bytes (including the zero byte). SVM defines no operations on strings other than concatenation, so character encoding does not affect SVM string semantics.
+Strings are arbitrary sequences of bytes (including the zero byte). SVM defines
+no operations on strings other than concatenation, so character encoding does
+not affect SVM string semantics.
 
 #### Arrays
 
-Arrays are maps from non-negative integer numbers (indexes) to any value. Loading an unassigned index results in `undefined`.
+Arrays are maps from non-negative integer numbers (indexes) to any value.
+Loading an unassigned index results in `undefined`.
 
-Arrays have a `length` property, accessed by the primitive function `array_length`, that returns one plus the highest index that has been assigned to, or 0 if no index has been assigned to.
+Arrays have a `length` property, accessed by the primitive function
+`array_length`, that returns one plus the highest index that has been assigned
+to, or 0 if no index has been assigned to.
 
-Note: assigning `undefined` to an array index is indistinguishable except for the effect of the assignment on the array's `length`.
+Note: assigning `undefined` to an array index is indistinguishable except for
+the effect of the assignment on the array's `length`.
 
-#### Functions
+#### Function values
 
-_TODO_
+A function value is a tuple consisting of a pointer to the function's location
+in the program, and the environment in which the function value was created.
 
 ## [Instruction set](SVML-Instruction-Set)
 
@@ -46,15 +149,62 @@ _TODO_
 
 ## Program representations
 
-There are two standard representations of a SVML program. VM implementations are free to accept the representation that works best for them.
+There are two standard representations of a SVML program. VM implementations
+are free to accept the representation that works best for them.
 
-### Assembly code format
+### JSON assembly format
 
-_TODO_
+A program is an array consisting of two values:
 
-The assembly code consists of an array of arrays. Each element array represents one instruction. Each instruction has the opcode in position 0, followed by the arguments, which might include numbers, boolean values or strings, depending on the instruction.
+- the index of the entry point function in the following array
+- an array of functions
 
-### Bytecode format
+A function is an array consisting of four values:
+
+- the stack size for the function, as a number
+- the environment size for the function, as a number
+- the number of arguments expected by the function, as a number
+- the function's code, an array of instructions
+
+An instruction is an array consisting of:
+
+- the opcode in position 0
+- any arguments which may include numbers, boolean values, or strings
+
+For instructions `new.c` and `jmp` which take `<address>`es, an array consisting of the following is specified instead:
+
+- the index of the function
+- the index of the instruction in the function (for `jmp`; ignored and optional for `new.c`)
+
+For instructions `br.t` and `br` which take `<offset>`s, a number specifying the number of _instructions_ to skip is specified instead.
+
+As a TypeScript type definition:
+
+
+```typescript
+type Offset = number; // instructions to skip
+type Address = [
+    number, // function index
+    number  // instruction index within function; optional
+];
+type Instruction = [
+    number,                     // opcode
+    number | boolean | string | // arguments
+        Offset | Address
+];
+type SVMFunction = [
+    number,         // stack size
+    number,         // environment size
+    number,         // number of arguments
+    Instruction[]   // code
+];
+type Program = [
+    number,         // index of entry point function
+    SVMFunction[]
+];
+```
+
+### Binary format
 
 _TODO_
 
@@ -66,7 +216,9 @@ Header:
 * Constant pool
 * Code
 
-The code is a sequence of bytes, with segments of length 1 to 3 representing individual instructions. The first byte is the opcode, and the following bytes are the arguments.
+The code is a sequence of bytes, with segments of length 1 to 3 representing
+individual instructions. The first byte is the opcode, and the following bytes
+are the arguments.
 
 - Instructions are byte-aligned.
 - All instruction opcodes are one byte long.

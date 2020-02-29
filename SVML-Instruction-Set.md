@@ -1,5 +1,17 @@
 # Source VM instruction set
 
+## General faults
+
+Faults specific to particular instructions are documented in the entries below.
+
+Aside from those, the following faults can occur; these are presented here as
+they apply to multiple instructions.
+
+- Pushing onto a full stack
+- Popping from an empty stack
+- Loading from or storing into an invalid index in an environment
+- Running out of memory
+
 ## Mnemonic conventions
 
 For instructions that operate on values, the type of the operand(s) is
@@ -19,9 +31,10 @@ represented in the instruction mnemonic by a letter:
 
 ### `mnemonic`: instruction name
 
-Format: `opcode <operand1: type> <operand2: type>` (N bytes)
+Format: `opcode <argument1: type> <argument2: type>` (N bytes)
 
-The binary format byte count is omitted for instructions with no operands. They are 1 byte long.
+The binary format byte count is omitted for instructions with no arguments.
+They are 1 byte long.
 
 Stack before: ..., `value1: type`, `value2: type` &#9632;
 
@@ -165,6 +178,8 @@ Pushes a boxed `null` onto the stack.
 
 Format: `0x0D <address>` (5 bytes)
 
+In the JSON format, the string literal is specified directly instead.
+
 Stack before: ... &#9632;
 
 Stack after: ..., `<string>: boxed (string)` &#9632;
@@ -221,9 +236,11 @@ Pops `<a>` and `<b>` off the stack.
 
 If `<a>` and `<b>` are not boxed values, behaviour is undefined.
 
-If `<a>` and `<b>` are strings, pushes their concatenation `<c> = <a> + <b>` onto the stack.
+If `<a>` and `<b>` are strings, pushes their concatenation `<c> = <a> + <b>`
+onto the stack.
 
-If `<a>` and `<b>` are numbers, pushes their sum `<c> = <a> + <b>` onto the stack.
+If `<a>` and `<b>` are numbers, pushes their sum `<c> = <a> + <b>` onto the
+stack.
 
 Otherwise, a fault occurs.
 
@@ -235,7 +252,8 @@ Stack before: ..., `<a>: number`, `<b>: number` &#9632;
 
 Stack after: ..., `<c>: number` &#9632;
 
-Pops `<a>` and `<b>` off the stack, then pushes their sum `<c> = <a> + <b>` onto the stack.
+Pops `<a>` and `<b>` off the stack, then pushes their sum
+`<c> = <a> + <b>` onto the stack.
 
 If `<a>` and `<b>` are not numbers, behaviour is undefined.
 
@@ -251,7 +269,8 @@ Pops `<a>` and `<b>` off the stack.
 
 If `<a>` and `<b>` are not boxed values, behaviour is undefined.
 
-If `<a>` and `<b>` are numbers, pushes their difference `<c> = <a> - <b>` onto the stack.
+If `<a>` and `<b>` are numbers, pushes their difference
+`<c> = <a> - <b>` onto the stack.
 
 Otherwise, a fault occurs.
 
@@ -263,7 +282,8 @@ Stack before: ..., `<a>: number`, `<b>: number` &#9632;
 
 Stack after: ..., `<c>: number` &#9632;
 
-Pops `<a>` and `<b>` off the stack, then pushes their difference `<c> = <a> - <b>` onto the stack.
+Pops `<a>` and `<b>` off the stack, then pushes their difference
+`<c> = <a> - <b>` onto the stack.
 
 If `<a>` and `<b>` are not numbers, behaviour is undefined.
 
@@ -279,7 +299,8 @@ Pops `<a>` and `<b>` off the stack.
 
 If `<a>` and `<b>` are not boxed values, behaviour is undefined.
 
-If `<a>` and `<b>` are numbers, pushes their product `<c> = <a> * <b>` onto the stack.
+If `<a>` and `<b>` are numbers, pushes their product `<c> = <a> * <b>` onto the
+stack.
 
 Otherwise, a fault occurs.
 
@@ -291,7 +312,10 @@ Stack before: ..., `<a>: number`, `<b>: number` &#9632;
 
 Stack after: ..., `<c>: number` &#9632;
 
-Pops `<a>` and `<b>` off the stack, then pushes their product `<c> = <a> * <b>` onto the stack.
+Pops `<a>` and `<b>` off the stack, then pushes their product `<c> = <a> * <b>`
+onto the stack.
+
+If `<b>` is the number 0, a fault occurs.
 
 If `<a>` and `<b>` are not numbers, behaviour is undefined.
 
@@ -307,7 +331,8 @@ Pops `<a>` and `<b>` off the stack.
 
 If `<a>` and `<b>` are not boxed values, behaviour is undefined.
 
-If `<a>` and `<b>` are numbers, pushes their quotient `<c> = <a> / <b>` onto the stack.
+If `<a>` and `<b>` are numbers, pushes their quotient `<c> = <a> / <b>` onto the
+stack.
 
 Otherwise, a fault occurs.
 
@@ -319,7 +344,8 @@ Stack before: ..., `<a>: number`, `<b>: number` &#9632;
 
 Stack after: ..., `<c>: number` &#9632;
 
-Pops `<a>` and `<b>` off the stack, then pushes their quotient `<c> = <a> / <b>` onto the stack.
+Pops `<a>` and `<b>` off the stack, then pushes their quotient `<c> = <a> / <b>`
+onto the stack.
 
 If `<a>` and `<b>` are not numbers, behaviour is undefined.
 
@@ -862,8 +888,8 @@ Format: `0x3D <offset>`
 
 Does not modify the stack.
 
-Skips `offset` bytes starting from after the current instruction. That is, `br
-0` is a no-op.
+Skips `offset` bytes starting from after the current instruction. That is,
+`br 0` is a no-op.
 
 Note that `offset` can be negative.
 
@@ -894,9 +920,13 @@ determined by the function header as referred to by the function object.
 Behaviour is undefined if arguments on the stack are of different types
 compared to the types specified in the function header.
 
+A fault occurs if the number of arguments specified in `<numargs>` is different
+from the number of arguments expected by the function as specified in the
+function header.
+
 ### `call.t`: tail call function
 
-Format: `0x40`
+Format: `0x40 <numargs: u8>` (2 bytes)
 
 Stack before: ..., `<f>: boxed (function)`, `<a1>`, `<a2>`, ..., `<aN>` &#9632;
 
@@ -915,6 +945,10 @@ determined by the function header as referred to by the function object.
 
 Behaviour is undefined if arguments on the stack are of different types
 compared to the types specified in the function header.
+
+A fault occurs if the number of arguments specified in `<numargs>` is different
+from the number of arguments expected by the function as specified in the
+function header.
 
 ### `call.p`: call primitive function
 
@@ -1171,3 +1205,4 @@ The behaviours of `display` and `error` are implementation-defined.
 - 0x57 stream_tail
 - 0x58 stream_to_list
 - 0x59 tail
+- 0x60 stringify
