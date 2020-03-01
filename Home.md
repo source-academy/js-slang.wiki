@@ -1,4 +1,4 @@
-![](https://i.imgur.com/nNjVN3x.png)
+![](https://i.imgur.com/Piyyxqu.png)
 
 Documentation:
 * [Parser specifications](https://sicp.comp.nus.edu.sg/source)
