@@ -6,6 +6,7 @@ Documentation:
 * [Type Inferencer](Type-Inference,-in-TypeScript)
 * [Interpreter (Inspector)](Inspector)
 * [Transpiler](Transpiler)
+* [SVML Specification](SVML-Specification)
 * [WebAssembly Compiler](WebAssembly-Compiler)
 
 ## Policy on Issues and PRs
