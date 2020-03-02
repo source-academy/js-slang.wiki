@@ -1,4 +1,4 @@
-Definition: __Simple_ declarations are:
+Definition: _Simple_ declarations are:
 * function declarations and
 * let and const declarations whose right hand side have no function calls.
 
