@@ -8,10 +8,19 @@ The Source Academy allows users with an NUS course account to program some types
 
 ## Source Academy Arduino Connections
 
-* The Source Academy provides a menu for registering Arduino connections:
-  * Get new Arduino ID
-  * Set Arduino ID (for multiple students to share the same Arduino and for letting a student access their Arduino from multiple devices)
+The Source Academy provides a menu for registering Arduino connections:
+* Get new Arduino-Source-ID
+* Set Arduino-Source-ID (for multiple students to share the same Arduino and for letting a student access their Arduino from multiple devices)
 
 ## Preparation
 
-* 
+* Get a new Arduino-Source-ID using the Source Academy
+* Upload the Arduino Source runtime system to the Arduino (we need to list available Arduino configurations, with the runtime software (image?) for download)
+* Set Arduino-Source-ID in the Arduino Source runtime system (how?)
+* Turn on Arduino to run the Arduino Source runtime system
+
+## Running your program on your Arduino
+
+* Choose "Arduino" as the Source language version in the Source Academy
+* Write your Source program in the Source editor
+* Press "Run" to upload the program to the Arduino and run it.
