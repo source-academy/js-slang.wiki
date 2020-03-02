@@ -1,10 +1,10 @@
 ## Disclaimer
 
-The info below is not actually describing facts, but it serves to communicate the *vision* of the Arduino-Source-Academy project.
+The info below is not actually describing facts, but it serves to communicate the **vision** of the Arduino-Source-Academy project.
 
 ## Principles
 
-The Source Academy allows users with an NUS course account to program some typesof Arduinos using the Source language. The programming is done as usual, using the web-based programming environment Source Academy (https://sourceacademy.nus.edu.sg). When students choose "Arduino" as the language, their programs are sent to their Arduino, instead of the Source runtime system in the Source Academy browser-frontend. 
+The Source Academy allows users with an NUS course account to program some types of Arduinos using the Source language. The programming is done as usual, using the web-based programming environment Source Academy (https://sourceacademy.nus.edu.sg). When students choose "Arduino" as the language, their programs are sent to their Arduino, instead of the Source runtime system in the Source Academy browser-frontend. 
 
 ## Source Academy Arduino Connections
 
