@@ -882,6 +882,25 @@ If `condition` is a boolean and is false, does nothing.
 
 Otherwise, a fault occurs.
 
+### `br.f`: branch if false
+
+Format: `0x4A <offset>`
+
+Stack before: ..., `<condition>: boolean` &#9632;
+
+Stack after: ... &#9632;
+
+Pops `condition` off the stack.
+
+If `condition` is a boolean and is false, skips `offset` bytes starting from
+after the current instruction. That is, `br.f 0` is a no-op.
+
+Note that `offset` can be negative.
+
+If `condition` is a boolean and is true, does nothing.
+
+Otherwise, a fault occurs.
+
 ### `br`: branch
 
 Format: `0x3D <offset>`
