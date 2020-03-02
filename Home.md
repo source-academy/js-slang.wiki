@@ -9,7 +9,7 @@ Documentation:
 * [Transpiler](Transpiler)
 * [SVML Specification](SVML-Specification)
 * [WebAssembly Compiler](WebAssembly-Compiler)
-* [Arduino](Arduino)
+* [Arduino](Programming-Arduinos-using-Source-Academy)
 
 ## Policy on Issues and PRs
 
