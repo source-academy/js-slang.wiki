@@ -884,7 +884,7 @@ Otherwise, a fault occurs.
 
 ### `br.f`: branch if false
 
-Format: `0x4A <offset>`
+Format: `0x3D <offset>`
 
 Stack before: ..., `<condition>: boolean` &#9632;
 
@@ -903,7 +903,7 @@ Otherwise, a fault occurs.
 
 ### `br`: branch
 
-Format: `0x3D <offset>`
+Format: `0x3E <offset>`
 
 Does not modify the stack.
 
@@ -914,13 +914,13 @@ Note that `offset` can be negative.
 
 ### `jmp`: jump
 
-Format: `0x3E <address>`
+Format: `0x3F <address>`
 
 Jumps to `address`. Note: the current environment and stack are unchanged.
 
 ### `call`: call function
 
-Format: `0x3F <numargs: u8>` (2 bytes)
+Format: `0x40 <numargs: u8>` (2 bytes)
 
 Stack before: ..., `<f>: boxed (function)`, `<a1>`, `<a2>`, ..., `<aN>` &#9632;
 
@@ -945,7 +945,7 @@ function header.
 
 ### `call.t`: tail call function
 
-Format: `0x40 <numargs: u8>` (2 bytes)
+Format: `0x41 <numargs: u8>` (2 bytes)
 
 Stack before: ..., `<f>: boxed (function)`, `<a1>`, `<a2>`, ..., `<aN>` &#9632;
 
@@ -971,7 +971,7 @@ function header.
 
 ### `call.p`: call primitive function
 
-Format: `0x41 <id: u8> <numargs: u8>` (3 bytes)
+Format: `0x42 <id: u8> <numargs: u8>` (3 bytes)
 
 Stack before: ..., `<a1>`, `<a2>`, ..., `<aN>` &#9632;
 
@@ -991,7 +991,7 @@ compared to the specified types.
 
 ### `call.t.p`: tail call primitive function
 
-Format: `0x42 <id: u8> <numargs: u8>` (3 bytes)
+Format: `0x43 <id: u8> <numargs: u8>` (3 bytes)
 
 Stack before: ..., `<a1>`, `<a2>`, ..., `<aN>` &#9632;
 
@@ -1012,7 +1012,7 @@ compared to the specified types.
 
 ### `call.v`: call VM-internal function/native function
 
-Format: `0x43 <id: u8> <numargs: u8>`
+Format: `0x44 <id: u8> <numargs: u8>`
 
 Stack before: ..., `<a1>`, `<a2>`, ..., `<aN>` &#9632;
 
@@ -1032,7 +1032,7 @@ compared to the specified types.
 
 ### `call.t.v`: tail call VM-internal function/native function
 
-Format: `0x44 <id: u8> <numargs: u8>`
+Format: `0x45 <id: u8> <numargs: u8>`
 
 Stack before: ..., `<a1>`, `<a2>`, ..., `<aN>` &#9632;
 
@@ -1053,7 +1053,7 @@ compared to the specified types.
 
 ### `ret.g`: return boxed value
 
-Format: `0x45`
+Format: `0x46`
 
 Stack before: ..., `<retval>: boxed` &#9632;
 
@@ -1069,7 +1069,7 @@ Behaviour is undefined if `retval` is not a boxed value.
 
 ### `ret.f`: return number
 
-Format: `0x46`
+Format: `0x47`
 
 Stack before: ..., `<retval>: number` &#9632;
 
@@ -1085,7 +1085,7 @@ Behaviour is undefined if `retval` is not a number.
 
 ### `ret.b`: return boolean
 
-Format: `0x47`
+Format: `0x48`
 
 Stack before: ..., `<retval>: boolean` &#9632;
 
@@ -1101,7 +1101,7 @@ Behaviour is undefined if `retval` is not a boolean.
 
 ### `ret.u`: return undefined
 
-Format: `0x48`
+Format: `0x49`
 
 Stack before: ... &#9632;
 
@@ -1115,7 +1115,7 @@ the return value is not undefined.
 
 ### `ret.n`: return null
 
-Format: `0x49`
+Format: `0x4A`
 
 Stack before: ... &#9632;
 
@@ -1225,3 +1225,11 @@ The behaviours of `display` and `error` are implementation-defined.
 - 0x58 stream_to_list
 - 0x59 tail
 - 0x60 stringify
+
+## Machine-parseable instruction set
+
+A JSON dump of the instruction set follows.
+
+```jsx
+[[0, "nop", "no-op"], [1, "ldc.i", "load constant integer"], [2, "lgc.i", "load boxed constant integer"], [3, "ldc.f32", "load constant number (single-precision)"], [4, "lgc.f32", "load boxed constant number (single-precision)"], [5, "ldc.f64", "load constant number (double-precision)"], [6, "lgc.f64", "load boxed constant number (double-precision)"], [7, "ldc.b.0", "load constant false"], [8, "ldc.b.1", "load constant true"], [9, "lgc.b.0", "load boxed constant false"], [10, "lgc.b.1", "load boxed constant true"], [11, "lgc.u", "load boxed constant undefined"], [12, "lgc.n", "load boxed constant null"], [13, "lgc.s", "load constant string"], [14, "pop.g", "pop boxed value from stack"], [15, "pop.b", "pop boolean from stack"], [16, "pop.f", "pop number from stack"], [17, "add.g", "add boxed values"], [18, "add.f", "add numbers"], [19, "sub.g", "subtract boxed values"], [20, "sub.f", "subtract numbers"], [21, "mul.g", "multiply boxed values"], [22, "mul.f", "multiply numbers"], [23, "div.g", "divide boxed values"], [24, "div.f", "divide numbers"], [25, "mod.g", "modulo boxed values"], [26, "mod.f", "modulo numbers"], [27, "not.g", "negate boxed value"], [28, "not.b", "negate boolean"], [29, "lt.g", "less than, boxed operands"], [30, "lt.f", "less than, number operands"], [31, "gt.g", "greater than, boxed operands"], [32, "gt.f", "greater than, number operands"], [33, "le.g", "less than or equal to, boxed operands"], [34, "le.f", "less than or equal to, number operands"], [35, "ge.g", "greater than or equal to, boxed operands"], [36, "ge.f", "greater than or equal to, number operands"], [37, "eq.g", "equal, boxed operands"], [38, "eq.f", "equal, number operands"], [39, "eq.b", "equal, boolean operands"], [40, "new.c", "create function"], [41, "new.a", "create array"], [42, "ldl.g", "load boxed value from current environment"], [43, "ldl.f", "load number from current environment"], [44, "ldl.b", "load boolean from current environment"], [45, "stl.g", "store boxed value into current environment"], [46, "stl.b", "store boolean into current environment"], [47, "stl.f", "store number into current environment"], [48, "ldp.g", "load boxed value from (parent) environment"], [49, "ldp.f", "load number from (parent) environment"], [50, "ldp.b", "load boolean from (parent) environment"], [51, "stp.g", "store boxed value into (parent) environment"], [52, "stp.b", "store boolean into (parent) environment"], [53, "stp.f", "store number into (parent) environment"], [54, "lda.g", "load boxed value from array"], [55, "lda.b", "load boolean from array"], [56, "lda.f", "load number from array"], [57, "sta.g", "store boxed value into array"], [58, "sta.b", "store boolean into array"], [59, "sta.f", "store number into array"], [60, "br.t", "branch if true"], [61, "br.f", "branch if false"], [62, "br", "branch"], [63, "jmp", "jump"], [64, "call", "call function"], [65, "call.t", "tail call function"], [66, "call.p", "call primitive function"], [67, "call.t.p", "tail call primitive function"], [68, "call.v", "call VM-internal function/native function"], [69, "call.t.v", "tail call VM-internal function/native function"], [70, "ret.g", "return boxed value"], [71, "ret.f", "return number"], [72, "ret.b", "return boolean"], [73, "ret.u", "return undefined"], [74, "ret.n", "return null"]]
+```
