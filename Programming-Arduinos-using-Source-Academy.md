@@ -9,9 +9,8 @@ The Source Academy allows users with an NUS course account to program some types
 ## Source Academy Arduino Connections
 
 * The Source Academy provides a menu for registering Arduino connections:
-
-** Get new Arduino ID
-** Set Arduino ID (for multiple students to share the same Arduino and for letting a student access their Arduino from multiple devices)
+  * Get new Arduino ID
+  * Set Arduino ID (for multiple students to share the same Arduino and for letting a student access their Arduino from multiple devices)
 
 ## Preparation
 
