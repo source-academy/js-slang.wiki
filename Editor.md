@@ -6,7 +6,8 @@ The editor of the Source Academy is based on [Ace](https://ace.c9.io/). We have 
   * constants
   * comments
   * declarations (function, let, const)
+* scope-driven auto-complete (Shaowei and Cara)
 * linking to documentation of predeclared names, respecting the scope of names
 * navigation from names to their declaration, respecting the scope of names
 * refactoring of names across their scope
-* scope-driven auto-complete (Shaowei and Cara)
+
