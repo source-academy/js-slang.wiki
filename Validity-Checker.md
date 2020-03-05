@@ -30,6 +30,7 @@ If a `TypeAnnotatedNode<Node>` has `typability` `"Typed"`, it should also have a
 
 `Type` is defined below:
 
+```typescript
 export type Type = Primitive | Variable | FunctionType | List
 
 export interface Primitive {
@@ -53,3 +54,4 @@ export interface List {
   kind: 'list'
   elementType: Type
 }
+```
