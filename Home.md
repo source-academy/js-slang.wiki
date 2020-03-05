@@ -1,6 +1,7 @@
 ![](https://i.imgur.com/Piyyxqu.png)
 
 Documentation:
+* [Editor](Editor)
 * [Parser specifications](https://sicp.comp.nus.edu.sg/source)
 * [Validity Checker](Validity-Checker)
 * [Type Inferencer](Type-Inference,-in-TypeScript)
