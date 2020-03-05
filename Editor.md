@@ -1,5 +1,5 @@
 The editor of the Source Academy is based on [Ace](https://ace.c9.io/). We have built Ace modes for each Source version, which feature:
-* highlighting of:
+* syntax highlighting (Zijian)
   * keywords: keywords of the current Source version
   * forbidden words: JavaScript keywords that are not keywords of the current Source version
   * pre-declared functions
@@ -9,4 +9,4 @@ The editor of the Source Academy is based on [Ace](https://ace.c9.io/). We have 
 * linking to documentation of predeclared names, respecting the scope of names
 * navigation from names to their declaration, respecting the scope of names
 * refactoring of names across their scope
-* scope-driven auto-complete
+* scope-driven auto-complete (Shaowei and Cara)
