@@ -1,5 +1,5 @@
-:toc:
-:toc-placement!:
+:toc: macro
+:toclevels: 4
 
 == Source VM instruction set
 
