@@ -940,7 +940,7 @@ Note that `+offset+` can be negative.
 
 ==== `+jmp+`: jump
 
-Format: `+0x3F <address>+`
+Format: `+0x3F <address>+` (5 bytes)
 
 Jumps to `+address+`. Note: the current environment and stack are
 unchanged.
