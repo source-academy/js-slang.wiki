@@ -706,7 +706,7 @@ Stack before: ... ■
 
 Stack after: ..., `+<a>: boxed+` ■
 
-Pushes the value at index `+index+` in the ```+envindex+```th parent of the
+Pushes the value at index `+index+` in the ```envindex```th parent of the
 current environment onto the stack. If `+envindex+` is `+0+`, this is
 equivalent to `+ldl.g+`.
 
@@ -720,7 +720,7 @@ Stack before: ... ■
 
 Stack after: ..., `+<a>: number+` ■
 
-Pushes the value at index `+index+` in the ```+envindex+```th parent of the
+Pushes the value at index `+index+` in the ```envindex```th parent of the
 current environment onto the stack. If `+envindex+` is `+0+`, this is
 equivalent to `+ldl.f+`.
 
@@ -734,7 +734,7 @@ Stack before: ... ■
 
 Stack after: ..., `+<a>: boolean+` ■
 
-Pushes the value at index `+index+` in the ```+envindex+```th parent of the
+Pushes the value at index `+index+` in the ```envindex```th parent of the
 current environment onto the stack. If `+envindex+` is `+0+`, this is
 equivalent to `+ldl.f+`.
 
