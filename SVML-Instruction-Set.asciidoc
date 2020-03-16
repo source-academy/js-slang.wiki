@@ -749,7 +749,7 @@ Stack before: ..., `+<a>: boxed+` ■
 Stack after: ... ■
 
 Pops `+<a>+` off the stack, and stores `+<a>+` into index `+index+` in
-the `+envindex+`th parent of the current environment.
+the ``envindex``th parent of the current environment.
 
 If `+<a>+` is not a boxed value, behaviour is undefined.
 
@@ -762,7 +762,7 @@ Stack before: ..., `+<a>: boolean+` ■
 Stack after: ... ■
 
 Pops `+<a>+` off the stack, and stores `+<a>+` into index `+index+` in
-the `+envindex+`th parent of the current environment.
+the ``envindex``th parent of the current environment.
 
 If `+<a>+` is not a boolean, behaviour is undefined.
 
@@ -775,7 +775,7 @@ Stack before: ..., `+<a>: number+` ■
 Stack after: ... ■
 
 Pops `+<a>+` off the stack, and stores `+<a>+` into index `+index+` in
-the `+envindex+`th parent of the current environment.
+the ``envindex``th parent of the current environment.
 
 If `+<a>+` is not a number, behaviour is undefined.
 
