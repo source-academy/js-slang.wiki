@@ -1045,7 +1045,7 @@ compared to the specified types.
 
 ==== `+call.v+`: call VM-internal function/native function
 
-Format: `+0x44 <id: u8> <numargs: u8>+`
+Format: `+0x44 <id: u8> <numargs: u8>+` (3 bytes)
 
 Stack before: ..., `+<a1>+`, `+<a2>+`, ..., `+<aN>+` ■
 
@@ -1065,7 +1065,7 @@ compared to the specified types.
 
 ==== `+call.t.v+`: tail call VM-internal function/native function
 
-Format: `+0x45 <id: u8> <numargs: u8>+`
+Format: `+0x45 <id: u8> <numargs: u8>+` (3 bytes)
 
 Stack before: ..., `+<a1>+`, `+<a2>+`, ..., `+<aN>+` ■
 
