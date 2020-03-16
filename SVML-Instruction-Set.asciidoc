@@ -706,7 +706,7 @@ Stack before: ... ■
 
 Stack after: ..., `+<a>: boxed+` ■
 
-Pushes the value at index `+index+` in the `+envindex+`th parent of the
+Pushes the value at index `+index+` in the ```+envindex+```th parent of the
 current environment onto the stack. If `+envindex+` is `+0+`, this is
 equivalent to `+ldl.g+`.
 
@@ -720,7 +720,7 @@ Stack before: ... ■
 
 Stack after: ..., `+<a>: number+` ■
 
-Pushes the value at index `+index+` in the `+envindex+`th parent of the
+Pushes the value at index `+index+` in the ```+envindex+```th parent of the
 current environment onto the stack. If `+envindex+` is `+0+`, this is
 equivalent to `+ldl.f+`.
 
@@ -734,7 +734,7 @@ Stack before: ... ■
 
 Stack after: ..., `+<a>: boolean+` ■
 
-Pushes the value at index `+index+` in the `+envindex+`th parent of the
+Pushes the value at index `+index+` in the ```+envindex+```th parent of the
 current environment onto the stack. If `+envindex+` is `+0+`, this is
 equivalent to `+ldl.f+`.
 
@@ -742,7 +742,7 @@ If the value is not a boolean, behaviour is undefined.
 
 ==== `+stp.g+`: store boxed value into (parent) environment
 
-Format: `+0x33 <index: u8>+` (2 bytes)
+Format: `+0x33 <index: u8> <envindex: u8>+` (3 bytes)
 
 Stack before: ..., `+<a>: boxed+` ■
 
@@ -755,7 +755,7 @@ If `+<a>+` is not a boxed value, behaviour is undefined.
 
 ==== `+stp.b+`: store boolean into (parent) environment
 
-Format: `+0x34 <index: u8>+` (2 bytes)
+Format: `+0x34 <index: u8> <envindex: u8>+` (3 bytes)
 
 Stack before: ..., `+<a>: boolean+` ■
 
@@ -768,7 +768,7 @@ If `+<a>+` is not a boolean, behaviour is undefined.
 
 ==== `+stp.f+`: store number into (parent) environment
 
-Format: `+0x35 <index: u8>+` (2 bytes)
+Format: `+0x35 <index: u8> <envindex: u8>+` (3 bytes)
 
 Stack before: ..., `+<a>: number+` ■
 
@@ -889,7 +889,7 @@ Behaviour is undefined if `+value+` is not a number.
 
 ==== `+br.t+`: branch if true
 
-Format: `+0x3C <offset>+`
+Format: `+0x3C <offset>+` (5 bytes)
 
 Stack before: ..., `+<condition>: boolean+` ■
 
@@ -909,7 +909,7 @@ Otherwise, a fault occurs.
 
 ==== `+br.f+`: branch if false
 
-Format: `+0x3D <offset>+`
+Format: `+0x3D <offset>+` (5 bytes)
 
 Stack before: ..., `+<condition>: boolean+` ■
 
@@ -929,7 +929,7 @@ Otherwise, a fault occurs.
 
 ==== `+br+`: branch
 
-Format: `+0x3E <offset>+`
+Format: `+0x3E <offset>+` (5 bytes)
 
 Does not modify the stack.
 
