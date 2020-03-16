@@ -1175,6 +1175,23 @@ Pushes a copy of the topmost value on the stack onto the stack.
 
 A fault occurs if the stack is full, or the stack is empty.
 
+==== `+newenv+`: create new environment
+
+Format: `+0x4C <size: u8>+` (2 bytes)
+
+Does not modify the stack.
+
+Creates a new environment whose parent is the current environment and with
+`size` entries. Sets the current environment to the new environment.
+
+==== `+popenv+`: pop environment
+
+Format: `+0x4D+`
+
+Does not modify the stack.
+
+Sets the current environment to be the parent of the current environment.
+
 === Primitive functions
 
 The functions below correspond to the functions defined in the
