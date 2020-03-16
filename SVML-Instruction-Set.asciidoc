@@ -63,7 +63,7 @@ Does nothing.
 
 ==== `+ldc.i+`: load constant integer
 
-Format: `+0x01 <value: u32>+` (5 bytes)
+Format: `+0x01 <value: i32>+` (5 bytes)
 
 Stack before: ... ■
 
@@ -73,7 +73,7 @@ Pushes an integer with value equal to `+<value>+` onto the stack.
 
 ==== `+lgc.i+`: load boxed constant integer
 
-Format: `+0x02 <value: u32>+` (5 bytes)
+Format: `+0x02 <value: i32>+` (5 bytes)
 
 Stack before: ... ■
 
