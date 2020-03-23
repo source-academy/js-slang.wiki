@@ -23,15 +23,18 @@ The method loops through all elements of mathConstants and replaces all occurren
 This method substitutes all predefined functions in the program. What does substituting these mean? 
 
 #### substituteMain(name: es.Identifier, replacement: irreducibleNodes, target: substituterNodes): substituterNodes 
-This is a wrapper function for the **substitute** function. It provides the **substitute** function with "substituters", which is a datastructure full of functions. Each function describes how to replace a specific target type. 
 
-It also provides a map "seenBefore". This map is re-initialized every time **substituteMain** is called and therefore only keeps track of the targets seen within the **substituteMain** function. The reason why it's needed is that the substitute function will be called recursively, which would have the potential for creating infinite loops. Keeping track of what targets have been seen before allows us to only evaluate a target once. 
+This function is used for substitution, i.e. replacing the occurance of a particular object with something else (most commonly replacing a name like math_PI with a value like 3.14). It takes 3 parameters
+* The "name" parameter is what we are looking to replace (e.g. the name math_PI)
+* The "replacement" parameter is what we want to replace it with (e.g. 3.14). Not that the needs to be of the type irreducibleNodes. we therefore can't replace something with an arbitrary expression. 
+* The "target" describes where we want to do the replacement. If it e.g. refers to the entire program, we will try to do substitution everywhere. However , if it refers to a function we will only make the substitution in that function. 
 
-In summary the **substituteMain** function is to provide a closure in which we can keep seenBefore like a "global variable" in the eyes of the substitute function
+This is a wrapper function for the **substitute** function. It provides the **substitute** function with "substituters", which is a datastructure full of functions. Each function describes substitution is made for that particular type of element. 
 
+It also provides a map "seenBefore". This map is re-initialized every time **substituteMain** is called and therefore only keeps track of the targets seen within the **substituteMain** function. The reason why it's needed is that the substitute function will be called recursively, which would have the potential for creating infinite loops. Keeping track of what targets have been seen before allows us to only evaluate a target once. In summary the **substituteMain** function is to provide a closure in which we can keep seenBefore like a "global variable" in the eyes of the substitute function
 
 #### substitute(target: substituterNodes): substituterNodes
-This function performs substitution of the provided target. 
+This function uses the substituters datastructure from **substituteMain**. It finds the corresponding appropriate substituter function within this structure an uses it to substitute the provided target. 
 
 #### apply(callee: es.FunctionExpression | es.ArrowFunctionExpression, args: irreducibleNodes[]): BlockExpression | es.Expression
 
