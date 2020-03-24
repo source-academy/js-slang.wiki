@@ -1,4 +1,4 @@
-![](https://i.imgur.com/Piyyxqu.png)
+![](https://i.imgur.com/DpDl5n3.png)
 
 Documentation:
 * [Editor](Editor)
