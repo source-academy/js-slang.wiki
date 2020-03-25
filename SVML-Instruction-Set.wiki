@@ -2,11 +2,15 @@
 
 __TOC__
 
-=== General faults ===
+=== Faults ===
 
-Faults specific to particular instructions are documented in the entries below.
+Faults specific to particular instructions are documented in the entries below. In general, such faults are due to:
 
-Aside from those, the following faults can occur; these are presented here as they apply to multiple instructions.
+* type errors, for instructions that operate on boxed values
+* invalid array indexes (negative or non-integral)
+* incorrect function arity
+
+Aside from those, the following faults can be raised by any instruction; however, these faults are indicative of bugs in the compiler. A correct compiler should not produce programs that result in the following faults.
 
 * Pushing onto a full stack
 * Popping from an empty stack
@@ -306,8 +310,6 @@ Stack before: …, <code><a>: number</code>, <code><b>: number</code> ■
 Stack after: …, <code><c>: number</code> ■
 
 Pops <code><a></code> and <code><b></code> off the stack, then pushes their product <code><c> = <a> * <b></code> onto the stack.
-
-If <code><b></code> is the number 0, a fault occurs.
 
 If <code><a></code> and <code><b></code> are not numbers, behaviour is undefined.
 
@@ -993,8 +995,6 @@ Stack after: (the stack is destroyed)
 
 Pops <code>retval</code> off the stack. Makes <code>retval</code> the return value of the current function, and returns execution to the caller of the current function.
 
-A fault occurs if the current function’s signature indicates that the type of the return value is not a boxed value.
-
 Behaviour is undefined if <code>retval</code> is not a boxed value.
 
 ==== <code>ret.f</code>: return number ====
@@ -1006,8 +1006,6 @@ Stack before: …, <code><retval>: number</code> ■
 Stack after: (the stack is destroyed)
 
 Pops <code>retval</code> off the stack. Makes <code>retval</code> the return value of the current function, and returns execution to the caller of the current function.
-
-A fault occurs if the current function’s signature indicates that the type of the return value is not a number.
 
 Behaviour is undefined if <code>retval</code> is not a number.
 
@@ -1021,8 +1019,6 @@ Stack after: (the stack is destroyed)
 
 Pops <code>retval</code> off the stack. Makes <code>retval</code> the return value of the current function, and returns execution to the caller of the current function.
 
-A fault occurs if the current function’s signature indicates that the type of the return value is not a boolean.
-
 Behaviour is undefined if <code>retval</code> is not a boolean.
 
 ==== <code>ret.u</code>: return undefined ====
@@ -1035,8 +1031,6 @@ Stack after: (the stack is destroyed)
 
 Makes <code>undefined</code> the return value of the current function, and returns execution to the caller of the current function.
 
-A fault occurs if the current function’s signature indicates that the type of the return value is not undefined.
-
 ==== <code>ret.n</code>: return null ====
 
 Format: <code>0x4A</code>
@@ -1046,8 +1040,6 @@ Stack before: … ■
 Stack after: (the stack is destroyed)
 
 Makes <code>null</code> the return value of the current function, and returns execution to the caller of the current function.
-
-A fault occurs if the current function’s signature indicates that the type of the return value is not undefined.
 
 ==== <code>dup</code>: duplicate top of stack ====
 
