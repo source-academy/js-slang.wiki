@@ -31,7 +31,7 @@ For instructions that operate on values, the type of the operand(s) is represent
 
 ==== <code>mnemonic</code>: instruction name ====
 
-Format: <code>opcode &lt;argument1: type&gt; &lt;argument2: type&gt;</code> (N bytes)
+Format: <code>opcode <argument1: type> <argument2: type></code> (N bytes)
 
 The binary format byte count is omitted for instructions with no arguments. They are 1 byte long.
 
@@ -55,63 +55,63 @@ Does nothing.
 
 ==== <code>ldc.i</code>: load constant integer ====
 
-Format: <code>0x01 &lt;value: i32&gt;</code> (5 bytes)
+Format: <code>0x01 <value: i32></code> (5 bytes)
 
 Stack before: … ■
 
-Stack after: …, <code>&lt;value&gt;: number</code> ■
+Stack after: …, <code><value>: number</code> ■
 
-Pushes an integer with value equal to <code>&lt;value&gt;</code> onto the stack.
+Pushes an integer with value equal to <code><value></code> onto the stack.
 
 ==== <code>lgc.i</code>: load boxed constant integer ====
 
-Format: <code>0x02 &lt;value: i32&gt;</code> (5 bytes)
+Format: <code>0x02 <value: i32></code> (5 bytes)
 
 Stack before: … ■
 
-Stack after: …, <code>&lt;value&gt;: boxed (number)</code> ■
+Stack after: …, <code><value>: boxed (number)</code> ■
 
-Pushes a boxed integer with value equal to <code>&lt;value&gt;</code> onto the stack.
+Pushes a boxed integer with value equal to <code><value></code> onto the stack.
 
 ==== <code>ldc.f32</code>: load constant number (single-precision) ====
 
-Format: <code>0x03 &lt;number: f32&gt;</code> (5 bytes)
+Format: <code>0x03 <number: f32></code> (5 bytes)
 
 Stack before: … ■
 
-Stack after: …, <code>&lt;number&gt;: number</code> ■
+Stack after: …, <code><number>: number</code> ■
 
-Pushes a number with value equal to <code>&lt;number&gt;</code> onto the stack.
+Pushes a number with value equal to <code><number></code> onto the stack.
 
 ==== <code>lgc.f32</code>: load boxed constant number (single-precision) ====
 
-Format: <code>0x04 &lt;number: f32&gt;</code> (5 bytes)
+Format: <code>0x04 <number: f32></code> (5 bytes)
 
 Stack before: … ■
 
-Stack after: …, <code>&lt;number&gt;: boxed (number)</code> ■
+Stack after: …, <code><number>: boxed (number)</code> ■
 
-Pushes a boxed number with value equal to <code>&lt;number&gt;</code> onto the stack.
+Pushes a boxed number with value equal to <code><number></code> onto the stack.
 
 ==== <code>ldc.f64</code>: load constant number (double-precision) ====
 
-Format: <code>0x05 &lt;number: f64&gt;</code> (9 bytes)
+Format: <code>0x05 <number: f64></code> (9 bytes)
 
 Stack before: … ■
 
-Stack after: …, <code>&lt;number&gt;: number</code> ■
+Stack after: …, <code><number>: number</code> ■
 
-Pushes a number with value equal to <code>&lt;number&gt;</code> onto the stack.
+Pushes a number with value equal to <code><number></code> onto the stack.
 
 ==== <code>lgc.f64</code>: load boxed constant number (double-precision) ====
 
-Format: <code>0x06 &lt;number: f64&gt;</code> (9 bytes)
+Format: <code>0x06 <number: f64></code> (9 bytes)
 
 Stack before: … ■
 
-Stack after: …, <code>&lt;number&gt;: boxed (number)</code> ■
+Stack after: …, <code><number>: boxed (number)</code> ■
 
-Pushes a boxed number with value equal to <code>&lt;number&gt;</code> onto the stack.
+Pushes a boxed number with value equal to <code><number></code> onto the stack.
 
 ==== <code>ldc.b.0</code>: load constant false ====
 
@@ -175,13 +175,13 @@ Pushes a boxed <code>null</code> onto the stack.
 
 ==== <code>lgc.s</code>: load constant string ====
 
-Format: <code>0x0D &lt;address&gt;</code> (5 bytes)
+Format: <code>0x0D <address></code> (5 bytes)
 
 In the JSON format, the string literal is specified directly instead.
 
 Stack before: … ■
 
-Stack after: …, <code>&lt;string&gt;: boxed (string)</code> ■
+Stack after: …, <code><string>: boxed (string)</code> ■
 
 Pushes the string at the given address onto the stack.
 
@@ -191,53 +191,53 @@ The string at the given address should be null-terminated.
 
 Format: <code>0x0E</code>
 
-Stack before: …, <code>&lt;value&gt;: boxed</code> ■
+Stack before: …, <code><value>: boxed</code> ■
 
 Stack after: … ■
 
 Pops a boxed value off the stack.
 
-Behaviour is undefined if <code>&lt;value&gt;</code> is not a boxed value.
+Behaviour is undefined if <code><value></code> is not a boxed value.
 
 ==== <code>pop.b</code>: pop boolean from stack ====
 
 Format: <code>0x0F</code>
 
-Stack before: …, <code>&lt;value&gt;: boolean</code> ■
+Stack before: …, <code><value>: boolean</code> ■
 
 Stack after: … ■
 
 Pops a boolean off the stack.
 
-Behaviour is undefined if <code>&lt;value&gt;</code> is not a boolean.
+Behaviour is undefined if <code><value></code> is not a boolean.
 
 ==== <code>pop.f</code>: pop number from stack ====
 
 Format: <code>0x10</code>
 
-Stack before: …, <code>&lt;value&gt;: number</code> ■
+Stack before: …, <code><value>: number</code> ■
 
 Stack after: … ■
 
 Pops a number off the stack.
 
-Behaviour is undefined if <code>&lt;value&gt;</code> is not a number.
+Behaviour is undefined if <code><value></code> is not a number.
 
 ==== <code>add.g</code>: add boxed values ====
 
 Format: <code>0x11</code>
 
-Stack before: …, <code>&lt;a&gt;: boxed</code>, <code>&lt;b&gt;: boxed</code> ■
+Stack before: …, <code><a>: boxed</code>, <code><b>: boxed</code> ■
 
-Stack after: …, <code>&lt;c&gt;: boxed</code> ■
+Stack after: …, <code><c>: boxed</code> ■
 
-Pops <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> off the stack.
+Pops <code><a></code> and <code><b></code> off the stack.
 
-If <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> are not boxed values, behaviour is undefined.
+If <code><a></code> and <code><b></code> are not boxed values, behaviour is undefined.
 
-If <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> are strings, pushes their concatenation <code>&lt;c&gt; = &lt;a&gt; + &lt;b&gt;</code> onto the stack.
+If <code><a></code> and <code><b></code> are strings, pushes their concatenation <code><c> = <a> + <b></code> onto the stack.
 
-If <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> are numbers, pushes their sum <code>&lt;c&gt; = &lt;a&gt; + &lt;b&gt;</code> onto the stack.
+If <code><a></code> and <code><b></code> are numbers, pushes their sum <code><c> = <a> + <b></code> onto the stack.
 
 Otherwise, a fault occurs.
 
@@ -245,27 +245,27 @@ Otherwise, a fault occurs.
 
 Format: <code>0x12</code>
 
-Stack before: …, <code>&lt;a&gt;: number</code>, <code>&lt;b&gt;: number</code> ■
+Stack before: …, <code><a>: number</code>, <code><b>: number</code> ■
 
-Stack after: …, <code>&lt;c&gt;: number</code> ■
+Stack after: …, <code><c>: number</code> ■
 
-Pops <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> off the stack, then pushes their sum <code>&lt;c&gt; = &lt;a&gt; + &lt;b&gt;</code> onto the stack.
+Pops <code><a></code> and <code><b></code> off the stack, then pushes their sum <code><c> = <a> + <b></code> onto the stack.
 
-If <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> are not numbers, behaviour is undefined.
+If <code><a></code> and <code><b></code> are not numbers, behaviour is undefined.
 
 ==== <code>sub.g</code>: subtract boxed values ====
 
 Format: <code>0x13</code>
 
-Stack before: …, <code>&lt;a&gt;: boxed</code>, <code>&lt;b&gt;: boxed</code> ■
+Stack before: …, <code><a>: boxed</code>, <code><b>: boxed</code> ■
 
-Stack after: …, <code>&lt;c&gt;: boxed</code> ■
+Stack after: …, <code><c>: boxed</code> ■
 
-Pops <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> off the stack.
+Pops <code><a></code> and <code><b></code> off the stack.
 
-If <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> are not boxed values, behaviour is undefined.
+If <code><a></code> and <code><b></code> are not boxed values, behaviour is undefined.
 
-If <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> are numbers, pushes their difference <code>&lt;c&gt; = &lt;a&gt; - &lt;b&gt;</code> onto the stack.
+If <code><a></code> and <code><b></code> are numbers, pushes their difference <code><c> = <a> - <b></code> onto the stack.
 
 Otherwise, a fault occurs.
 
@@ -273,27 +273,27 @@ Otherwise, a fault occurs.
 
 Format: <code>0x14</code>
 
-Stack before: …, <code>&lt;a&gt;: number</code>, <code>&lt;b&gt;: number</code> ■
+Stack before: …, <code><a>: number</code>, <code><b>: number</code> ■
 
-Stack after: …, <code>&lt;c&gt;: number</code> ■
+Stack after: …, <code><c>: number</code> ■
 
-Pops <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> off the stack, then pushes their difference <code>&lt;c&gt; = &lt;a&gt; - &lt;b&gt;</code> onto the stack.
+Pops <code><a></code> and <code><b></code> off the stack, then pushes their difference <code><c> = <a> - <b></code> onto the stack.
 
-If <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> are not numbers, behaviour is undefined.
+If <code><a></code> and <code><b></code> are not numbers, behaviour is undefined.
 
 ==== <code>mul.g</code>: multiply boxed values ====
 
 Format: <code>0x15</code>
 
-Stack before: …, <code>&lt;a&gt;: boxed</code>, <code>&lt;b&gt;: boxed</code> ■
+Stack before: …, <code><a>: boxed</code>, <code><b>: boxed</code> ■
 
-Stack after: …, <code>&lt;c&gt;: boxed</code> ■
+Stack after: …, <code><c>: boxed</code> ■
 
-Pops <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> off the stack.
+Pops <code><a></code> and <code><b></code> off the stack.
 
-If <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> are not boxed values, behaviour is undefined.
+If <code><a></code> and <code><b></code> are not boxed values, behaviour is undefined.
 
-If <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> are numbers, pushes their product <code>&lt;c&gt; = &lt;a&gt; * &lt;b&gt;</code> onto the stack.
+If <code><a></code> and <code><b></code> are numbers, pushes their product <code><c> = <a> * <b></code> onto the stack.
 
 Otherwise, a fault occurs.
 
@@ -301,29 +301,29 @@ Otherwise, a fault occurs.
 
 Format: <code>0x16</code>
 
-Stack before: …, <code>&lt;a&gt;: number</code>, <code>&lt;b&gt;: number</code> ■
+Stack before: …, <code><a>: number</code>, <code><b>: number</code> ■
 
-Stack after: …, <code>&lt;c&gt;: number</code> ■
+Stack after: …, <code><c>: number</code> ■
 
-Pops <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> off the stack, then pushes their product <code>&lt;c&gt; = &lt;a&gt; * &lt;b&gt;</code> onto the stack.
+Pops <code><a></code> and <code><b></code> off the stack, then pushes their product <code><c> = <a> * <b></code> onto the stack.
 
-If <code>&lt;b&gt;</code> is the number 0, a fault occurs.
+If <code><b></code> is the number 0, a fault occurs.
 
-If <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> are not numbers, behaviour is undefined.
+If <code><a></code> and <code><b></code> are not numbers, behaviour is undefined.
 
 ==== <code>div.g</code>: divide boxed values ====
 
 Format: <code>0x17</code>
 
-Stack before: …, <code>&lt;a&gt;: boxed</code>, <code>&lt;b&gt;: boxed</code> ■
+Stack before: …, <code><a>: boxed</code>, <code><b>: boxed</code> ■
 
-Stack after: …, <code>&lt;c&gt;: boxed</code> ■
+Stack after: …, <code><c>: boxed</code> ■
 
-Pops <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> off the stack.
+Pops <code><a></code> and <code><b></code> off the stack.
 
-If <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> are not boxed values, behaviour is undefined.
+If <code><a></code> and <code><b></code> are not boxed values, behaviour is undefined.
 
-If <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> are numbers, pushes their quotient <code>&lt;c&gt; = &lt;a&gt; / &lt;b&gt;</code> onto the stack.
+If <code><a></code> and <code><b></code> are numbers, pushes their quotient <code><c> = <a> / <b></code> onto the stack.
 
 Otherwise, a fault occurs.
 
@@ -331,27 +331,27 @@ Otherwise, a fault occurs.
 
 Format: <code>0x18</code>
 
-Stack before: …, <code>&lt;a&gt;: number</code>, <code>&lt;b&gt;: number</code> ■
+Stack before: …, <code><a>: number</code>, <code><b>: number</code> ■
 
-Stack after: …, <code>&lt;c&gt;: number</code> ■
+Stack after: …, <code><c>: number</code> ■
 
-Pops <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> off the stack, then pushes their quotient <code>&lt;c&gt; = &lt;a&gt; / &lt;b&gt;</code> onto the stack.
+Pops <code><a></code> and <code><b></code> off the stack, then pushes their quotient <code><c> = <a> / <b></code> onto the stack.
 
-If <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> are not numbers, behaviour is undefined.
+If <code><a></code> and <code><b></code> are not numbers, behaviour is undefined.
 
 ==== <code>mod.g</code>: modulo boxed values ====
 
 Format: <code>0x19</code>
 
-Stack before: …, <code>&lt;a&gt;: boxed</code>, <code>&lt;b&gt;: boxed</code> ■
+Stack before: …, <code><a>: boxed</code>, <code><b>: boxed</code> ■
 
-Stack after: …, <code>&lt;c&gt;: boxed</code> ■
+Stack after: …, <code><c>: boxed</code> ■
 
-Pops <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> off the stack.
+Pops <code><a></code> and <code><b></code> off the stack.
 
-If <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> are not boxed values, behaviour is undefined.
+If <code><a></code> and <code><b></code> are not boxed values, behaviour is undefined.
 
-If <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> are numbers, pushes <code>&lt;c&gt; = &lt;a&gt; % &lt;b&gt;</code> onto the stack.
+If <code><a></code> and <code><b></code> are numbers, pushes <code><c> = <a> % <b></code> onto the stack.
 
 Otherwise, a fault occurs.
 
@@ -359,25 +359,25 @@ Otherwise, a fault occurs.
 
 Format: <code>0x1A</code>
 
-Stack before: …, <code>&lt;a&gt;: number</code>, <code>&lt;b&gt;: number</code> ■
+Stack before: …, <code><a>: number</code>, <code><b>: number</code> ■
 
-Stack after: …, <code>&lt;c&gt;: number</code> ■
+Stack after: …, <code><c>: number</code> ■
 
-Pops <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> off the stack, then pushes <code>&lt;c&gt; = &lt;a&gt; % &lt;b&gt;</code> onto the stack.
+Pops <code><a></code> and <code><b></code> off the stack, then pushes <code><c> = <a> % <b></code> onto the stack.
 
-If <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> are not numbers, behaviour is undefined.
+If <code><a></code> and <code><b></code> are not numbers, behaviour is undefined.
 
 ==== <code>not.g</code>: negate boxed value ====
 
 Format: <code>0x1B</code>
 
-Stack before: …, <code>&lt;a&gt;: boxed</code> ■
+Stack before: …, <code><a>: boxed</code> ■
 
-Stack after: …, <code>&lt;b&gt;: boxed</code> ■
+Stack after: …, <code><b>: boxed</code> ■
 
-Pops <code>&lt;a&gt;</code> off the stack.
+Pops <code><a></code> off the stack.
 
-If <code>&lt;a&gt;</code> is a boolean, pushes its negation <code>&lt;b&gt;</code> onto the stack.
+If <code><a></code> is a boolean, pushes its negation <code><b></code> onto the stack.
 
 Otherwise, a fault occurs.
 
@@ -385,27 +385,27 @@ Otherwise, a fault occurs.
 
 Format: <code>0x1C</code>
 
-Stack before: …, <code>&lt;a&gt;: boolean</code> ■
+Stack before: …, <code><a>: boolean</code> ■
 
-Stack after: …, <code>&lt;b&gt;: boolean</code> ■
+Stack after: …, <code><b>: boolean</code> ■
 
-Pops <code>&lt;a&gt;</code> off the stack, then pushes its negation <code>&lt;b&gt;</code> onto the stack.
+Pops <code><a></code> off the stack, then pushes its negation <code><b></code> onto the stack.
 
-If <code>&lt;a&gt;</code> is not a boolean, behaviour is undefined.
+If <code><a></code> is not a boolean, behaviour is undefined.
 
 ==== <code>lt.g</code>: less than, boxed operands ====
 
 Format: <code>0x1D</code>
 
-Stack before: …, <code>&lt;a&gt;: boxed</code>, <code>&lt;b&gt;: boxed</code> ■
+Stack before: …, <code><a>: boxed</code>, <code><b>: boxed</code> ■
 
-Stack after: …, <code>&lt;c&gt;: boolean</code> ■
+Stack after: …, <code><c>: boolean</code> ■
 
-Pops <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> off the stack.
+Pops <code><a></code> and <code><b></code> off the stack.
 
-If <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> are not boxed values, behaviour is undefined.
+If <code><a></code> and <code><b></code> are not boxed values, behaviour is undefined.
 
-If <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> are both strings or both numbers, pushes <code>&lt;c&gt; = &lt;a&gt; &lt; &lt;b&gt;</code>, with the obvious meaning if both operands are numbers, and comparing the operands by lexicographical order if they are strings.
+If <code><a></code> and <code><b></code> are both strings or both numbers, pushes <code><c> = <a> < <b></code>, with the obvious meaning if both operands are numbers, and comparing the operands by lexicographical order if they are strings.
 
 Otherwise, a fault occurs.
 
@@ -413,27 +413,27 @@ Otherwise, a fault occurs.
 
 Format: <code>0x1E</code>
 
-Stack before: …, <code>&lt;a&gt;: number</code>, <code>&lt;b&gt;: number</code> ■
+Stack before: …, <code><a>: number</code>, <code><b>: number</code> ■
 
-Stack after: …, <code>&lt;c&gt;: boolean</code> ■
+Stack after: …, <code><c>: boolean</code> ■
 
-Pops <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> off the stack, then pushes <code>&lt;c&gt; = &lt;a&gt; &lt; &lt;b&gt;</code> onto the stack.
+Pops <code><a></code> and <code><b></code> off the stack, then pushes <code><c> = <a> < <b></code> onto the stack.
 
-If <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> are not numbers, behaviour is undefined.
+If <code><a></code> and <code><b></code> are not numbers, behaviour is undefined.
 
 ==== <code>gt.g</code>: greater than, boxed operands ====
 
 Format: <code>0x1F</code>
 
-Stack before: …, <code>&lt;a&gt;: boxed</code>, <code>&lt;b&gt;: boxed</code> ■
+Stack before: …, <code><a>: boxed</code>, <code><b>: boxed</code> ■
 
-Stack after: …, <code>&lt;c&gt;: boolean</code> ■
+Stack after: …, <code><c>: boolean</code> ■
 
-Pops <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> off the stack.
+Pops <code><a></code> and <code><b></code> off the stack.
 
-If <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> are not boxed values, behaviour is undefined.
+If <code><a></code> and <code><b></code> are not boxed values, behaviour is undefined.
 
-If <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> are both strings or both numbers, pushes <code>&lt;c&gt; = &lt;a&gt; &gt; &lt;b&gt;</code>, with the obvious meaning if both operands are numbers, and comparing the operands by lexicographical order if they are strings.
+If <code><a></code> and <code><b></code> are both strings or both numbers, pushes <code><c> = <a> > <b></code>, with the obvious meaning if both operands are numbers, and comparing the operands by lexicographical order if they are strings.
 
 Otherwise, a fault occurs.
 
@@ -441,27 +441,27 @@ Otherwise, a fault occurs.
 
 Format: <code>0x20</code>
 
-Stack before: …, <code>&lt;a&gt;: number</code>, <code>&lt;b&gt;: number</code> ■
+Stack before: …, <code><a>: number</code>, <code><b>: number</code> ■
 
-Stack after: …, <code>&lt;c&gt;: boolean</code> ■
+Stack after: …, <code><c>: boolean</code> ■
 
-Pops <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> off the stack, then pushes <code>&lt;c&gt; = &lt;a&gt; &gt; &lt;b&gt;</code> onto the stack.
+Pops <code><a></code> and <code><b></code> off the stack, then pushes <code><c> = <a> > <b></code> onto the stack.
 
-If <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> are not numbers, behaviour is undefined.
+If <code><a></code> and <code><b></code> are not numbers, behaviour is undefined.
 
 ==== <code>le.g</code>: less than or equal to, boxed operands ====
 
 Format: <code>0x21</code>
 
-Stack before: …, <code>&lt;a&gt;: boxed</code>, <code>&lt;b&gt;: boxed</code> ■
+Stack before: …, <code><a>: boxed</code>, <code><b>: boxed</code> ■
 
-Stack after: …, <code>&lt;c&gt;: boolean</code> ■
+Stack after: …, <code><c>: boolean</code> ■
 
-Pops <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> off the stack.
+Pops <code><a></code> and <code><b></code> off the stack.
 
-If <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> are not boxed values, behaviour is undefined.
+If <code><a></code> and <code><b></code> are not boxed values, behaviour is undefined.
 
-If <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> are both strings or both numbers, pushes <code>&lt;c&gt; = &lt;a&gt; \&lt;= &lt;b&gt;</code>, with the obvious meaning if both operands are numbers, and comparing the operands by lexicographical order if they are strings.
+If <code><a></code> and <code><b></code> are both strings or both numbers, pushes <code><c> = <a> \<= <b></code>, with the obvious meaning if both operands are numbers, and comparing the operands by lexicographical order if they are strings.
 
 Otherwise, a fault occurs.
 
@@ -469,27 +469,27 @@ Otherwise, a fault occurs.
 
 Format: <code>0x22</code>
 
-Stack before: …, <code>&lt;a&gt;: number</code>, <code>&lt;b&gt;: number</code> ■
+Stack before: …, <code><a>: number</code>, <code><b>: number</code> ■
 
-Stack after: …, <code>&lt;c&gt;: boolean</code> ■
+Stack after: …, <code><c>: boolean</code> ■
 
-Pops <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> off the stack, then pushes <code>&lt;c&gt; = &lt;a&gt; \&lt;= &lt;b&gt;</code> onto the stack.
+Pops <code><a></code> and <code><b></code> off the stack, then pushes <code><c> = <a> \<= <b></code> onto the stack.
 
-If <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> are not numbers, behaviour is undefined.
+If <code><a></code> and <code><b></code> are not numbers, behaviour is undefined.
 
 ==== <code>ge.g</code>: greater than or equal to, boxed operands ====
 
 Format: <code>0x23</code>
 
-Stack before: …, <code>&lt;a&gt;: boxed</code>, <code>&lt;b&gt;: boxed</code> ■
+Stack before: …, <code><a>: boxed</code>, <code><b>: boxed</code> ■
 
-Stack after: …, <code>&lt;c&gt;: boolean</code> ■
+Stack after: …, <code><c>: boolean</code> ■
 
-Pops <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> off the stack.
+Pops <code><a></code> and <code><b></code> off the stack.
 
-If <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> are not boxed values, behaviour is undefined.
+If <code><a></code> and <code><b></code> are not boxed values, behaviour is undefined.
 
-If <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> are both strings or both numbers, pushes <code>&lt;c&gt; = &lt;a&gt; &gt;= &lt;b&gt;</code>, with the obvious meaning if both operands are numbers, and comparing the operands by lexicographical order if they are strings.
+If <code><a></code> and <code><b></code> are both strings or both numbers, pushes <code><c> = <a> >= <b></code>, with the obvious meaning if both operands are numbers, and comparing the operands by lexicographical order if they are strings.
 
 Otherwise, a fault occurs.
 
@@ -497,33 +497,33 @@ Otherwise, a fault occurs.
 
 Format: <code>0x24</code>
 
-Stack before: …, <code>&lt;a&gt;: number</code>, <code>&lt;b&gt;: number</code> ■
+Stack before: …, <code><a>: number</code>, <code><b>: number</code> ■
 
-Stack after: …, <code>&lt;c&gt;: boolean</code> ■
+Stack after: …, <code><c>: boolean</code> ■
 
-Pops <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> off the stack, then pushes <code>&lt;c&gt; = &lt;a&gt; &gt;= &lt;b&gt;</code> onto the stack.
+Pops <code><a></code> and <code><b></code> off the stack, then pushes <code><c> = <a> >= <b></code> onto the stack.
 
-If <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> are not numbers, behaviour is undefined.
+If <code><a></code> and <code><b></code> are not numbers, behaviour is undefined.
 
 ==== <code>eq.g</code>: equal, boxed operands ====
 
 Format: <code>0x25</code>
 
-Stack before: …, <code>&lt;a&gt;: boxed</code>, <code>&lt;b&gt;: boxed</code> ■
+Stack before: …, <code><a>: boxed</code>, <code><b>: boxed</code> ■
 
-Stack after: …, <code>&lt;c&gt;: boolean</code> ■
+Stack after: …, <code><c>: boolean</code> ■
 
-Pops <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> off the stack.
+Pops <code><a></code> and <code><b></code> off the stack.
 
-If <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> are not boxed values, behaviour is undefined.
+If <code><a></code> and <code><b></code> are not boxed values, behaviour is undefined.
 
-If <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> are of different types, pushes <code>false</code> onto the stack.
+If <code><a></code> and <code><b></code> are of different types, pushes <code>false</code> onto the stack.
 
-If <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> are both <code>undefined</code> or both <code>null</code>, pushes <code>true</code> onto the stack.
+If <code><a></code> and <code><b></code> are both <code>undefined</code> or both <code>null</code>, pushes <code>true</code> onto the stack.
 
-If <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> are both booleans, both numbers or both strings, pushes <code>true</code> onto the stack if they have the same value, otherwise pushes <code>false</code> onto the stack.
+If <code><a></code> and <code><b></code> are both booleans, both numbers or both strings, pushes <code>true</code> onto the stack if they have the same value, otherwise pushes <code>false</code> onto the stack.
 
-If <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> are both functions or both arrays, pushes <code>true</code> onto the stack if they are referentially equal i.e. they refer to the exact same array or function object, otherwise pushes <code>false</code> onto the stack.
+If <code><a></code> and <code><b></code> are both functions or both arrays, pushes <code>true</code> onto the stack if they are referentially equal i.e. they refer to the exact same array or function object, otherwise pushes <code>false</code> onto the stack.
 
 The above cases are exhaustive.
 
@@ -531,55 +531,55 @@ The above cases are exhaustive.
 
 Format: <code>0x26</code>
 
-Stack before: …, <code>&lt;a&gt;: number</code>, <code>&lt;b&gt;: number</code> ■
+Stack before: …, <code><a>: number</code>, <code><b>: number</code> ■
 
-Stack after: …, <code>&lt;c&gt;: boolean</code> ■
+Stack after: …, <code><c>: boolean</code> ■
 
-Pops <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> off the stack, then pushes <code>&lt;c&gt; = &lt;a&gt; == &lt;b&gt;</code> onto the stack.
+Pops <code><a></code> and <code><b></code> off the stack, then pushes <code><c> = <a> == <b></code> onto the stack.
 
-If <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> are not numbers, behaviour is undefined.
+If <code><a></code> and <code><b></code> are not numbers, behaviour is undefined.
 
 ==== <code>eq.b</code>: equal, boolean operands ====
 
 Format: <code>0x27</code>
 
-Stack before: …, <code>&lt;a&gt;: boolean</code>, <code>&lt;b&gt;: boolean</code> ■
+Stack before: …, <code><a>: boolean</code>, <code><b>: boolean</code> ■
 
-Stack after: …, <code>&lt;c&gt;: boolean</code> ■
+Stack after: …, <code><c>: boolean</code> ■
 
-Pops <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> off the stack, then pushes <code>&lt;c&gt; = &lt;a&gt; == &lt;b&gt;</code> onto the stack.
+Pops <code><a></code> and <code><b></code> off the stack, then pushes <code><c> = <a> == <b></code> onto the stack.
 
-If <code>&lt;a&gt;</code> and <code>&lt;b&gt;</code> are not booleans, behaviour is undefined.
+If <code><a></code> and <code><b></code> are not booleans, behaviour is undefined.
 
 ==== <code>new.c</code>: create function ====
 
-Format: <code>0x28 &lt;address&gt;</code> (5 bytes)
+Format: <code>0x28 <address></code> (5 bytes)
 
 Stack before: … ■
 
-Stack after: …, <code>&lt;c&gt;: boxed (function)</code> ■
+Stack after: …, <code><c>: boxed (function)</code> ■
 
-Pushes a new function object <code>&lt;c&gt;</code> onto the stack referring to the function at the given address.
+Pushes a new function object <code><c></code> onto the stack referring to the function at the given address.
 
 ==== <code>new.c.p</code>: create function object for primitive function ====
 
-Format: <code>0x4E &lt;id: u8&gt;</code> (2 bytes)
+Format: <code>0x4E <id: u8></code> (2 bytes)
 
 Stack before: … ■
 
-Stack after: …, <code>&lt;c&gt;: boxed (function)</code> ■
+Stack after: …, <code><c>: boxed (function)</code> ■
 
-Pushes a new function object <code>&lt;c&gt;</code> onto the stack that represents the primitive function with the given <code>&lt;id&gt;</code>.
+Pushes a new function object <code><c></code> onto the stack that represents the primitive function with the given <code><id></code>.
 
 ==== <code>new.c.v</code>: create function object for VM-internal function ====
 
-Format: <code>0x4F &lt;id: u8&gt;</code> (2 bytes)
+Format: <code>0x4F <id: u8></code> (2 bytes)
 
 Stack before: … ■
 
-Stack after: …, <code>&lt;c&gt;: boxed (function)</code> ■
+Stack after: …, <code><c>: boxed (function)</code> ■
 
-Pushes a new function object <code>&lt;c&gt;</code> onto the stack that represents the VM-internal function with the given <code>&lt;id&gt;</code>.
+Pushes a new function object <code><c></code> onto the stack that represents the VM-internal function with the given <code><id></code>.
 
 ==== <code>new.a</code>: create array ====
 
@@ -587,89 +587,89 @@ Format: <code>0x29</code>
 
 Stack before: … ■
 
-Stack after: …, <code>&lt;a&gt;: boxed (array)</code> ■
+Stack after: …, <code><a>: boxed (array)</code> ■
 
 Pushes a new empty array onto the stack.
 
 ==== <code>ldl.g</code>: load boxed value from current environment ====
 
-Format: <code>0x2A &lt;index: u8&gt;</code> (2 bytes)
+Format: <code>0x2A <index: u8></code> (2 bytes)
 
 Stack before: … ■
 
-Stack after: …, <code>&lt;a&gt;: boxed</code> ■
+Stack after: …, <code><a>: boxed</code> ■
 
-Pushes the value <code>&lt;a&gt;</code> at index <code>index</code> in the current environment onto the stack.
+Pushes the value <code><a></code> at index <code>index</code> in the current environment onto the stack.
 
 If the value at index <code>index</code> in the current environment is not a boxed value, behaviour is undefined.
 
 ==== <code>ldl.f</code>: load number from current environment ====
 
-Format: <code>0x2B &lt;index: u8&gt;</code> (2 bytes)
+Format: <code>0x2B <index: u8></code> (2 bytes)
 
 Stack before: … ■
 
-Stack after: …, <code>&lt;a&gt;: number</code> ■
+Stack after: …, <code><a>: number</code> ■
 
-Pushes the value <code>&lt;a&gt;</code> at index <code>index</code> in the current environment onto the stack.
+Pushes the value <code><a></code> at index <code>index</code> in the current environment onto the stack.
 
 If the value at index <code>index</code> in the current environment is not a number, behaviour is undefined.
 
 ==== <code>ldl.b</code>: load boolean from current environment ====
 
-Format: <code>0x2C &lt;index: u8&gt;</code> (2 bytes)
+Format: <code>0x2C <index: u8></code> (2 bytes)
 
 Stack before: … ■
 
-Stack after: …, <code>&lt;a&gt;: boolean</code> ■
+Stack after: …, <code><a>: boolean</code> ■
 
-Pushes the value <code>&lt;a&gt;</code> at index <code>index</code> in the current environment onto the stack.
+Pushes the value <code><a></code> at index <code>index</code> in the current environment onto the stack.
 
 If the value at index <code>index</code> in the current environment is not a boolean, behaviour is undefined.
 
 ==== <code>stl.g</code>: store boxed value into current environment ====
 
-Format: <code>0x2D &lt;index: u8&gt;</code> (2 bytes)
+Format: <code>0x2D <index: u8></code> (2 bytes)
 
-Stack before: …, <code>&lt;a&gt;: boxed</code> ■
+Stack before: …, <code><a>: boxed</code> ■
 
 Stack after: … ■
 
-Pops <code>&lt;a&gt;</code> off the stack and stores it in index <code>index</code> in the current environment.
+Pops <code><a></code> off the stack and stores it in index <code>index</code> in the current environment.
 
-If <code>&lt;a&gt;</code> is not a boxed value, behaviour is undefined.
+If <code><a></code> is not a boxed value, behaviour is undefined.
 
 ==== <code>stl.b</code>: store boolean into current environment ====
 
-Format: <code>0x2E &lt;index: u8&gt;</code> (2 bytes)
+Format: <code>0x2E <index: u8></code> (2 bytes)
 
-Stack before: …, <code>&lt;a&gt;: boolean</code> ■
+Stack before: …, <code><a>: boolean</code> ■
 
 Stack after: … ■
 
-Pops <code>&lt;a&gt;</code> off the stack and stores it in index <code>index</code> in the current environment.
+Pops <code><a></code> off the stack and stores it in index <code>index</code> in the current environment.
 
-If <code>&lt;a&gt;</code> is not a boolean, behaviour is undefined.
+If <code><a></code> is not a boolean, behaviour is undefined.
 
 ==== <code>stl.f</code>: store number into current environment ====
 
-Format: <code>0x2F &lt;index: u8&gt;</code> (2 bytes)
+Format: <code>0x2F <index: u8></code> (2 bytes)
 
-Stack before: …, <code>&lt;a&gt;: number</code> ■
+Stack before: …, <code><a>: number</code> ■
 
 Stack after: … ■
 
-Pops <code>&lt;a&gt;</code> off the stack and stores it in index <code>index</code> in the current environment.
+Pops <code><a></code> off the stack and stores it in index <code>index</code> in the current environment.
 
-If <code>&lt;a&gt;</code> is not a number, behaviour is undefined.
+If <code><a></code> is not a number, behaviour is undefined.
 
 ==== <code>ldp.g</code>: load boxed value from (parent) environment ====
 
-Format: <code>0x30 &lt;index: u8&gt; &lt;envindex: u8&gt;</code> (3 bytes)
+Format: <code>0x30 <index: u8> <envindex: u8></code> (3 bytes)
 
 Stack before: … ■
 
-Stack after: …, <code>&lt;a&gt;: boxed</code> ■
+Stack after: …, <code><a>: boxed</code> ■
 
 Pushes the value at index <code>index</code> in the <code>envindex</code>th parent of the current environment onto the stack. If <code>envindex</code> is <code>0</code>, this is equivalent to <code>ldl.g</code>.
 
@@ -677,11 +677,11 @@ If the value is not a boxed value, behaviour is undefined.
 
 ==== <code>ldp.f</code>: load number from (parent) environment ====
 
-Format: <code>0x31 &lt;index: u8&gt; &lt;envindex: u8&gt;</code> (3 bytes)
+Format: <code>0x31 <index: u8> <envindex: u8></code> (3 bytes)
 
 Stack before: … ■
 
-Stack after: …, <code>&lt;a&gt;: number</code> ■
+Stack after: …, <code><a>: number</code> ■
 
 Pushes the value at index <code>index</code> in the <code>envindex</code>th parent of the current environment onto the stack. If <code>envindex</code> is <code>0</code>, this is equivalent to <code>ldl.f</code>.
 
@@ -689,11 +689,11 @@ If the value is not a number, behaviour is undefined.
 
 ==== <code>ldp.b</code>: load boolean from (parent) environment ====
 
-Format: <code>0x32 &lt;index: u8&gt; &lt;envindex: u8&gt;</code> (3 bytes)
+Format: <code>0x32 <index: u8> <envindex: u8></code> (3 bytes)
 
 Stack before: … ■
 
-Stack after: …, <code>&lt;a&gt;: boolean</code> ■
+Stack after: …, <code><a>: boolean</code> ■
 
 Pushes the value at index <code>index</code> in the <code>envindex</code>th parent of the current environment onto the stack. If <code>envindex</code> is <code>0</code>, this is equivalent to <code>ldl.f</code>.
 
@@ -701,47 +701,47 @@ If the value is not a boolean, behaviour is undefined.
 
 ==== <code>stp.g</code>: store boxed value into (parent) environment ====
 
-Format: <code>0x33 &lt;index: u8&gt; &lt;envindex: u8&gt;</code> (3 bytes)
+Format: <code>0x33 <index: u8> <envindex: u8></code> (3 bytes)
 
-Stack before: …, <code>&lt;a&gt;: boxed</code> ■
+Stack before: …, <code><a>: boxed</code> ■
 
 Stack after: … ■
 
-Pops <code>&lt;a&gt;</code> off the stack, and stores <code>&lt;a&gt;</code> into index <code>index</code> in the <code>envindex</code>th parent of the current environment.
+Pops <code><a></code> off the stack, and stores <code><a></code> into index <code>index</code> in the <code>envindex</code>th parent of the current environment.
 
-If <code>&lt;a&gt;</code> is not a boxed value, behaviour is undefined.
+If <code><a></code> is not a boxed value, behaviour is undefined.
 
 ==== <code>stp.b</code>: store boolean into (parent) environment ====
 
-Format: <code>0x34 &lt;index: u8&gt; &lt;envindex: u8&gt;</code> (3 bytes)
+Format: <code>0x34 <index: u8> <envindex: u8></code> (3 bytes)
 
-Stack before: …, <code>&lt;a&gt;: boolean</code> ■
+Stack before: …, <code><a>: boolean</code> ■
 
 Stack after: … ■
 
-Pops <code>&lt;a&gt;</code> off the stack, and stores <code>&lt;a&gt;</code> into index <code>index</code> in the <code>envindex</code>th parent of the current environment.
+Pops <code><a></code> off the stack, and stores <code><a></code> into index <code>index</code> in the <code>envindex</code>th parent of the current environment.
 
-If <code>&lt;a&gt;</code> is not a boolean, behaviour is undefined.
+If <code><a></code> is not a boolean, behaviour is undefined.
 
 ==== <code>stp.f</code>: store number into (parent) environment ====
 
-Format: <code>0x35 &lt;index: u8&gt; &lt;envindex: u8&gt;</code> (3 bytes)
+Format: <code>0x35 <index: u8> <envindex: u8></code> (3 bytes)
 
-Stack before: …, <code>&lt;a&gt;: number</code> ■
+Stack before: …, <code><a>: number</code> ■
 
 Stack after: … ■
 
-Pops <code>&lt;a&gt;</code> off the stack, and stores <code>&lt;a&gt;</code> into index <code>index</code> in the <code>envindex</code>th parent of the current environment.
+Pops <code><a></code> off the stack, and stores <code><a></code> into index <code>index</code> in the <code>envindex</code>th parent of the current environment.
 
-If <code>&lt;a&gt;</code> is not a number, behaviour is undefined.
+If <code><a></code> is not a number, behaviour is undefined.
 
 ==== <code>lda.g</code>: load boxed value from array ====
 
 Format: <code>0x36</code>
 
-Stack before: …, <code>&lt;array&gt;: boxed (array)</code>, <code>&lt;index&gt;: number</code> ■
+Stack before: …, <code><array>: boxed (array)</code>, <code><index>: number</code> ■
 
-Stack after: …, <code>&lt;value&gt;: boxed</code> ■
+Stack after: …, <code><value>: boxed</code> ■
 
 Pops <code>index</code> and <code>array</code> off the stack.
 
@@ -755,9 +755,9 @@ Behaviour is undefined if the value at index <code>index</code> in array is not 
 
 Format: <code>0x37</code>
 
-Stack before: …, <code>&lt;array&gt;: boxed (array)</code>, <code>&lt;index&gt;: number</code> ■
+Stack before: …, <code><array>: boxed (array)</code>, <code><index>: number</code> ■
 
-Stack after: …, <code>&lt;value&gt;: boolean</code> ■
+Stack after: …, <code><value>: boolean</code> ■
 
 Pops <code>index</code> and <code>array</code> off the stack.
 
@@ -771,9 +771,9 @@ Behaviour is undefined if the value at index <code>index</code> in array is not 
 
 Format: <code>0x38</code>
 
-Stack before: …, <code>&lt;array&gt;: boxed (array)</code>, <code>&lt;index&gt;: number</code> ■
+Stack before: …, <code><array>: boxed (array)</code>, <code><index>: number</code> ■
 
-Stack after: …, <code>&lt;value&gt;: number</code> ■
+Stack after: …, <code><value>: number</code> ■
 
 Pops <code>index</code> and <code>array</code> off the stack.
 
@@ -787,7 +787,7 @@ Behaviour is undefined if the value at index <code>index</code> in array is not 
 
 Format: <code>0x39</code>
 
-Stack before: …, <code>&lt;array&gt;: boxed (array)</code>, <code>&lt;index&gt;: number</code>, <code>&lt;value&gt;: boxed</code> ■
+Stack before: …, <code><array>: boxed (array)</code>, <code><index>: number</code>, <code><value>: boxed</code> ■
 
 Stack after: … ■
 
@@ -803,7 +803,7 @@ Behaviour is undefined if <code>value</code> is not a boxed value.
 
 Format: <code>0x3A</code>
 
-Stack before: …, <code>&lt;array&gt;: boxed (array)</code>, <code>&lt;index&gt;: number</code>, <code>&lt;value&gt;: boolean</code> ■
+Stack before: …, <code><array>: boxed (array)</code>, <code><index>: number</code>, <code><value>: boolean</code> ■
 
 Stack after: … ■
 
@@ -819,7 +819,7 @@ Behaviour is undefined if <code>value</code> is not a boolean.
 
 Format: <code>0x3B</code>
 
-Stack before: …, <code>&lt;array&gt;: boxed (array)</code>, <code>&lt;index&gt;: number</code>, <code>&lt;value&gt;: number</code> ■
+Stack before: …, <code><array>: boxed (array)</code>, <code><index>: number</code>, <code><value>: number</code> ■
 
 Stack after: … ■
 
@@ -833,9 +833,9 @@ Behaviour is undefined if <code>value</code> is not a number.
 
 ==== <code>br.t</code>: branch if true ====
 
-Format: <code>0x3C &lt;offset&gt;</code> (5 bytes)
+Format: <code>0x3C <offset></code> (5 bytes)
 
-Stack before: …, <code>&lt;condition&gt;: boolean</code> ■
+Stack before: …, <code><condition>: boolean</code> ■
 
 Stack after: … ■
 
@@ -851,9 +851,9 @@ Otherwise, a fault occurs.
 
 ==== <code>br.f</code>: branch if false ====
 
-Format: <code>0x3D &lt;offset&gt;</code> (5 bytes)
+Format: <code>0x3D <offset></code> (5 bytes)
 
-Stack before: …, <code>&lt;condition&gt;: boolean</code> ■
+Stack before: …, <code><condition>: boolean</code> ■
 
 Stack after: … ■
 
@@ -869,7 +869,7 @@ Otherwise, a fault occurs.
 
 ==== <code>br</code>: branch ====
 
-Format: <code>0x3E &lt;offset&gt;</code> (5 bytes)
+Format: <code>0x3E <offset></code> (5 bytes)
 
 Does not modify the stack.
 
@@ -879,17 +879,17 @@ Note that <code>offset</code> can be negative.
 
 ==== <code>jmp</code>: jump ====
 
-Format: <code>0x3F &lt;address&gt;</code> (5 bytes)
+Format: <code>0x3F <address></code> (5 bytes)
 
 Jumps to <code>address</code>. Note: the current environment and stack are unchanged.
 
 ==== <code>call</code>: call function ====
 
-Format: <code>0x40 &lt;numargs: u8&gt;</code> (2 bytes)
+Format: <code>0x40 <numargs: u8></code> (2 bytes)
 
-Stack before: …, <code>&lt;f&gt;: boxed (function)</code>, <code>&lt;a1&gt;</code>, <code>&lt;a2&gt;</code>, …, <code>&lt;aN&gt;</code> ■
+Stack before: …, <code><f>: boxed (function)</code>, <code><a1></code>, <code><a2></code>, …, <code><aN></code> ■
 
-Stack after: …, <code>&lt;r&gt;</code> ■
+Stack after: …, <code><r></code> ■
 
 Pops the arguments to be passed to the function off the stack in reverse order, followed by the function to be called. That is, pop the last argument, followed by the second last, and so on, until the first argument, then the function.
 
@@ -899,13 +899,13 @@ The type of arguments to be popped, and the type of the return value, is determi
 
 Behaviour is undefined if arguments on the stack are of different types compared to the types specified in the function header.
 
-A fault occurs if the number of arguments specified in <code>&lt;numargs&gt;</code> is different from the number of arguments expected by the function as specified in the function header.
+A fault occurs if the number of arguments specified in <code><numargs></code> is different from the number of arguments expected by the function as specified in the function header.
 
 ==== <code>call.t</code>: tail call function ====
 
-Format: <code>0x41 &lt;numargs: u8&gt;</code> (2 bytes)
+Format: <code>0x41 <numargs: u8></code> (2 bytes)
 
-Stack before: …, <code>&lt;f&gt;: boxed (function)</code>, <code>&lt;a1&gt;</code>, <code>&lt;a2&gt;</code>, …, <code>&lt;aN&gt;</code> ■
+Stack before: …, <code><f>: boxed (function)</code>, <code><a1></code>, <code><a2></code>, …, <code><aN></code> ■
 
 Stack after: (the stack is destroyed)
 
@@ -917,15 +917,15 @@ The type of arguments to be popped, and the type of the return value, is determi
 
 Behaviour is undefined if arguments on the stack are of different types compared to the types specified in the function header.
 
-A fault occurs if the number of arguments specified in <code>&lt;numargs&gt;</code> is different from the number of arguments expected by the function as specified in the function header.
+A fault occurs if the number of arguments specified in <code><numargs></code> is different from the number of arguments expected by the function as specified in the function header.
 
 ==== <code>call.p</code>: call primitive function ====
 
-Format: <code>0x42 &lt;id: u8&gt; &lt;numargs: u8&gt;</code> (3 bytes)
+Format: <code>0x42 <id: u8> <numargs: u8></code> (3 bytes)
 
-Stack before: …, <code>&lt;a1&gt;</code>, <code>&lt;a2&gt;</code>, …, <code>&lt;aN&gt;</code> ■
+Stack before: …, <code><a1></code>, <code><a2></code>, …, <code><aN></code> ■
 
-Stack after: …, <code>&lt;r&gt;</code> ■
+Stack after: …, <code><r></code> ■
 
 Pops the arguments to be passed to the function off the stack in reverse order. That is, pop the last argument, followed by the second last, and so on, until the first argument.
 
@@ -937,9 +937,9 @@ Behaviour is undefined if arguments on the stack are of different types compared
 
 ==== <code>call.t.p</code>: tail call primitive function ====
 
-Format: <code>0x43 &lt;id: u8&gt; &lt;numargs: u8&gt;</code> (3 bytes)
+Format: <code>0x43 <id: u8> <numargs: u8></code> (3 bytes)
 
-Stack before: …, <code>&lt;a1&gt;</code>, <code>&lt;a2&gt;</code>, …, <code>&lt;aN&gt;</code> ■
+Stack before: …, <code><a1></code>, <code><a2></code>, …, <code><aN></code> ■
 
 Stack after: (the stack is destroyed)
 
@@ -953,11 +953,11 @@ Behaviour is undefined if arguments on the stack are of different types compared
 
 ==== <code>call.v</code>: call VM-internal function/native function ====
 
-Format: <code>0x44 &lt;id: u8&gt; &lt;numargs: u8&gt;</code> (3 bytes)
+Format: <code>0x44 <id: u8> <numargs: u8></code> (3 bytes)
 
-Stack before: …, <code>&lt;a1&gt;</code>, <code>&lt;a2&gt;</code>, …, <code>&lt;aN&gt;</code> ■
+Stack before: …, <code><a1></code>, <code><a2></code>, …, <code><aN></code> ■
 
-Stack after: …, <code>&lt;r&gt;</code> ■
+Stack after: …, <code><r></code> ■
 
 Pops the arguments to be passed to the function off the stack in reverse order. That is, pop the last argument, followed by the second last, and so on, until the first argument.
 
@@ -969,9 +969,9 @@ Behaviour is undefined if arguments on the stack are of different types compared
 
 ==== <code>call.t.v</code>: tail call VM-internal function/native function ====
 
-Format: <code>0x45 &lt;id: u8&gt; &lt;numargs: u8&gt;</code> (3 bytes)
+Format: <code>0x45 <id: u8> <numargs: u8></code> (3 bytes)
 
-Stack before: …, <code>&lt;a1&gt;</code>, <code>&lt;a2&gt;</code>, …, <code>&lt;aN&gt;</code> ■
+Stack before: …, <code><a1></code>, <code><a2></code>, …, <code><aN></code> ■
 
 Stack after: (the stack is destroyed)
 
@@ -987,7 +987,7 @@ Behaviour is undefined if arguments on the stack are of different types compared
 
 Format: <code>0x46</code>
 
-Stack before: …, <code>&lt;retval&gt;: boxed</code> ■
+Stack before: …, <code><retval>: boxed</code> ■
 
 Stack after: (the stack is destroyed)
 
@@ -1001,7 +1001,7 @@ Behaviour is undefined if <code>retval</code> is not a boxed value.
 
 Format: <code>0x47</code>
 
-Stack before: …, <code>&lt;retval&gt;: number</code> ■
+Stack before: …, <code><retval>: number</code> ■
 
 Stack after: (the stack is destroyed)
 
@@ -1015,7 +1015,7 @@ Behaviour is undefined if <code>retval</code> is not a number.
 
 Format: <code>0x48</code>
 
-Stack before: …, <code>&lt;retval&gt;: boolean</code> ■
+Stack before: …, <code><retval>: boolean</code> ■
 
 Stack after: (the stack is destroyed)
 
@@ -1053,9 +1053,9 @@ A fault occurs if the current function’s signature indicates that the type of 
 
 Format: <code>0x4B</code>
 
-Stack before: … <code>&lt;value&gt;</code> ■
+Stack before: … <code><value></code> ■
 
-Stack after: … <code>&lt;value&gt;</code>, <code>&lt;value&gt;</code> ■
+Stack after: … <code><value></code>, <code><value></code> ■
 
 Pushes a copy of the topmost value on the stack onto the stack.
 
@@ -1063,7 +1063,7 @@ A fault occurs if the stack is full, or the stack is empty.
 
 ==== <code>newenv</code>: create new environment ====
 
-Format: <code>0x4C &lt;size: u8&gt;</code> (2 bytes)
+Format: <code>0x4C <size: u8></code> (2 bytes)
 
 Does not modify the stack.
 
