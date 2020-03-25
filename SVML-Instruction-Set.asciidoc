@@ -1282,7 +1282,7 @@ The behaviours of `+display+` and `+error+` are implementation-defined.
 * 0x4f stream_for_each
 * 0x50 stream_length
 * 0x51 stream_map
-* 0x52 stream_member
+* 0x52 `stream_member`
 * 0x53 stream_ref
 * 0x54 stream_remove
 * 0x55 stream_remove_all
