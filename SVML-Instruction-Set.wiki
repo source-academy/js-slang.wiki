@@ -461,7 +461,7 @@ Pops <code><a></code> and <code><b></code> off the stack.
 
 If <code><a></code> and <code><b></code> are not boxed values, behaviour is undefined.
 
-If <code><a></code> and <code><b></code> are both strings or both numbers, pushes <code><c> = <a> \<= <b></code>, with the obvious meaning if both operands are numbers, and comparing the operands by lexicographical order if they are strings.
+If <code><a></code> and <code><b></code> are both strings or both numbers, pushes <code><c> = <a> <= <b></code>, with the obvious meaning if both operands are numbers, and comparing the operands by lexicographical order if they are strings.
 
 Otherwise, a fault occurs.
 
@@ -473,7 +473,7 @@ Stack before: …, <code><a>: number</code>, <code><b>: number</code> ■
 
 Stack after: …, <code><c>: boolean</code> ■
 
-Pops <code><a></code> and <code><b></code> off the stack, then pushes <code><c> = <a> \<= <b></code> onto the stack.
+Pops <code><a></code> and <code><b></code> off the stack, then pushes <code><c> = <a> <= <b></code> onto the stack.
 
 If <code><a></code> and <code><b></code> are not numbers, behaviour is undefined.
 
