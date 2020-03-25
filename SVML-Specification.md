@@ -5,7 +5,7 @@ machine code (byte code) format for Virtual Machine implementations of Source.
 
 ## VM structure
 
-### Functions
+### Function definitions
 
 All code in an SVM program exists within functions. A function (distinct from a
 function value) consists of
@@ -185,7 +185,7 @@ As a TypeScript type definition:
 type Offset = number; // instructions to skip
 type Address = [
     number, // function index
-    number  // instruction index within function; optional
+    Offset  // instruction index within function; optional
 ];
 type Instruction = [
     number,                     // opcode
