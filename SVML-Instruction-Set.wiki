@@ -369,6 +369,34 @@ Pops <code><a></code> and <code><b></code> off the stack, then pushes <code><c> 
 
 If <code><a></code> and <code><b></code> are not numbers, behaviour is undefined.
 
+==== <code>neg.g</code>: negate boxed value ====
+
+Format: <code>0x50</code>
+
+Stack before: …, <code><a>: boxed</code> ■
+
+Stack after: …, <code><b>: boxed</code> ■
+
+Pops <code><a></code> off the stack.
+
+If <code><a></code> is not a boxed value, behaviour is undefined.
+
+If <code><a></code> is a number, pushes <code><b> = -<a></code> onto the stack.
+
+Otherwise, a fault occurs.
+
+==== <code>neg.f</code>: negate number ====
+
+Format: <code>0x51</code>
+
+Stack before: …, <code><a>: number</code> ■
+
+Stack after: …, <code><b>: number</code> ■
+
+Pops <code><a></code> off the stack, then pushes <code><b> = -<a></code> onto the stack.
+
+If <code><a></code> is not a number, behaviour is undefined.
+
 ==== <code>not.g</code>: negate boxed value ====
 
 Format: <code>0x1B</code>
@@ -550,6 +578,52 @@ Stack before: …, <code><a>: boolean</code>, <code><b>: boolean</code> ■
 Stack after: …, <code><c>: boolean</code> ■
 
 Pops <code><a></code> and <code><b></code> off the stack, then pushes <code><c> = <a> == <b></code> onto the stack.
+
+If <code><a></code> and <code><b></code> are not booleans, behaviour is undefined.
+
+==== <code>neq.g</code>: not equal, boxed operands ====
+
+Format: <code>0x52</code>
+
+Stack before: …, <code><a>: boxed</code>, <code><b>: boxed</code> ■
+
+Stack after: …, <code><c>: boolean</code> ■
+
+Pops <code><a></code> and <code><b></code> off the stack.
+
+If <code><a></code> and <code><b></code> are not boxed values, behaviour is undefined.
+
+If <code><a></code> and <code><b></code> are of different types, pushes <code>true</code> onto the stack.
+
+If <code><a></code> and <code><b></code> are both <code>undefined</code> or both <code>null</code>, pushes <code>false</code> onto the stack.
+
+If <code><a></code> and <code><b></code> are both booleans, both numbers or both strings, pushes <code>false</code> onto the stack if they have the same value, otherwise pushes <code>true</code> onto the stack.
+
+If <code><a></code> and <code><b></code> are both functions or both arrays, pushes <code>false</code> onto the stack if they are referentially equal i.e. they refer to the exact same array or function object, otherwise pushes <code>true</code> onto the stack.
+
+The above cases are exhaustive.
+
+==== <code>neq.f</code>: not equal, number operands ====
+
+Format: <code>0x53</code>
+
+Stack before: …, <code><a>: number</code>, <code><b>: number</code> ■
+
+Stack after: …, <code><c>: boolean</code> ■
+
+Pops <code><a></code> and <code><b></code> off the stack, then pushes <code><c> = <a> != <b></code> onto the stack.
+
+If <code><a></code> and <code><b></code> are not numbers, behaviour is undefined.
+
+==== <code>neq.b</code>: not equal, boolean operands ====
+
+Format: <code>0x54</code>
+
+Stack before: …, <code><a>: boolean</code>, <code><b>: boolean</code> ■
+
+Stack after: …, <code><c>: boolean</code> ■
+
+Pops <code><a></code> and <code><b></code> off the stack, then pushes <code><c> = <a> != <b></code> onto the stack.
 
 If <code><a></code> and <code><b></code> are not booleans, behaviour is undefined.
 
@@ -1251,5 +1325,10 @@ A JSON dump of the instruction set follows.
   [76, "newenv", "create new environment"],
   [77, "popenv", "pop environment"],
   [78, "new.c.p", "create primitive function object"],
-  [79, "new.c.v", "create VM-internal function object"]
+  [79, "new.c.v", "create VM-internal function object"],
+  [80, "neg.g", "negate boxed value"],
+  [81, "neg.f", "negate number"],
+  [82, "neq.g", "not equal, boxed operands"],
+  [83, "neq.f", "not equal, number operands"],
+  [84, "neq.b", "not equal, boolean operands"]
 ]</pre>
