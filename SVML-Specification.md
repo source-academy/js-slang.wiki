@@ -296,4 +296,6 @@ pop.f
 
 should result in the following (hex) bytes:
 
-`01 7B 00 00 00 10`
+```
+01 7B 00 00 00 10
+```
