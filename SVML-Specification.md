@@ -1,7 +1,11 @@
 # Source Virtual Machine Language
 
-This page serves as a repository for preliminary specification of a virtual
-machine code (byte code) format for Virtual Machine implementations of Source.
+The Source Virtual Machine Language defines a virtual machine with a set of instructions,
+and an associated JSON assembly and binary format.
+
+It is intended as a compilation target for the Source language that is suitable
+not only for efficient execution on normal PCs, but also low-power machines like
+microcontrollers (e.g. Arduino).
 
 ## VM structure
 
