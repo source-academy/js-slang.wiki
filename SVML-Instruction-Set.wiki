@@ -10,7 +10,7 @@ Faults specific to particular instructions are documented in the entries below. 
 * invalid array indexes (negative or non-integral)
 * incorrect function arity
 
-Aside from those, the following faults can be raised by any instruction; however, these faults are indicative of bugs in the compiler. A correct compiler should not produce programs that result in the following faults.
+<p>Aside from those, the following faults can be raised by any instruction; however, these faults are indicative of bugs in the compiler. A correct compiler should not produce programs that result in the following faults.
 
 * Pushing onto a full stack
 * Popping from an empty stack
