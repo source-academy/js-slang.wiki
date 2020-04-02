@@ -127,11 +127,11 @@
        ```javascript
          {
            name: 'navigate',
-             bindKey: {
-               win: 'Ctrl-B',
-                 mac: 'Command-B'
-             },
-               exec: this.handleNavigate
+           bindKey: {
+             win: 'Ctrl-B',
+             mac: 'Command-B'
+           },
+           exec: this.handleNavigate
          },
          
          
