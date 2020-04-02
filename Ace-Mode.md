@@ -1,5 +1,3 @@
-# Ace Mode
-
 - The previous editor mode is adapted from the built-in [javascript mode](https://github.com/ajaxorg/ace-builds/blob/master/src-noconflict/mode-javascript.js) from ace-builds. Previously, js-slang makes use of the default javascript mode from the ace-builds library. However, as Source Academy is growing in size, there is an ergent need to customize the editor mode to better suit the need of Source Academy.
 
 
