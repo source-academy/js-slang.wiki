@@ -1240,6 +1240,7 @@ The behaviours of <code>display</code> and <code>error</code> are implementation
 * <code>0x58</code>: <code>stream_to_list</code>
 * <code>0x59</code>: <code>tail</code>
 * <code>0x60</code>: <code>stringify</code>
+* <code>0x61</code>: <code>prompt</code>
 
 === Machine-parseable instruction set ===
 
