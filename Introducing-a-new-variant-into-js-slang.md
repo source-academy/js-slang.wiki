@@ -1,6 +1,4 @@
-# Adding a new language variant to Source Academy
-
-## Code in `js-slang`
+# Code in `js-slang`
 1. Add variant type `src/types.ts`
 2. Ensure there is some way to access the new variant (typically through `src/index.ts`'s `runInContext`
 3. Add support for syntax highlighting on frontend `src/editors/ace/modes/source.ts`
@@ -8,7 +6,7 @@
     - Add folder names to targets to create json for pre-declared constants / functions `scripts/autocomplete.sh`
     - Add entry to builtins so frontend can reference them. Key should be in the format of 'chap_variant', where chap is the chapter number, and variant is the name of the variant type on the FRONTEND. e.g. '3_concurrent' `src/editors/ace/docTooltip/index.ts`
 
-## Documentation in `js-slang`
+# Documentation in `js-slang`
 For filenames, replace all instances of 
   - chap with the associated chapter number (e.g. 3)
   - variant with the associated variant (e.g. concurrency)
@@ -25,7 +23,7 @@ so for first example, it would be `docs/md/README_3_CONCURRENCY.md`
 5. Add latex file to describe speicification of new variant `docs/specs/source_chap_variant.md`
 
 
-## Code in `cadet-frontend`
+# Code in `cadet-frontend`
 In `src/reducers/states.ts`, add:
 - chapter, variant object in `sourceLanguages`
 - variant to display name in `variantDisplay`
