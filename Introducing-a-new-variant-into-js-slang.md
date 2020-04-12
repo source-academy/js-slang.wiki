@@ -3,7 +3,7 @@
 2. Ensure there is some way to access the new variant (typically through `src/index.ts`'s `runInContext`
 3. Add support for syntax highlighting on frontend `src/editors/ace/modes/source.ts`
 4. Add support for prompts on frontend (after docs are done)
-    - Add folder names to targets to create json for pre-declared constants / functions `scripts/autocomplete.sh`
+    - Add folder names to targets to create json for pre-declared constants / functions `scripts/updateAutocompleteDocs.js`
     - Add entry to builtins so frontend can reference them. Key should be in the format of 'chap_variant', where chap is the chapter number, and variant is the name of the variant type on the FRONTEND. e.g. '3_concurrent' `src/editors/ace/docTooltip/index.ts`
 
 # Documentation in `js-slang`
