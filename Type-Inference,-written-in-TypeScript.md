@@ -58,7 +58,7 @@ Type inferencers are allowed and encouraged to infer `integer` types whenever po
 
 ```json
 { "kind" : "pair",
-  "headType" : Type
+  "headType" : Type,
   "tailType" : Type
 }
 ```
