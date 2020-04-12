@@ -54,6 +54,15 @@ Type inferencers are allowed and encouraged to infer `integer` types whenever po
 }
 ```
 
+* Pair types: 
+
+```json
+{ "kind" : "pair",
+  "headType" : Type
+  "tailType" : Type
+}
+```
+
 ## Representing syntax trees
 
 To represent inferred types, let's put them on the "inferredType" field:
