@@ -27,4 +27,3 @@ so for first example, it would be `docs/md/README_3_CONCURRENCY.md`
 In `src/reducers/states.ts`, add:
 - chapter, variant object in `sourceLanguages`
 - variant to display name in `variantDisplay`
-- chapter name to chapter, variant object for url parsing in `languageURLNames`
