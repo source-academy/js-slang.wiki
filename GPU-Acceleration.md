@@ -6,6 +6,7 @@ This page outlines the current work done to write source programs that can be ac
 
 Try it out here: https://source-gpu.herokuapp.com/ <br/>
 Source Code: https://github.com/rrtheonlyone/js-slang/tree/add-gpu
+Slides: https://bit.ly/3cjZrdX
 
 ## Graphical Processing Unit (GPU) to perform arbitrary computation
 
