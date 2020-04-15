@@ -15,7 +15,7 @@ So if the inputs were actually numerical data signifying something other than co
 
 _Ref: "Cuda by Example, An introduction to General-Purpose GPU programming", chapter 1, 1.3.2_
 
-## The GPU.js library => javascript to WebGL/...
+## The GPU.js library
 
 https://github.com/gpujs/gpu.js
 
