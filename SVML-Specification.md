@@ -268,6 +268,7 @@ Each `Constant` should be aligned to 4 bytes.
 | Data                | `u8[]`          |
 
 * The length of Data is equal to Length in the constant header.
+* Data must be null-terminated; the null terminator should be included in its length.
 
 #### `Function` structure
 
