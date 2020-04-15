@@ -5,7 +5,7 @@
 This page outlines the current work done to write source programs that can be accelerated using a GPU. The documentation will cover the techniques employed to do GPU acceleration and the language syntax to allow this form of acceleration.
 
 Try it out here: https://source-gpu.herokuapp.com/ <br/>
-Source Code: https://github.com/rrtheonlyone/js-slang/tree/add-gpu
+Source Code: https://github.com/rrtheonlyone/js-slang/tree/add-gpu <br/>
 Slides: https://bit.ly/3cjZrdX
 
 ## Graphical Processing Unit (GPU) to perform arbitrary computation
