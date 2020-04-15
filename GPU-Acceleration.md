@@ -207,47 +207,6 @@ for (let i = 0; i < 10; i = i + 1) {
 res[r][c] = sum;
 ```
 
-## Transpilation Process
-
-GPU Transpilation is achieved by doing a syntatic conversion using the Abstract Syntax Representation of a **`source`** program. If the necessary specifications are met, the code is converted to a code form from **`GPU.js`** library (https://gpu.rocks/). The library will convert the javascript code into a language that can be run by the GPU.
-
-Consider the matrix multiplication **`gpu-source`** program above:
-
-```javascript=
-for (let r = 0; r < R; r = r + 1) {
-    for (let c = 0; c < C; c = c + 1) {
-        let sum = 0;
-        for (let i = 0; i < N; i = i + 1) {
-            sum += mat[r][i] * mat[i][c]  l
-        }
-        res[r][c] = sum;
-    }
-}
-```
-
-This will be transpiled to:
-
-```javascript=
-res = __createKernal2D(mat, f, R, C)
-
-// where...
-// 
-// mat is input array
-// 
-// f = () => {
-//     let sum = 0;
-//     for (let i = 0; i < N; i = i + 1) {
-//         sum += mat[this.thread.x][i] * mat[i][this.thread.y]  
-//     }
-//     return sum;
-// }
-//
-// R and C are end of loop (to set output)
-//
-//
-// __createKernel2D is a builtin function that calls 
-// gpu.js library code
-```
 
 
 
