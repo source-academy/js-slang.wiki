@@ -1,4 +1,4 @@
-# Introduction
+# Overview
 The stepper is a tool that allows for a better understanding of the substitution model by displaying the program’s evaluation steps.
 
 # Usage
