@@ -18,9 +18,9 @@ so for first example, it would be `docs/md/README_3_CONCURRENCY.md`
     - Variant README `docs/md/README_chap_variant.md`
     - Library README `docs/md/variant.md`
 2. Edit top level README to link to new variant's page `docs/md/README_TOP.md`
-3. Add js library with documentation headers to describe pre-declared functions `docs/lib/variant.js`
+3. If your variant has a library: Add js library with documentation headers to describe pre-declared functions `docs/lib/variant.js`
 4. Setup `jsdoc.sh` to convert md files to html `scripts/jsdoc.sh`
-5. Add latex file to describe speicification of new variant `docs/specs/source_chap_variant.md`
+5. Add latex file to describe specification of new variant `docs/specs/source_chap_variant.md`
 
 
 # Code in `cadet-frontend`
