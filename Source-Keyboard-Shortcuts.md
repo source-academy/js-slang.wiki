@@ -1,5 +1,3 @@
-## Syntax-directed editing for Source
-
 | Windows/Linux                  | Mac                            | Action                         |
 |:-------------------------------|:-------------------------------|:-------------------------------|
 | Ctrl-B | Command-B | Bring cursor to declaration or look up online reference; cursor must be at a name |
