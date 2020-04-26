@@ -5,3 +5,7 @@ There are three major evaluation strategies used by programming languages today:
 * **Lazy** or **call-by-need** evaluation, where all arguments in a function application are evaluated the first time they are needed in the body of the function being applied. The result of this evaluation is memoized and used again if the argument is needed later in the function body.
 
 The regular Source language, like most programming languages, uses strict evaluation. However, only minor changes are required in the implementation of the language to introduce lazy evaluation as discussed in section 4.2 of SICPJS. In this document, we give a brief overview of the specification of "Lazy Source," and discuss our implementation in the interpreter and transpiler of `js-slang`. We conclude with some example programs demonstrating the expressive power afforded by lazy evaluation to the programmer.
+
+## Specification
+
+Because Lazy evaluation makes the exact point at which arguments to a function will be evaluated, lazy evaluation is only useful in the context of pure functional programming, where there are no side-effects and variable mutability. For this reason, "Lazy Source" comprises only lazy versions of Source§1 and Source§2. The full specification of Source  §1 Lazy is available [here](https://sicp.comp.nus.edu.sg/source/source_1_lazy.pdf), and the full specification of Source §2 Lazy is available [here](https://sicp.comp.nus.edu.sg/source/source_2_lazy.pdf).
