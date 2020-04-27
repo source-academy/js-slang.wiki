@@ -62,7 +62,7 @@ class Thunk {
 
 const delayIt = (exp: es.Node, env: Environment): Thunk => new Thunk(exp, env)
 ```
-Forcing thunks is achieved through mutual recursion of `forceIt` and `actualValue`:
+Forcing thunks is achieved through mutual recursion of `forceIt` and `actualValue`. We take care to evaluate the expression of a thunk in its associated environment:
 
 ```js
 function* forceIt(val: any, context: Context): Value {
@@ -85,3 +85,73 @@ export function* actualValue(exp: es.Node, context: Context): Value {
 }
 ```
 This mutual recursion is necessary to ensure that `actualValue` doesn't return any thunks. If `evalRes` were computed by simply evaluating `val.exp` in `forceIt`, it could itself be a thunk. Calling `actualValue` within `forceIt` ensures that any thunks within the original thunk are also forced.
+
+The heart of the toggle-ability of lazy evaluation is in the helper function `getArgs` used in function application. Here, we delay arguments if lazy evaluation is enabled, and force their evaluation if not:
+
+```js
+function* getArgs(context: Context, call: es.CallExpression) {
+  const args = []
+  for (const arg of call.arguments) {
+    if (context.variant !== 'lazy') {
+      args.push(yield* actualValue(arg, context))
+    } else {
+      args.push(delayIt(arg, currentEnvironment(context)))
+    }
+  }
+  return args
+}
+```
+We use `getArgs` to evaluate function call expressions. Note that we must compute the actual value of `node.callee`, because we must have an actual function to apply, and not a thunk.
+
+```js
+export const evaluators: { [nodeType: string]: Evaluator<es.Node> } = {
+  ...
+  CallExpression: function*(node: es.CallExpression, context: Context) {
+    const callee = yield* actualValue(node.callee, context)
+    const args = yield* getArgs(context, node)
+    ...
+    const result = yield* apply(context, callee, args, node, thisContext)
+    return result
+  },
+  ...
+}
+```
+In `apply`, we must only take care to force the evaluation of function arguments if the function being applied is a non-lazy built-in:
+```js
+export function* apply(
+  context: Context,
+  fun: Closure | Value,
+  args: (Thunk | Value)[],
+  node: es.CallExpression,
+  thisContext?: Value
+) {
+  let result: Value
+  let total = 0
+
+  while (!(result instanceof ReturnValue)) {
+    if (fun instanceof Closure) {
+      ... // User-defined functions
+      if (result instanceof TailCallReturnValue) {
+       ...
+    } else if (fun instanceof LazyBuiltIn) {
+       ...
+    } else if (typeof fun === 'function') { // Strict built-ins
+      try {
+        const forcedArgs = []
+
+        for (const arg of args) {
+          forcedArgs.push(yield* forceIt(arg, context))
+        }
+
+        result = fun.apply(thisContext, forcedArgs)
+        break
+      } catch (e) {
+        ...
+      }
+    } else {
+      return handleRuntimeError(context, new errors.CallingNonFunctionValue(fun, node))
+    }
+  }
+  ...
+}
+```
