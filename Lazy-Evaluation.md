@@ -43,3 +43,45 @@ We modified `js-slang` to support lazy evaluation as a toggle-able feature throu
 * The computation to be delayed as an expression,
 * The environment the thunk was created in, to be used if the delayed computation is "forced," and
 * Space for storing the memoized result of evaluation.
+
+Each implementation contains a `forceIt` operator used to force the evaluation of a thunk and yield the final result.
+
+### Interpreter
+
+We begin with the interpreter. Here, thunks are defined as a Typescript class. For convenience and alignment with SICPJS, we define a `delayIt` operator that constructs thunks:
+
+```js
+class Thunk {
+  public value: Value
+  public isMemoized: boolean
+  constructor(public exp: es.Node, public env: Environment) {
+    this.isMemoized = false
+    this.value = null
+  }
+}
+
+const delayIt = (exp: es.Node, env: Environment): Thunk => new Thunk(exp, env)
+```
+Forcing thunks is achieved through mutual recursion of `forceIt` and `actualValue`:
+
+```js
+function* forceIt(val: any, context: Context): Value {
+  if (val instanceof Thunk) {
+    if (val.isMemoized) return val.value
+
+    pushEnvironment(context, val.env)
+    const evalRes = yield* actualValue(val.exp, context)
+    popEnvironment(context)
+    val.value = evalRes
+    val.isMemoized = true
+    return evalRes
+  } else return val
+}
+
+export function* actualValue(exp: es.Node, context: Context): Value {
+  const evalResult = yield* evaluate(exp, context)
+  const forced = yield* forceIt(evalResult, context)
+  return forced
+}
+```
+This mutual recursion is necessary to ensure that `actualValue` doesn't return any thunks. If `evalRes` were computed by simply evaluating `val.exp` in `forceIt`, it could itself be a thunk. Calling `actualValue` within `forceIt` ensures that any thunks within the original thunk are also forced.
