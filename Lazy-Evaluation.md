@@ -35,3 +35,11 @@ Making `pair` non-strict allows for the construction of lazy lists, potentially 
 ### Differences with Haskell
 
 Haskell is perhaps the most prominent language using lazy evaluation today. In Haskell, function and operator applications, as well as constant declarations are all non-strict. This differs from Lazy Source, where only some function applications are non-strict, with the rest remaining strict as in regular Source. There are merits to both approaches, but we adopt the latter to match the presentation of lazy evaluation in SICPJS.
+
+## Implementation in `js-slang`
+
+We modified `js-slang` to support lazy evaluation as a toggle-able feature through the `variant` property of the execution context (setting this property to `lazy` enables lazy evaluation). The interpreter and transpiler both support optional lazy evaluation. For both implementations, computations are delayed through the creation of thunk objects, which contain:
+
+* The computation to be delayed as an expression,
+* The environment the thunk was created in, to be used if the delayed computation is "forced," and
+* Space for storing the memoized result of evaluation.
