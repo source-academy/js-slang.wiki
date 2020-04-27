@@ -8,4 +8,28 @@ The regular Source language, like most programming languages, uses strict evalua
 
 ## Specification
 
-Because Lazy evaluation makes the exact point at which arguments to a function will be evaluated, lazy evaluation is only useful in the context of pure functional programming, where there are no side-effects and variable mutability. For this reason, "Lazy Source" comprises only lazy versions of Source§1 and Source§2. The full specification of Source  §1 Lazy is available [here](https://sicp.comp.nus.edu.sg/source/source_1_lazy.pdf), and the full specification of Source §2 Lazy is available [here](https://sicp.comp.nus.edu.sg/source/source_2_lazy.pdf).
+Because Lazy evaluation makes the exact point at which arguments to a function will be evaluated, lazy evaluation is only useful in the context of pure functional programming, where there are no side-effects and variable mutability. For this reason, "Lazy Source" comprises only lazy versions of Source§1 and Source§2. The full specification of Source  §1 Lazy is available [here](https://sicp.comp.nus.edu.sg/source/source_1_lazy.pdf), and the full specification of Source §2 Lazy is available [here](https://sicp.comp.nus.edu.sg/source/source_2_lazy.pdf). Here we give a brief overview of these specifications.
+
+### Source §1 Lazy
+
+We say that a function is **strict** if it is a built-in primitive, and **non-strict** otherwise. Then, in Source§1 Lazy,
+
+* The arguments of strict functions are evaluated before function application,
+* The evaluation of non-strict function arguments is delayed until they are needed for the first time. Thereafter, the result of this initial evaluation is used wherever the argument appears in the function body,
+* The arguments of binary and unary operators are evaluated before the operators are applied (i.e., operators are strict),
+* The conditions of conditional expressions must be evaluated to a boolean value to determine whether to return the consequent or alternate expression, and
+* Constant declarations are immediately evaluated (i.e., constant declarations are strict).
+
+### Source §2 Lazy
+
+We say that a function is **strict** if it s a built-in primitive **other than `pair`**, and **non-strict** otherwise. Then, in Source§2 Lazy,
+
+* The arguments of strict functions are evaluated before function application,
+* The evaluation of non-strict function arguments is delayed until they are needed for the first time. Thereafter, the result of this initial evaluation is used wherever the argument appears in the function body,
+* The arguments of binary and unary operators are evaluated before the operators are applied (i.e., operators are strict),
+* The conditions of conditional expressions must be evaluated to a boolean value to determine whether to return the consequent or alternate expression, and
+* Constant declarations are immediately evaluated (i.e., constant declarations are strict).
+
+Making `pair` non-strict allows for the construction of lazy lists, potentially infinite data structures that can be used to implement streams and afford programmers new expressive power.
+
+### Differences with Haskell
