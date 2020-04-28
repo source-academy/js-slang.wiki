@@ -254,7 +254,39 @@ function transformCallExpressionsToCheckIfFunction(program: es.Program, variant:
   })
 }
 ```
+We also make a similar modification to the transformation `transformReturnStatementsToAllowProperTailCalls`, because this makes alterations to return statements which are function calls:
+```js
+function transformReturnStatementsToAllowProperTailCalls(program: es.Program, variant: Variant) {
+  function transformLogicalExpression(expression: es.Expression): es.Expression {
+    switch (expression.type) {
+      case 'LogicalExpression':
+        ...
+      case 'ConditionalExpression':
+        ...
+      case 'CallExpression':
+        expression = expression as es.CallExpression
+        const { line, column } = expression.loc!.start
+        const functionName =
+          expression.callee.type === 'Identifier' ? expression.callee.name : '<anonymous>'
+        const args = variant !== 'lazy' ? expression.arguments : ([] as es.Expression[])
+
+        if (variant === 'lazy') {
+          for (const arg of expression.arguments) {
+            args.push(delayIt(arg as es.Expression))
+          }
+        }
+
+        ...
+      default:
+        ...
+    }
+  }
+  ...
+}
+```
+
 Since this results in the creation of additional arrow functions in transpiled code, we must alter the transformation `wrapArrowFunctionsToAllowNormalCallsAndNiceToString`, which runs after `transformCallExpressionsToCheckIfFunction`, to ignore the arrow functions used to delay computations within thunks. This is easy to achieve, since these functions will *not* be in the functions-to-string map:
+
 ```js
 function wrapArrowFunctionsToAllowNormalCallsAndNiceToString(
   program: es.Program,
@@ -273,7 +305,9 @@ function wrapArrowFunctionsToAllowNormalCallsAndNiceToString(
   })
 }
 ```
+
 In our last change to the transpiler, we make sure that the evaluation of the last statement is forced. We do this by returning the `forceIt` operator applied to the final result:
+
 ```js
 export function transpile(
   program: es.Program,
@@ -296,3 +330,27 @@ export function transpile(
   ...
 }
 ```
+Now we move on to the native runtime. We start by defining the new `forceIt` operator:
+
+```js
+export function forceIt(val: any): any {
+  if (val !== undefined && val !== null && val.isThunk === true) {
+    if (val.isMemoized) {
+      return val.memoizedValue
+    }
+
+    const evaluatedValue = forceIt(val.expr())
+
+    val.isMemoized = true
+    val.memoizedValue = evaluatedValue
+
+    return evaluatedValue
+  } else {
+    return val
+  }
+}
+```
+We invoke `forceIt` recursively on the result of applying the thunk's arrow function for the same reason we make `forceIt` and `actualValue` mutually recursive in the interpreter: this ensures that if `val.expr()` evaluates to a thunk that it is also forced. Notice as well that if lazy evaluation is not enabled, the transpiled code will contain no thunks, and `forceIt` becomes a noöp that returns the value it was applied to unmodified.
+
+Now we modify the runtime operator `callIfFuncAndRightArgs` so that it explicitly forces the evaluation of arguments to strict (i.e., built-in other than `pair`) functions. In all other cases, arguments are passed to the function being applied unmodified. If lazy evaluation is *not* enabled, then this will ensure that all functions are applied strictly as intended, since the transpiled code will contain no thunks. Otherwise, non-strict functions will be passed the thunks created at transpile time as required.
+
