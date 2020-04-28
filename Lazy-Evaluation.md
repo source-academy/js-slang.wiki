@@ -273,3 +273,26 @@ function wrapArrowFunctionsToAllowNormalCallsAndNiceToString(
   })
 }
 ```
+In our last change to the transpiler, we make sure that the evaluation of the last statement is forced. We do this by returning the `forceIt` operator applied to the final result:
+```js
+export function transpile(
+  program: es.Program,
+  id: number,
+  skipUndefinedVariableErrors = false,
+  variant: Variant = 'default'
+) {
+  ...
+  const wrapped = wrapInAnonymousFunctionToBlockExternalGlobals([
+    wrapWithPreviouslyDeclaredGlobals([
+      ...statements,
+      lastStatementStoredInResult,
+      ...statementsToSaveDeclaredGlobals
+    ]),
+    create.returnStatement(
+      create.callExpression(globalIds.forceIt, [globalIds.lastStatementResult])
+    )
+  ])
+  program.body = [...getDeclarationsToAccessTranspilerInternals(), wrapped]
+  ...
+}
+```
