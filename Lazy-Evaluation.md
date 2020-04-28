@@ -254,3 +254,22 @@ function transformCallExpressionsToCheckIfFunction(program: es.Program, variant:
   })
 }
 ```
+Since this results in the creation of additional arrow functions in transpiled code, we must alter the transformation `wrapArrowFunctionsToAllowNormalCallsAndNiceToString`, which runs after `transformCallExpressionsToCheckIfFunction`, to ignore the arrow functions used to delay computations within thunks. This is easy to achieve, since these functions will *not* be in the functions-to-string map:
+```js
+function wrapArrowFunctionsToAllowNormalCallsAndNiceToString(
+  program: es.Program,
+  functionsToStringMap: Map<es.Node, string>
+) {
+  simple(program, {
+    ArrowFunctionExpression(node: es.ArrowFunctionExpression) {
+      // If it's undefined then we're dealing with a thunk
+      if (functionsToStringMap.get(node)! !== undefined) {
+        create.mutateToCallExpression(node, globalIds.wrap, [
+          { ...node },
+          create.literal(functionsToStringMap.get(node)!)
+        ])
+      }
+    }
+  })
+}
+```
