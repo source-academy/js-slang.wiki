@@ -101,6 +101,7 @@ function* getArgs(context: Context, call: es.CallExpression) {
   return args
 }
 ```
+
 We use `getArgs` to evaluate function call expressions. Note that we must compute the actual value of `node.callee`, because we must have an actual function to apply, and not a thunk.
 
 ```js
@@ -116,7 +117,9 @@ export const evaluators: { [nodeType: string]: Evaluator<es.Node> } = {
   ...
 }
 ```
+
 In `apply`, we must only take care to force the evaluation of function arguments if the function being applied is a non-lazy built-in:
+
 ```js
 export function* apply(
   context: Context,
@@ -153,5 +156,40 @@ export function* apply(
     }
   }
   ...
+}
+```
+
+We finish by forcing the evaluation of expressions in operator applications, conditional expressions, and constant declarations. Although the specification of Lazy Source does not specify the behavior of imperative programming constructs like variable declarations, assignment, and loops, we are forced to specify their behavior if lazy evaluation is enabled because the interpreter is designed to simultaneously support all chapters of the Source language. Here, we adopt the decision of preserving the strictness of these constructs. Although lazy versions of Source§3 and Source§4 are not intended to be made available to the users of the Source Academy frontend, we do take advantage of their availability for testing purposes.
+
+Ensuring that an expression is forced instead of simply evaluated requires replacing the call to `evaluate` in question with a call to `actualValue`. For example, for binary operators:
+
+```js
+export const evaluators: { [nodeType: string]: Evaluator<es.Node> } = {
+  ...
+  BinaryExpression: function*(node: es.BinaryExpression, context: Context) {
+    const left = yield* actualValue(node.left, context)
+    const right = yield* actualValue(node.right, context)
+
+    const error = rttc.checkBinaryExpression(node, node.operator, left, right)
+    if (error) {
+      return handleRuntimeError(context, error)
+    }
+    return evaluateBinaryExpression(node.operator, left, right)
+  },
+  ...
+}
+```
+To ensure that the final result of evaluating a program is a non-thunk value, we also make sure to force the evaluation of `Program` statements.
+
+### Transpiler
+
+In modifying the transpiler to support lazy evaluation, we take a two-pronged approach. First, we modify the transpiler to generate native code containing thunks where appropriate if lazy evaluation is enabled. Then, we alter native runtime operators to handle thunks if they are contained in transpiled code.
+
+Given a JavaScript expression `E`, the easiest way to thunk `E` is to make it the body of a nullary arrow function: `() => E`. This function will automatically capture the current environment, and its evaluation can be forced by simply applying it. Since we also want thunks to support memoization, we represent them as JavaScript objects with the computation in question delayed using the arrow-function technique, and a property set aside to store the memoized value:
+```js
+{ isThunk: true,
+  memoizedValue: 0,
+  isMemoized: false,
+  expr: () => E
 }
 ```
