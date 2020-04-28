@@ -466,7 +466,7 @@ function intsFrom(n) {
 
 We also make use of the helpful list operator `zipWith`, which combines two lists into one by applying a given operator to corresponding values from each list:
 
-```
+```js
 function zipWith(f, xs, ys) {
   return is_null(xs) ?
      null
@@ -477,7 +477,7 @@ function zipWith(f, xs, ys) {
 ```
 Now we can use `intsFrom` and `zipWith` to create our list of factorials:
 
-```
+```js
 const factorials = pair(1, zipWith((x, y) => x * y, intsFrom(1), factorials));
 ```
 Using OCaml notation for lists, this has the effect of constructing the list:
