@@ -190,6 +190,67 @@ Given a JavaScript expression `E`, the easiest way to thunk `E` is to make it th
 { isThunk: true,
   memoizedValue: 0,
   isMemoized: false,
-  expr: () => E
+  expr: () => E }
+```
+
+We implement a `delayIt` operator for the transpiler to create thunks:
+
+```js
+function delayIt(expr: es.Expression) {
+  const exprThunked = create.blockArrowFunction(
+    [],
+    [create.returnStatement(expr)],
+    expr.loc === null ? undefined : expr.loc
+  )
+
+  const obj = create.objectExpression([
+    create.property('isThunk', create.literal(true)),
+    create.property('memoizedValue', create.literal(0)),
+    create.property('isMemoized', create.literal(false)),
+    create.property('expr', exprThunked)
+  ])
+  return obj
+}
+```
+
+The corresponding operator `forceIt` is implemented in the native runtime, which we will discuss later. The bulk of the changes to the transpiler itself involve altering the transformation `transformCallExpressionsToCheckIfFunction`. This transformation wraps function calls in Source code with a call to the native runtime operator `callIfFuncAndRightArgs`, which applies the function in question after verifying that it is, in fact, a function, and that it is being applied to the correct number of arguments. So, a function application in Source like:
+```js
+f(a,b,c);
+```
+
+is transformed to the following native JavaScript code:
+
+```js
+callIfFuncAndRightArgs(f, lineno, colno, a, b, c);
+```
+
+If lazy evaluation is enabled, we also thunk the arguments during this transformation:
+
+```js
+callIfFuncAndRightArgs(f, 
+                       lineno, 
+                       colno, 
+                       {isThunk: true, expr: () => a, ...},
+                       {isThunk: true, expr: () => b, ...},
+                       {isThunk: true, expr: () => c, ...});
+```
+
+This requires a relatively small change:
+
+```js
+function transformCallExpressionsToCheckIfFunction(program: es.Program, variant: Variant) {
+  simple(program, {
+    CallExpression(node: es.CallExpression) {
+      const { line, column } = node.loc!.start
+      const args = variant !== 'lazy' ? node.arguments : ([] as es.Expression[])
+
+      if (variant === 'lazy') {
+        for (const arg of node.arguments) {
+          args.push(delayIt(arg as es.Expression))
+        }
+      }
+      ...
+    }
+  })
 }
 ```
