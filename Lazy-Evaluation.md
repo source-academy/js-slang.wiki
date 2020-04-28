@@ -430,3 +430,61 @@ square(incX()); // should return 4
 ```
 If thunks are properly memoized, then the call to `incX()` should take place *once*, when `n` first appears in the body of `square`. The result of this call is `2`. If this result is memoized, the second appearance of `n` in `square` should also evaluate to `2`, leading to final result of `4`. On the other hand, if thunks were not properly memoized, the call to `incX()` would be executed twice (once for each appearance of `n` in the body of `square`), leading to a final result of `6`.
 
+## Example Programs
+
+We conclude with some programs demonstrating the usefulness of lazy evaluation.
+
+### The Effect of Delaying Arguments
+
+Consider the simple program:
+
+```js
+function f(a, b) {
+  return a === 1 ? a : b;
+}
+
+f(1, head(null));
+```
+Calling `head(null)` will certainly yield an error, as will evaluating this entire program using the regular, strict Source language. When `f` is applied strictly, all of its arguments (including `head(null)`) are evaluated, even if they are not used. In fact, `b` is not used in `f` if `a` is 1. As a result, this program evaluates to `1` if lazy evaluation is enabled. Non-strict function application means that arguments are evaluated *only* if they are actually used within the body of the function.
+
+### Computing an Infinite List of Factorials
+
+Note the following recursive definition of factorial:
+
+```
+0!     = 0
+(n+1)! = (n+1) × n!
+```
+
+Using lazy lists, it is possible to construct a list of the all factorials `0!, 1!, 2!,...`. We start by generating a function `intsFrom` that given an integer `n` will produce an infinite list containing all the integers within `[n, ∞)`:
+
+```js
+function intsFrom(n) {
+  return pair(n, intsFrom(n+1));
+}
+```
+
+We also make use of the helpful list operator `zipWith`, which combines two lists into one by applying a given operator to corresponding values from each list:
+
+```
+function zipWith(f, xs, ys) {
+  return is_null(xs) ?
+     null
+     : is_null(ys) ?
+     null
+     : pair(f(head(xs), head(ys)), zipWith(f, tail(xs), tail(ys)));
+}
+```
+Now we can use `intsFrom` and `zipWith` to create our list of factorials:
+
+```
+const factorials = pair(1, zipWith((x, y) => x * y, intsFrom(1), factorials));
+```
+Using OCaml notation for lists, this has the effect of constructing the list:
+
+```OCaml
+1  :: 1 * 0! :: 2 * 1! :: 3 * 2! :: ... =
+0! ::    1!  ::    2!  ::   3!   :: ...
+```
+
+Given a non-negative integer `n`, one can compute `n!` by finding the `n`th element of `factorials`.
