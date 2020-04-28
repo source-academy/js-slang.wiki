@@ -409,7 +409,7 @@ export function boolOrErr(candidate: any, line: number, column: number) {
 
 We make similar modifications to the native runtime operators `unaryOp` and `binaryOp` used to apply operators.
 
-### Lazy Lists in the Transpiler
+### Lazy Lists in the Transpiler and Native Runtime
 
 ### Testing
 
