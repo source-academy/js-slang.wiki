@@ -181,6 +181,8 @@ export const evaluators: { [nodeType: string]: Evaluator<es.Node> } = {
 ```
 To ensure that the final result of evaluating a program is a non-thunk value, we also make sure to force the evaluation of `Program` statements.
 
+### Lazy Lists in the Interpreter
+
 ### Transpiler
 
 In modifying the transpiler to support lazy evaluation, we take a two-pronged approach. First, we modify the transpiler to generate native code containing thunks where appropriate if lazy evaluation is enabled. Then, we alter native runtime operators to handle thunks if they are contained in transpiled code.
@@ -391,4 +393,40 @@ export function callIfFuncAndRightArgs(
   }
 }
 ```
+The condition of loops and conditional statements are wrapped with a call to the native runtime operator `boolOrErr`. To force the evaluation of condition expressions, we simply apply `forceIt` to the candidate expression here:
+
+```js
+export function boolOrErr(candidate: any, line: number, column: number) {
+  candidate = forceIt(candidate)
+  const error = rttc.checkIfStatement(create.locationDummyNode(line, column), candidate)
+  if (error === undefined) {
+    return candidate
+  } else {
+    throw error
+  }
+}
+```
+
+We make similar modifications to the native runtime operators `unaryOp` and `binaryOp` used to apply operators.
+
+### Lazy Lists in the Transpiler
+
+### Testing
+
+We include a variety of unit tests to ensure that our modifications to the interpreter and transpiler follow our specification for Lazy Source. We also check that the interpreter and transpiler yield identical results when evaluating the same program lazily. As stated before, we make use of the imperative programming of Source§3 to test the memoization of thunks with the following test-case:
+```js
+let x = 1;
+
+function incX() {
+  x = x + 1;
+  return x;
+}
+
+function square(n) {
+  return n * n;
+}
+
+square(incX()); // should return 4
+```
+If thunks are properly memoized, then the call to `incX()` should take place *once*, when `n` first appears in the body of `square`. The result of this call is `2`. If this result is memoized, the second appearance of `n` in `square` should also evaluate to `2`, leading to final result of `4`. On the other hand, if thunks were not properly memoized, the call to `incX()` would be executed twice (once for each appearance of `n` in the body of `square`), leading to a final result of `6`.
 
