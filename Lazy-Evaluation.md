@@ -354,3 +354,41 @@ We invoke `forceIt` recursively on the result of applying the thunk's arrow func
 
 Now we modify the runtime operator `callIfFuncAndRightArgs` so that it explicitly forces the evaluation of arguments to strict (i.e., built-in other than `pair`) functions. In all other cases, arguments are passed to the function being applied unmodified. If lazy evaluation is *not* enabled, then this will ensure that all functions are applied strictly as intended, since the transpiled code will contain no thunks. Otherwise, non-strict functions will be passed the thunks created at transpile time as required.
 
+```js
+export function callIfFuncAndRightArgs(
+  candidate: any,
+  line: number,
+  column: number,
+  ...args: any[]
+) {
+  ...
+
+  candidate = forceIt(candidate)
+
+  if (typeof candidate === 'function') {
+    if (candidate.transformedFunction === undefined) { // Strict built-in function
+      try {
+        const forcedArgs = args.map(forceIt)
+        return candidate(...forcedArgs)
+      } catch (error) {
+        ...
+      }
+    } else {
+      ...
+      return candidate(...args)
+    }
+  } else if (candidate instanceof LazyBuiltIn) {
+    try {
+      if (candidate.evaluateArgs) {
+        args = args.map(forceIt)
+      }
+      return candidate.func(...args)
+    } catch (error) {
+      ...
+    }
+  } else {
+    throw new CallingNonFunctionValue(candidate, dummy)
+  }
+}
+```
+
