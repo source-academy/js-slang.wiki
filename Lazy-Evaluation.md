@@ -8,7 +8,7 @@ The regular Source language, like most programming languages, uses strict evalua
 
 ## Specification
 
-Because Lazy evaluation makes the exact point at which arguments to a function will be evaluated, lazy evaluation is only useful in the context of pure functional programming, where there are no side-effects and variable mutability. For this reason, "Lazy Source" comprises only lazy versions of Source§1 and Source§2. The full specification of Source  §1 Lazy is available [here](https://sicp.comp.nus.edu.sg/source/source_1_lazy.pdf), and the full specification of Source §2 Lazy is available [here](https://sicp.comp.nus.edu.sg/source/source_2_lazy.pdf). Here we give a brief overview of these specifications.
+Because Lazy evaluation makes the exact point at which arguments to a function will be evaluated difficult to reason about, lazy evaluation is only useful in the context of pure functional programming, where there are no side-effects and variable mutability. For this reason, "Lazy Source" comprises only lazy versions of Source§1 and Source§2. The full specification of Source  §1 Lazy is available [here](https://sicp.comp.nus.edu.sg/source/source_1_lazy.pdf), and the full specification of Source §2 Lazy is available [here](https://sicp.comp.nus.edu.sg/source/source_2_lazy.pdf). Here we give a brief overview of these specifications.
 
 ### Source §1 Lazy
 
