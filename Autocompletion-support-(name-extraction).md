@@ -1,4 +1,4 @@
-# Autocompletion
+# Overview
 The autocomplete tool suggests the names of variables, functions, and keywords in the editor to help users edit their code more quickly.
 
 The backend of the autocomplete module is located in `name-extractor`, and is used to extract the names of relevant variables and keywords for a particular cursor location in the editor.
