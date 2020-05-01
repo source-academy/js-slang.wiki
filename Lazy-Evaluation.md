@@ -194,7 +194,7 @@ class LazyBuiltIn {
 }
 ```
 The `importBuiltins` and `importPrelude` methods are then modified in order to take into account adding built-ins (and list prelude) based on the `variant` property of the context.
-For the list prelude, we add `lazyLists.prelude.ts` in the stdlib folder. The "normal" lists prelude can be used, however it may give rise to surprising infinite loops errors. We modify the relevant methods in order to stay consistent with the non-lazy lists errors. It would we maybe make more sense to have better and stricter argument checking for these methods, instead of relying on errors raised by the lists methods. An example of this is: 
+For the list prelude, we add `lazyLists.prelude.ts` in the stdlib folder. The "normal" lists prelude can be used, however it may give rise to surprising infinite loops errors. We modify the relevant methods in order to stay consistent with the non-lazy lists errors. It would maybe make more sense to have better and stricter argument checking for these methods, instead of relying on errors raised by the lists methods. An example of this is: 
 ```js
 function list_ref(xs, n) {
   return n === 0 ? head(xs) : list_ref(tail(xs), n - 1);
