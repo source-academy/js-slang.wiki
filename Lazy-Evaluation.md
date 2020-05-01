@@ -202,7 +202,7 @@ function list_ref(xs, n) {
 ```
 If n is negative, then this would result in infinite recursion, because the `tail` call is never executed, and therefore we never reach the `tail(null)` call (which is where the error is reported).
 
-For the Built-ins, we made the choice of making only the pair constructors `list` and `pair` lazy, while `head`, `tail` and `is_pair` would evaluate their arguments (which would result in a list). For `head` and `tail`, unevaluated thunks for the first and second element of the pair respectively  are returned.
+For the Built-ins, we made the choice of making only the pair constructors `list` and `pair` lazy, while `head`, `tail` and `is_pair` would evaluate their arguments (which would result in a list). For `head` and `tail`, unevaluated thunks of the first and second element respectively are returned.
 
 Finally we change the `apply` method in `interpreter.ts` to take into account instances of `LazyBuiltIns`:
 ```js
@@ -466,7 +466,7 @@ export function boolOrErr(candidate: any, line: number, column: number) {
 We make similar modifications to the native runtime operators `unaryOp` and `binaryOp` used to apply operators.
 
 ### Lazy Lists in the Transpiler and Native Runtime
-After the changes to builtins discussed in the lazy lists in the interpreter section, what needs to be done in order to support lazy lists in the transpiler is very minimal. Namely, the methods `callIfFuncAndRightArgs` and `callIteratively` need to be extended with the case of applying `lazyBuiltIn` instances:
+After the modifications to builtins discussed in previous section, the changes needed in order to support lazy lists in the transpiler are very minimal. Namely, the methods `callIfFuncAndRightArgs` and `callIteratively` need to be extended with the case of applying `lazyBuiltIn` instances:
 ```js
 export function callIfFuncAndRightArgs(
   candidate: any,
@@ -489,8 +489,8 @@ export function callIfFuncAndRightArgs(
   ...
 }
 ```
-This is identical to the changes in the interpreter, mainly test whether or not the arguments of the `LazyBuiltIn` need to be forced, then apply the corresponding function.
-An identical change is needed in `callIteratively` for the case of tail calls.
+This is identical to the changes in the interpreter. We mainly test whether or not the arguments of the `LazyBuiltIn` instance need to be forced, then apply the corresponding function.
+An identical change is needed in `callIteratively` in order to handle the case of tail calls.
 
 ### Testing
 
@@ -569,3 +569,33 @@ Using OCaml notation for lists, this has the effect of constructing the list:
 ```
 
 Given a non-negative integer `n`, one can compute `n!` by finding the `n`th element of `factorials`.
+
+### Computing an Infinite List of prime numbers using the Sieve of Eratosthenes
+This implementation of a very ancient algorithm for computing prime numbers is a particularly good example of the power of infinite streams. The algorithm is simple and goes as follows:
+* Build an infinite list of integers starting from 2.
+* Two is a prime number, remove all multiples of 2 from the list.
+* Next number is 3, it is a prime, remove all multiples of 3 from the list.
+* etc ...
+
+We start by constructing the list of integers, similar to the previous section:
+```js
+function intsFrom(n) {
+  return pair(n, intsFrom(n+1));
+}
+```
+Then we write a function sieve which does the main computation of the algorithm: 
+```js
+function sieve(xs){
+  return pair (head (xs), sieve (filter (x=> x % head(xs)!==0, tail(xs)));
+}
+```
+The sieve function returns a pair containing the head of the list given argument as the first element, and a thunk representing a call to sieve with the filtered list (so as to have no multiples of the head of the original list).
+finally:
+```js
+const allPrimes = sieve(intsFrom(2));
+```
+As we can see here, the implementation is very simple and translates directly from the algorithm. It illustrates the power of computing list elments only when you need them. 
+
+
+
+  
