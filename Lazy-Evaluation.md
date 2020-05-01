@@ -202,6 +202,8 @@ function list_ref(xs, n) {
 ```
 If n is negative, then this would result in infinite recursion, because the `tail` call is never executed, and therefore we never reach the `tail(null)` call (which is where the error is reported).
 
+For the Built-ins, we made the choice of making only the pair constructors `list` and `pair` lazy, while `head`, `tail` and `is_pair` would evaluate their arguments (which would result in a list). For `head` and `tail`, unevaluated thunks for the first and second element of the pair respectively  are returned.
+
 Finally we change the `apply` method in `interpreter.ts` to take into account instances of `LazyBuiltIns`:
 ```js
 export function* apply(
@@ -464,6 +466,31 @@ export function boolOrErr(candidate: any, line: number, column: number) {
 We make similar modifications to the native runtime operators `unaryOp` and `binaryOp` used to apply operators.
 
 ### Lazy Lists in the Transpiler and Native Runtime
+After the changes to builtins discussed in the lazy lists in the interpreter section, what needs to be done in order to support lazy lists in the transpiler is very minimal. Namely, the methods `callIfFuncAndRightArgs` and `callIteratively` need to be extended with the case of applying `lazyBuiltIn` instances:
+```js
+export function callIfFuncAndRightArgs(
+  candidate: any,
+  line: number,
+  column: number,
+  ...args: any[]
+) {
+  ...
+  if (typeof candidate === 'function') {
+    ...
+  }else if (candidate instanceof LazyBuiltIn) {
+      try {
+      if (candidate.evaluateArgs) {
+        args = args.map(forceIt)
+      }
+      return candidate.func(...args)
+     } catch (error) {
+      ...
+     } 
+  ...
+}
+```
+This is identical to the changes in the interpreter, mainly test whether or not the arguments of the `LazyBuiltIn` need to be forced, then apply the corresponding function.
+An identical change is needed in `callIteratively` for the case of tail calls.
 
 ### Testing
 
