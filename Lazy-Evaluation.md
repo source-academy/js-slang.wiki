@@ -466,7 +466,7 @@ export function boolOrErr(candidate: any, line: number, column: number) {
 We make similar modifications to the native runtime operators `unaryOp` and `binaryOp` used to apply operators.
 
 ### Lazy Lists in the Transpiler and Native Runtime
-After the modifications to builtins discussed in previous section, the changes needed in order to support lazy lists in the transpiler are very minimal. Namely, the methods `callIfFuncAndRightArgs` and `callIteratively` need to be extended with the case of applying `lazyBuiltIn` instances:
+After the modifications to builtins discussed in previous section, the changes needed in order to support lazy lists in the transpiler are very minimal. Namely, the methods `callIfFuncAndRightArgs` and `callIteratively` of `operators.ts` need to be extended with the case of applying `lazyBuiltIn` instances:
 ```js
 export function callIfFuncAndRightArgs(
   candidate: any,
