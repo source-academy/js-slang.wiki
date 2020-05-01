@@ -182,6 +182,60 @@ export const evaluators: { [nodeType: string]: Evaluator<es.Node> } = {
 To ensure that the final result of evaluating a program is a non-thunk value, we also make sure to force the evaluation of `Program` statements.
 
 ### Lazy Lists in the Interpreter
+In order to implement lazy pairs, we needed to differentiate between normal built-ins (which are strict) and lazy built-ins. We use a wrapper class `LazyBuiltIn` for this purpose:
+```js
+class LazyBuiltIn {
+  func: (...arg0: any) => any
+  evaluateArgs: boolean
+  constructor(func: (...arg0: any) => any, evaluateArgs: boolean) {
+    this.func = func
+    this.evaluateArgs = evaluateArgs
+  }
+}
+```
+The `importBuiltins` and `importPrelude' methods are then modified in order to take into account adding built-ins (and list prelude) based on the `variant` property of the context.
+For the list prelude, we add 'lazyLists.prelude.ts` in the stdlib folder. The "normal" lists prelude can be used, however it may give rise to surprising infinite loops errors. We modify the relevant methods in order to stay consistent with the non-lazy lists errors. It would we maybe make more to have better and stricter argument checking for these methods, instead of relying on errors raised by the lists methods. An example of this is: 
+```js
+function list_ref(xs, n) {
+  return n === 0 ? head(xs) : list_ref(tail(xs), n - 1);
+}
+```
+If n is negative, then this would result in an infinite loop, because the `tail` call is never executed, and therefore we never reach the `tail(null)` call (which is where the error is reported).
+
+Finally we change the `apply` method in `interpreter.ts` to take into account instances of `LazyBuiltIns`:
+```js
+export function* apply(
+  context: Context,
+  fun: Closure | Value,
+  args: (Thunk | Value)[],
+  node: es.CallExpression,
+  thisContext?: Value
+) {
+  let result: Value
+  let total = 0
+  while (!(result instanceof ReturnValue)) {
+    ...
+   else if (fun instanceof LazyBuiltIn) {
+      try {
+        let finalArgs = args
+        if (fun.evaluateArgs) {
+          finalArgs = []
+          for (const arg of args) {
+            finalArgs.push(yield* forceIt(arg, context))
+          }
+        }
+        result = fun.func.apply(thisContext, finalArgs)
+        break
+      } ...
+    } else if (typeof fun === 'function') {
+      ...
+    } 
+  }
+  ...
+}
+```
+
+ 
 
 ### Transpiler
 
