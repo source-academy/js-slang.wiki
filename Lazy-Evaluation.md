@@ -589,7 +589,7 @@ function sieve(xs){
   return pair (head (xs), sieve (filter (x=> x % head(xs)!==0, tail(xs)));
 }
 ```
-The sieve function returns a pair containing the head of the list given argument as the first element, and a thunk representing a call to sieve with the filtered list (so as to have no multiples of the head of the original list).
+The sieve function returns a pair containing the head of the list `xs` as the first element, and a thunk representing a call to sieve with the filtered list (so as to have no multiples of the head of the original list).\n
 finally:
 ```js
 const allPrimes = sieve(intsFrom(2));
