@@ -22,3 +22,7 @@ Suggested keywords are obtained using `getKeywords` in `name-extractor/index.ts`
 - Within a for-statement declaration, only `let` is allowed
 - Most keywords, e.g. `if`, are only valid at the beginning of statements
 - Suggested keywords should be limited by the variant of Source currently being used
+
+### Documentation Display
+
+Documentation for built-in and library functions are parsed into `json` files and exported to support documentation display in the editor front end. The script in `updateAutocompleteDocs.js` parses generated jsdoc html files into the `json` files, which are then organized for export in `src/editors/ace/docTooltip/index.ts`. The final object is exported as `SourceDocumentation` by the package.
