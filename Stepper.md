@@ -9,6 +9,9 @@ cd js-slang
 yarn build && node dist/repl/repl.js 1 subst
 ```
 # Documentation
+
+## Exported Functions
+
 ### getEvaluationSteps(program: es.Program, context: Context): [es.Program, string[][], string][]
 
 The stepper’s “main” function, **getEvaluationSteps** takes in a parsed program along with its context, and returns an array that shows the detailed evaluation of the program. The structure of the steps array is as follows:
@@ -31,6 +34,20 @@ How **getEvaluationSteps** works:
 6. If steps count hits 999, push in “Maximum number of steps exceeded” as the 1000th step
 If error occurred, terminate and return the steps array early
 7. Once program has completed evaluation (length of program reaches 0), set string of last step to be “Evaluation complete” and returns the steps array
+
+### codify(node: substituterNodes): string
+Calls generate on the node after treeifying it. Called mainly in test suites and in other stepper helper functions. Can consider replacing it with **redexify** completely as future work.
+
+### redexify(node: substituterNodes, path: string[][]): [string, string]
+Calls generate on the program and redex after pathifying it. Called in the js-slang index **runInContext** function to convert every element of the steps array generated from **getEvaluationSteps** into an array containing two strings. This array of array of strings is then sent to the frontend stepper component.
+
+### getRedex(node: substituterNode, path: string[][]): substituterNode
+Takes in a substituterNode, and paths to the redex. Returns the redex as an AST. exported to src/index.ts and used in **runInContext** function. 
+
+### callee(content: substituterNodes): es.Expression | undefined | es.Super
+Exported to src/index.ts and used in **runInContext** function. Takes in output from getRedex and checks if it the redex is a CallExpression, returning the CallExpression’s callee if it is or undefined otherwise. Used to pass the functions of steps that reduce CallExpressions to the frontend for use in the jumping feature. 
+
+## Functions used internally
 
 ### substPredefinedConstants(program: es.Program): es.Program
 **substPredefinedConstants** uses an array, **mathConstants**, that contains all predefined mathematical constants. Each entry of this array is of the form [name, value] - where "name" is the name of the constant (e.g. math_PI) & "value" is the corresponding value (e.g. 3.141592653589793).
@@ -80,19 +97,43 @@ The core of **treeifyMain** lies in the treeifiers for the types **FunctionExpre
 ### treeify(target: substituterNodes): substituterNodes
 Finds the appropriate treeifier function corresponding to the target’s type, and calls it on the provided target.
 
-### codify(node: substituterNodes): string
-Calls generate on the node after treeifying it. Called mainly in test suites and in other stepper helper functions. Can consider replacing it with **redexify** completely as future work.
-
 ### pathifyMain(target: substituterNodes, paths: string[][]): [substituterNodes, substituterNodes]
 Uses the given path(s) to trace down the given program, find the point of reduction (the redex), and extract it from the program, leaving a position marker in its place. treeifyMain is called on all other parts of the program that are not on the path. The modified program and the redex are then returned separately. Structure similar to treeifyMain.
 
 ### pathify(target: substituterNodes): substituterNodes
 Finds the appropriate pathifier function corresponding to the target’s type, and calls it on the provided target. If more than one path is given, pathify is run more than once, each tracing a different path.
 
-### redexify(node: substituterNodes, path: string[][]): [string, string]
-Calls generate on the program and redex after pathifying it. Called in the js-slang index runInContext function to convert every element of the steps array generated from getEvaluationSteps into an array containing two strings. This array of array of strings is then sent to the frontend stepper component.
+### findMain(target: es.FunctionExpression | es.ArrowFunctionExpression | es.BlockStatement | es.FunctionDeclaration| BlockExpression ) : string[]
+**findMain** finds and returns the free names in the target passed in. It is used internally and called in **substituteMain**, specifically in the **FunctionDeclaration**, **FunctionExpression**, **BlockStatement**, **BlockExpression** and **ArrowFunctionExpression substituters**. Like other Main functions, it houses an array of **finders** which recurse through the target to find the free names. Also like **substituteMain**, it has a **seenBefore** map which reinitialises each time **findMain** is called to ensure that each node is only searched once. 
+
+### getFreshName(paramName: string, counter: number, freeTarget: string[], freeReplacement: string[], boundTarget: es.Identifier[], boundUpperScope: string[], boundReplacement: es.Identifier[]): string
+**getFreshName** is used internally and called in **FunctionDeclaration**, **FunctionExpression**, **BlockStatement**, **BlockExpression** and **ArrowFunctionExpression substituters**, when substitution results in variable capture. It renames the variable that would capture it to a fresh name, meaning that the name does not occur in the target or replacement, be it as a free or bound name. 
+
+Renaming occurs by renaming **paramName** to **paramName + “_” + counter**. If there are any name clashes, **counter** would be incremented. 
+
+**getFreshName** takes in 7 parameters
+
+1. **paramName**: the name of the parameter to be renamed
+2. **counter**: the number appended to the **paramName**
+3. **freeTarget**: free names in the **target**, as an array of strings
+4. **freeReplacement**: free names in the **replacement**, as an array of strings
+5. **boundTarget**: bound names in the **target**, as an array of es.Identifiers
+6. **boundUpperScope**: bound names in the upper scope, eg in nested functions, as an array of strings
+7. **boundReplacement**: bound names in the **replacement**, as an array of es.Identifiers
+
+**getFreshName** checks the free names in the **target**, **replacement**, bound names in the **target**, **replacement**, and upper scope, in a while loop, until no more renaming occurs. Without the while loop, the variable may be renamed to a non-fresh name. Eg. the variable x does not have the same name as any of the names in the **target**, but has the same name as a bound name in the **replacement**. Then x would be renamed to x_1. But if the name x_1 occurs in the **target**, then x_1 would be a non-fresh name. Without the while loop, the names in the **target** would not be checked again, renaming x to a non-fresh name. 
+
+### scanOutBoundNames(node: es.BlockStatement | BlockExpression, es.Expression): es.Identifier[]
+**scanOutBoundNames** is used internally and is called in **FunctionDeclaration**, **FunctionExpression**, and **ArrowFunctionExpression substituters** to find and return the all bound names in functions, which include names of constants or variables, parameter names, and nested function names as an es.Identifier array.
+
+### scanOutDeclarations(node: es.BlockStatement | BlockExpression | es.Expression): es.Identifier[]
+**scanOutDeclarations** is used internally and called in **BlockStatement** and **BlockExpression substituters**. Similar to **scanOutBoundNames**, it finds and returns all declarations, which are names of variables, and names of functions declared within the node’s body. However unlike **scanOutBoundNames**, it does not find and return parameters of functions declared within the node’s body. 
 
 # Documentation Authors
 Zhao Jingjing @zhaojj2209
 
 Niklas Forsström @NiklasOPF
+
+Zachary Chua @Zacchua
+
+Peter Jung @petermonky
