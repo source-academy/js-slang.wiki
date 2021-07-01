@@ -11,7 +11,13 @@ The editor of the Source Academy is based on [Ace](https://ace.c9.io/). We have 
   * declarations (function, let, const)
 
 
-* scope-driven auto-complete (Shaowei and Cara)
+
+### Scope-related tools
+
+* scope-driven auto-complete (Shaowei and Cara), see [[Autocompletion-support-(name-extraction)]]
+
+The following tools are implemented in `src/scope-refactoring.ts`
+
 * linking to documentation of predeclared names, respecting the scope of names
 * navigation from names to their declaration, respecting the scope of names
 * refactoring of names across their scope
