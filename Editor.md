@@ -2,6 +2,8 @@ The editor of the Source Academy is based on [Ace](https://ace.c9.io/). We have 
 
 ## [Ace Mode](https://github.com/source-academy/js-slang/wiki/Ace-Mode)
 
+Implemented in `src/editors/ace`
+
 * syntax highlighting: (zijian)
   * keywords: keywords of the current Source version
   * forbidden words: JavaScript keywords that are not keywords of the current Source version
@@ -9,8 +11,6 @@ The editor of the Source Academy is based on [Ace](https://ace.c9.io/). We have 
   * constants
   * comments
   * declarations (function, let, const)
-
-
 
 ### Scope-related tools
 
