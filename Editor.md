@@ -10,6 +10,7 @@ Syntax highlighting implemented in `src/editors/ace`, designed by zijian
 * constants
 * comments
 * declarations (function, let, const)
+* module import directives
 
 ## Scope-related tools
 
