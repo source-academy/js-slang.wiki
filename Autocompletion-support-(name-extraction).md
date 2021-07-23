@@ -12,9 +12,9 @@ Suggested names for any given cursor location and program are obtained using `ge
 ### Names
 Names are obtained using `getProgramNames` in `name-extractor/index.ts`. This function takes in a parsed abstract syntax tree and conducts a breadth-first search through the tree collecting the names of variables and functions that are within the scope of the cursor's current position.
 
-For each type of environment (e.g. `VariableDeclaration`, `BlockStatement`), names are extracted from within that environment. If the cursor's current position is within the scope of the environment, the children of that node are then traversed as well, using `getNodeChildren`.
+For each type of environment (e.g. `VariableDeclaration`, `BlockStatement`, `ImportDeclaration`), names are extracted from within that environment. If the cursor's current position is within the scope of the environment, the children of that node are then traversed as well, using `getNodeChildren`.
 
-At the same time, the appropriate keywords (e.g. `const`, `param`) are tagged to each name depending on the type of declaration the name was used in. Notably, anonymous functions declared in the format `let foo = () => ` are marked as functions. While traversing the tree, if names are repeated, the keyword corresponding to the name with the more local scope is used.
+At the same time, the appropriate keywords (e.g. `const`, `param`, `import`) are tagged to each name depending on the type of declaration the name was used in. Notably, anonymous functions declared in the format `let foo = () => ` are marked as functions. While traversing the tree, if names are repeated, the keyword corresponding to the name with the more local scope is used.
 
 ### Keywords
 Suggested keywords are obtained using `getKeywords` in `name-extractor/index.ts`. Depending on the environment that the cursor is located, this function chooses the appropriate keywords to suggest:
