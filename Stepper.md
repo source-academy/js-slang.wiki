@@ -128,7 +128,10 @@ Renaming occurs by renaming `paramName` to `paramName + “_” + counter`. If t
 Used internally and is called in `FunctionDeclaration`, `FunctionExpression`, `BlockStatement`, `BlockExpression` and `ArrowFunctionExpression` substituters to find and return all bound names in functions, which include names of constants or variables, parameter names, and nested function names as an `es.Identifier` array.
 
 ### `scanOutDeclarations(node: es.BlockStatement | BlockExpression | es.Expression): es.Identifier[]`
-Used internally and called in `BlockStatement` and `BlockExpression` substituters. Similar to **`scanOutBoundNames`**, it finds and returns all declarations, which are names of variables, and names of functions declared within the node’s body. However unlike **`scanOutBoundNames`**, it does not find and return parameters of functions declared within the node’s body. 
+Used internally and called in `BlockStatement` and `BlockExpression` substituters. Similar to **`scanOutBoundNames`**, it finds and returns all declarations, which are names of variables, and names of functions declared within the node’s body. However unlike **`scanOutBoundNames`**, it does not find and return parameters of functions declared within the node’s body.
+
+### `removeDebuggerStatements(program: es.Program): es.Program`
+Takes in a parsed program and recursively removes all instances of debugger statements. It does so by repeatedly calling the internal helper function **`remove`** to detect and filter out statements of type `DebuggerStatement` in the programme. The operation terminates once all debugger statements are removed, returning the then filtered programme.
 
 # Documentation Authors
 Zhao Jingjing @zhaojj2209
