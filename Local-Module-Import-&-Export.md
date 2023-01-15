@@ -139,6 +139,8 @@ This was achieved by wrapping each module inside a function, which creates a new
 Note that because of this, when multiple modules import a single module, we only ever call the transformed function once so that only a single environment exists for the module.
 This necessitates the storing of a single copy of the result of calling the transformed function (which contains the module's exported values).
 
+The entrypoint module does not need to be transformed into a function as its environment is simply that of the resulting program.
+
 ## Controlling Exported Values
 
 For every imported module, we only want the exported values to be available to other modules.
@@ -224,3 +226,33 @@ sq(5);
 ```
 
 As can be seen in the example above, renaming imports is also supported.
+
+# Order of Imports
+
+Given that imported modules can themselves import other modules, it is important that we call the transformed functions in an order such that if A imports B, B must be called before A so that the result of calling B can be passed into the function call of A.
+
+This is in fact a [topological ordering](https://en.wikipedia.org/wiki/Topological_sorting) problem.
+We can view nodes in our import graph as being modules, while edges as being dependencies between modules (when a module imports another).
+Since the import relationship is asymmetrical, these edges in the import graph are directed.
+
+Once we have our directed graph abstraction, we can then run [Kahn's algorithm](https://en.wikipedia.org/wiki/Topological_sorting#Kahn's_algorithm) to determine a valid topological ordering of modules (assuming that the import graph is acyclic).
+This topological ordering informs our AST transformer on the order in which the transformed functions should be invoked.
+
+If we look at the example program above, `/a.js` imports from `/b.js` which imports from `/c.js` which in turn imports from `/d.js`.
+Ignoring `/a.js` since it is the entrypoint module and does not need to be transformed into a function, our transformer ends up with the following order of function calls:
+```js
+const ___$d$dot$js___ = __$d$dot$js__();
+const ___$c$dot$js___ = __$c$dot$js__(___$d$dot$js___);
+const ___$b$dot$js___ = __$b$dot$js__(___$c$dot$js___);
+```
+
+## Circular Dependencies
+
+A key principle behind why imports/exports are handled as described above is so that students have a mental model of how imports/exports work that can be described in Source code.
+Consequently, this also means that the import & export system for local modules **cannot support circular dependencies**.
+This is because the function calls must be made sequentially, yet a circular dependency implies that at least two of these function rely on the other being called first.
+
+In the interest of having informative error messages, we have modified Kahn's algorithm above to also find any cycle in the import graph if it is not acyclic.
+This works by picking an arbitrary node on the cycle (as indicated by having a non-zero in-degree (number of incoming edges)), and then walking through an arbitrary neighbour of the node which also has a non-zero in-degree recursively.
+Once we visit the same node twice, we have completed a cycle and can stop the walk.
+All nodes that we visited in between the first and last time the same node was visited is part of a cycle, which we print in the error message.
