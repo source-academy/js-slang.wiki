@@ -102,3 +102,125 @@ The evaluation of a Source program follows the following high-level steps:
    This is because our mental model is sequential and cannot support cyclic imports.
 1. Otherwise, every AST except the one corresponding to the entrypoint file is transformed into a function whose parameters are the results of the transformed functions it imports from, and its return value is a structure containing all of its exported values.
 1. Finally, all of these transformed functions and their invocations are assembled into the final AST.
+
+# AST Transformation
+
+The key ideas behind the AST transformation are discussed in this section.
+
+## Wrapping Modules in Functions
+
+Each module has its own environment.
+As such, we cannot substitute imported code into the places where they are used (i.e., no referential transparency).
+Consider the following contrived example Source program where the entrypoint file is `/a.js`:
+
+* `/a.js`
+  ```js
+  import { increment_and_print } from "./b.js";
+
+  increment_and_print();
+  increment_and_print();
+  increment_and_print();
+  ```
+* `/b.js`
+  ```js
+  let x = 0;
+  export function increment_and_print() {
+    x = x + 1;
+    display(x);
+  }
+  ```
+
+In `/b.js`, the variable `x` is incremented through multiple calls to the `increment_and_print` function.
+As a result, the value of `x` that is `display`ed for each call is different.
+
+To keep track of the state of the variable `x` across multiple calls, we need to maintain an environment for the module corresponding to the file `/b.js`.
+This was achieved by wrapping each module inside a function, which creates a new environment when called.
+
+Note that because of this, when multiple modules import a single module, we only ever call the transformed function once so that only a single environment exists for the module.
+This necessitates the storing of a single copy of the result of calling the transformed function (which contains the module's exported values).
+
+## Controlling Exported Values
+
+For every imported module, we only want the exported values to be available to other modules.
+This is done by having each transformed function returning a structure that contains the module's exported values.
+The structure is a pair where the head element is the default export or `null`, and the tail element is a list of pairs.
+Each pair is a mapping where the head element is the name of the value when exported, while the tail element is the identifier that is being exported.
+
+As an example, the following module:
+```js
+// /b.js
+const square = x => x * x;
+const x = 5;
+const y = 6;
+export default x;
+export { square, y as z };
+```
+
+would be transformed into:
+```js
+function __$b$dot$js__() {
+  const square = x => x * x;
+  const x = 5;
+  const y = 6;
+
+  return pair(x, list(pair("square", square), pair("z", y)));
+}
+```
+
+This has the added benefit of allowing us to rename exported names as can be seen in the example above.
+
+## Controlling Imported Values
+
+While an imported module can have many exported values, it is often the case that we are only interested in a subset of them.
+As such, we do not want all exported values to be available in the environment of the module that is importing another module (as that would cause unnecessary name collisions in the environment).
+
+As such, we want to only declare the imported values in the environment.
+To do so, we make use of an `__access_export__` function to lookup the imported value in the structure containing exported values:
+```js
+// Prelude functions
+function __access_named_export__(named_exports, lookup_name) {
+  if (is_null(named_exports)) {
+    return undefined;
+  } else {
+    const name = head(head(named_exports));
+    const identifier = tail(head(named_exports));
+    if (name === lookup_name) {
+      return identifier;
+    } else {
+      return __access_named_export__(tail(named_exports), lookup_name);
+    }
+  }
+}
+
+function __access_export__(exports, lookup_name) {
+  if (lookup_name === "default") {
+    return head(exports);
+  } else {
+    const named_exports = tail(exports);
+    return __access_named_export__(named_exports, lookup_name);
+  }
+}
+```
+
+The `__access_export__` function (along with its helper functions) are inserted as prelude functions to Source 2+ programs.
+This means that these functions are injected at the start of Source 2+ programs and are available to use.
+
+_Note: Because we want students to have a mental model of imports/exports, these are inserted as prelude functions so that their implementation can be seen when using tools such as the stepper._
+
+As an example, the following module:
+```js
+import { square as sq } from "./b.js";
+
+sq(5);
+```
+
+would be transformed into:
+```js
+const ___$b$dot$js___ = __$b$dot$js__();
+
+const sq = __access_export__(___$b$dot$js___, "square");
+
+sq(5);
+```
+
+As can be seen in the example above, renaming imports is also supported.
