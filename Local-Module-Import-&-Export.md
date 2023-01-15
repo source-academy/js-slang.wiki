@@ -256,3 +256,58 @@ In the interest of having informative error messages, we have modified Kahn's al
 This works by picking an arbitrary node on the cycle (as indicated by having a non-zero in-degree (number of incoming edges)), and then walking through an arbitrary neighbour of the node which also has a non-zero in-degree recursively.
 Once we visit the same node twice, we have completed a cycle and can stop the walk.
 All nodes that we visited in between the first and last time the same node was visited is part of a cycle, which we print in the error message.
+
+# Supported Features
+
+The implementation of local module import & export supports more features than is enabled.
+For instance, only named exports are enabled in Source 2 through 4, even though default exports are implemented.
+
+We control which import/export features are available at the AST node level.
+The types of AST nodes allowed in the various chapters of Source are defined in the `syntaxBlacklist` object.
+
+## Breakdown of Supported Features by AST Nodes
+
+Given that Source is a subset of JavaScript, the syntax for [imports](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import) and [exports](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/export) is the same as JavaScript's. We make use of the [Acorn parser](https://github.com/acornjs/acorn) to parse Source programs into their Abstract Syntax Tree (AST) representation. This particular representation is (mostly) compliant with the [ESTree spec](https://github.com/estree/estree).
+
+As such, we have the following import/export-related AST nodes to work with:
+* `ExportNamedDeclaration` - any named exports.
+  ```js
+  const x = 5;
+  function square(x) {
+    return x * x;
+  }
+  export { x as y, square };
+  ```
+* `ExportDefaultDeclaration` - the default export of a file/module.
+  ```js
+  function cube = x => x * x * x;
+  export default cube;
+  ```
+* `ExportAllDeclaration` - re-exporting/aggregating values exported from other modules.
+  ```js
+  export * from "./b.js";
+  ```
+* `ImportDeclaration` - the parent AST node of all import specifiers.
+* `ImportSpecifier` - any named imports.
+  ```js
+  import { x as y, z } from "./a.js";
+  ```
+* `ImportDefaultSpecifier` - the default import of a file/module.
+  ```js
+  import x from "./a.js";
+  ```
+* `ImportNamespaceSpecifier` - imports all exported values from a module as an object.
+  ```js
+  import * as x from "./a.js";
+  ```
+
+The Source chapters in which they are enabled are:
+* 1 - `ImportDeclaration`, `ImportSpecifier`
+  * Needed for Source module imports.
+* 2 - `ExportNamedDeclaration`
+  * For Source 1 through 4, only named imports/exports is enabled. However, the implementation actually supports all AST nodes if possible so that they can be enabled by changing their values in the `syntaxBlacklist`.
+* Library parser language (100) - `ExportDefaultDeclaration`, `ImportDefaultSpecifier`
+  * Default exports are implemented but not enabled in Source 1 through 4. They can however be used in the library parser language.
+* Infinity (cannot be used at all) - `ExportAllDeclaration`, `ImportNamespaceSpecifier`
+  * `ExportAllDeclaration` will eventually be implemented, but not enabled in Source 1 through 4. Because of that, it is low priority and will be added at a later date.
+  * `ImportNamespaceSpecifier` cannot be supported as Source does not allow dot notation (to access properties on objects).
