@@ -85,3 +85,20 @@ const y = __access_export__(___$b$dot$js___, "b");
 
 x + y;
 ```
+
+**Note however that the transformation is not done as the syntax (code) level, but at the AST level.
+The above example merely serves as a mental model for how imports/exports work.**
+
+## Handling Imports/Exports as a Preprocessing Step
+
+The evaluation of a Source program follows the following high-level steps:
+
+1. First, the entrypoint file is parsed into an AST.
+1. The AST of the entrypoint file is then filtered for import declarations.
+1. For each import declaration corresponding to a local file/module, we parse the corresponding file into its own AST.
+1. Then, we recursively filter its AST for import declarations to determine which other files to parse.
+   While this is done, we build up a directed graph of local module imports.
+1. If our module graph is not acyclic (meaning that there are circular imports), the program evaluation fails.
+   This is because our mental model is sequential and cannot support cyclic imports.
+1. Otherwise, every AST except the one corresponding to the entrypoint file is transformed into a function whose parameters are the results of the transformed functions it imports from, and its return value is a structure containing all of its exported values.
+1. Finally, all of these transformed functions and their invocations are assembled into the final AST.
