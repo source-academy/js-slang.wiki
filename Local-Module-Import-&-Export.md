@@ -227,6 +227,35 @@ sq(5);
 
 As can be seen in the example above, renaming imports is also supported.
 
+# Mapping File Paths to Function Names
+
+We cannot use function expressions (i.e., anonymous functions) because they are banned in Source.
+As such, we need to make use of function declarations.
+This means that when we transform modules into functions, the functions must have a name.
+
+Valid function names in Source are comprised of alphanumeric characters, the underscore (`_`), as well as the dollar sign (`$`).
+The set of valid characters for function names is much smaller than that of file paths.
+In order to prevent name collisions from occurring when we derive the names of functions from the file path of the respective modules, we need to ensure that our derivation of function name from file path is a bijective function.
+This means that for every derived function name, it corresponds to a unique file path.
+
+To do so, we restrict the set of valid characters for file paths to alphanumeric characters and characters which have an encoding defined (currently `/`, `.` and `-`) in `/src/localImports/filePaths.ts`:
+```ts
+/**
+ * Maps characters that are legal in file paths but illegal in
+ * function names to strings which are legal in function names.
+ */
+export const charEncoding: Record<string, string> = {
+  '/': '$',
+  '.': '$dot$',
+  '-': '$dash$'
+}
+```
+
+For example:
+```ts
+transformFilePathToValidFunctionName("/dir/a.js") === "__$dir$a$dot$js__";
+```
+
 # Order of Imports
 
 Given that imported modules can themselves import other modules, it is important that we call the transformed functions in an order such that if A imports B, B must be called before A so that the result of calling B can be passed into the function call of A.
