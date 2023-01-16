@@ -349,7 +349,7 @@ The Source chapters in which they are enabled are:
 * 1 - `ImportDeclaration`, `ImportSpecifier`
   * Needed for Source module imports.
 * 2 - `ExportNamedDeclaration`
-  * For Source 1 through 4, only named imports/exports is enabled. However, the implementation actually supports all AST nodes if possible so that they can be enabled by changing their values in the `syntaxBlacklist`.
+  * For Source 2 through 4, only named imports/exports is enabled. However, the implementation actually supports all AST nodes if possible so that they can be enabled by changing their values in the `syntaxBlacklist`.
 * Library parser language (100) - `ExportDefaultDeclaration`, `ImportDefaultSpecifier`
   * Default exports are implemented but not enabled in Source 1 through 4. They can however be used in the library parser language.
 * Infinity (cannot be used at all) - `ExportAllDeclaration`, `ImportNamespaceSpecifier`
