@@ -49,9 +49,9 @@ Say we have a Source 2+ program consisting of 4 files where `/a.js` is the entry
 
 The resulting AST after transformation will be equivalent to the following Source code:
 ```js
-function __$b$dot$js__(___$c$dot$js___) {
-  const y = __access_export__(___$c$dot$js___, "default");
-  const square = __access_export__(___$c$dot$js___, "square");
+function __$b$$dot$$js__(___$c$$dot$$js___) {
+  const y = __access_export__(___$c$$dot$$js___, "default");
+  const square = __access_export__(___$c$$dot$$js___, "square");
 
   const a = square(y);
   const b = 3;
@@ -59,8 +59,8 @@ function __$b$dot$js__(___$c$dot$js___) {
   return pair(null, list(pair("a", a), pair("b", b)));
 }
 
-function __$c$dot$js__(___$d$dot$js___) {
-  const mysteryFunction = __access_export__(___$d$dot$js___, "mysteryFunction");
+function __$c$$dot$$js__(___$d$$dot$$js___) {
+  const mysteryFunction = __access_export__(___$d$$dot$$js___, "mysteryFunction");
 
   const x = mysteryFunction(5);
   function square(x) {
@@ -70,18 +70,18 @@ function __$c$dot$js__(___$d$dot$js___) {
   return pair(x, list(pair("square", square)));
 }
 
-function __$d$dot$js__() {
+function __$d$$dot$$js__() {
   const addTwo = x => x + 2;
 
   return pair(null, list(pair("mysteryFunction", addTwo)));
 }
 
-const ___$d$dot$js___ = __$d$dot$js__();
-const ___$c$dot$js___ = __$c$dot$js__(___$d$dot$js___);
-const ___$b$dot$js___ = __$b$dot$js__(___$c$dot$js___);
+const ___$d$$dot$$js___ = __$d$$dot$$js__();
+const ___$c$$dot$$js___ = __$c$$dot$$js__(___$d$$dot$$js___);
+const ___$b$$dot$$js___ = __$b$$dot$$js__(___$c$$dot$$js___);
 
-const x = __access_export__(___$b$dot$js___, "a");
-const y = __access_export__(___$b$dot$js___, "b");
+const x = __access_export__(___$b$$dot$$js___, "a");
+const y = __access_export__(___$b$$dot$$js___, "b");
 
 x + y;
 ```
@@ -160,7 +160,7 @@ export { square, y as z };
 
 would be transformed into:
 ```js
-function __$b$dot$js__() {
+function __$b$$dot$$js__() {
   const square = x => x * x;
   const x = 5;
   const y = 6;
@@ -218,9 +218,9 @@ sq(5);
 
 would be transformed into:
 ```js
-const ___$b$dot$js___ = __$b$dot$js__();
+const ___$b$$dot$$js___ = __$b$$dot$$js__();
 
-const sq = __access_export__(___$b$dot$js___, "square");
+const sq = __access_export__(___$b$$dot$$js___, "square");
 
 sq(5);
 ```
@@ -238,22 +238,37 @@ The set of valid characters for function names is much smaller than that of file
 In order to prevent name collisions from occurring when we derive the names of functions from the file path of the respective modules, we need to ensure that our derivation of function name from file path is a bijective function.
 This means that for every derived function name, it corresponds to a unique file path.
 
-To do so, we restrict the set of valid characters for file paths to alphanumeric characters and characters which have an encoding defined (currently `/`, `.` and `-`) in `/src/localImports/filePaths.ts`:
+To do so, we restrict the set of valid characters for file paths to alphanumeric characters and characters which have an encoding defined (currently `_`, `/`, `.` and `-`) in `/src/localImports/filePaths.ts`:
 ```ts
 /**
- * Maps characters that are legal in file paths but illegal in
- * function names to strings which are legal in function names.
+ * Maps non-alphanumeric characters that are legal in file paths
+ * to strings which are legal in function names.
  */
-export const charEncoding: Record<string, string> = {
+export const nonAlphanumericCharEncoding: Record<string, string> = {
+  // While the underscore character is legal in both file paths
+  // and function names, it is the only character to be legal
+  // in both that is not an alphanumeric character. For simplicity,
+  // we handle it the same way as the other non-alphanumeric
+  // characters.
+  _: '_',
   '/': '$',
-  '.': '$dot$',
-  '-': '$dash$'
+  // The following encodings work because we disallow file paths
+  // with consecutive slash characters (//). Note that when using
+  // the 'replace' or 'replaceAll' functions, the dollar sign ($)
+  // takes on a special meaning. As such, to insert a dollar sign,
+  // we need to write '$$'. See
+  // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/replace#specifying_a_string_as_the_replacement
+  // for more information.
+  '.': '$$$$dot$$$$', // '$$dot$$'
+  '-': '$$$$dash$$$$' // '$$dash$$'
 }
 ```
+We also disallow consecutive slash characters (`//`) in file paths.
+This is to ensure that instances of `$$` in function names cannot be created by file paths where the only non-alphanumeric character is `/`.
 
 For example:
 ```ts
-transformFilePathToValidFunctionName("/dir/a.js") === "__$dir$a$dot$js__";
+transformFilePathToValidFunctionName("/dir/a.js") === "__$dir$a$$dot$$js__";
 ```
 
 # Order of Imports
@@ -270,9 +285,9 @@ This topological ordering informs our AST transformer on the order in which the 
 If we look at the example program above, `/a.js` imports from `/b.js` which imports from `/c.js` which in turn imports from `/d.js`.
 Ignoring `/a.js` since it is the entrypoint module and does not need to be transformed into a function, our transformer ends up with the following order of function calls:
 ```js
-const ___$d$dot$js___ = __$d$dot$js__();
-const ___$c$dot$js___ = __$c$dot$js__(___$d$dot$js___);
-const ___$b$dot$js___ = __$b$dot$js__(___$c$dot$js___);
+const ___$d$$dot$$js___ = __$d$$dot$$js__();
+const ___$c$$dot$$js___ = __$c$$dot$$js__(___$d$$dot$$js___);
+const ___$b$$dot$$js___ = __$b$$dot$$js__(___$c$$dot$$js___);
 ```
 
 ## Circular Dependencies
