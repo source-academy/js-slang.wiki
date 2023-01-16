@@ -143,7 +143,7 @@ The entrypoint module does not need to be transformed into a function as its env
 
 ## Controlling Exported Values
 
-For every imported module, we only want the exported values to be available to other modules.
+For every imported module, we want only the exported values to be available to other modules.
 This is done by having each transformed function returning a structure that contains the module's exported values.
 The structure is a pair where the head element is the default export or `null`, and the tail element is a list of pairs.
 Each pair is a mapping where the head element is the name of the value when exported, while the tail element is the identifier that is being exported.
@@ -173,10 +173,10 @@ This has the added benefit of allowing us to rename exported names as can be see
 
 ## Controlling Imported Values
 
-While an imported module can have many exported values, it is often the case that we are only interested in a subset of them.
+While an imported module can have many exported values, it is often the case that we are interested in only a subset of them.
 As such, we do not want all exported values to be available in the environment of the module that is importing another module (as that would cause unnecessary name collisions in the environment).
 
-As such, we want to only declare the imported values in the environment.
+As such, we want to declare only the imported values in the environment.
 To do so, we make use of an `__access_export__` function to lookup the imported value in the structure containing exported values:
 ```js
 // Prelude functions
