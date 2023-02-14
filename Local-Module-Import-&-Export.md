@@ -294,7 +294,7 @@ const ___$b$$dot$$js___ = __$b$$dot$$js__(___$c$$dot$$js___);
 
 A key principle behind why imports/exports are handled as described above is so that students have a mental model of how imports/exports work that can be described in Source code.
 Consequently, this also means that the import & export system for local modules **cannot support circular dependencies**.
-This is because the function calls must be made sequentially, yet a circular dependency implies that at least two of these function rely on the other being called first.
+This is because the function calls must be made sequentially, yet a circular dependency implies that at least two of these functions rely on the other being called first.
 
 In the interest of having informative error messages, we have modified Kahn's algorithm above to also find any cycle in the import graph if it is not acyclic.
 This works by picking an arbitrary node on the cycle (as indicated by having a non-zero in-degree (number of incoming edges)), and then walking through an arbitrary neighbour of the node which also has a non-zero in-degree recursively.
