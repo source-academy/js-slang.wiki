@@ -103,6 +103,14 @@ The evaluation of a Source program follows the following high-level steps:
 1. Otherwise, every AST except the one corresponding to the entrypoint file is transformed into a function whose parameters are the results of the transformed functions it imports from, and its return value is a structure containing all of its exported values.
 1. Finally, all of these transformed functions and their invocations are assembled into the final AST.
 
+## Why Handle Imports/Exports in this Manner?
+
+* By handling imports/exports as a preprocessing step, the output is a valid Source AST which the rest of the components in `js-slang` accept.
+  This means that all existing functionality such as the stepper, environment visualiser, and even robots will continue to work without requiring modification.
+* By handing imports/exports as an AST transformation which has a syntactic equivalent, students are given a mental model of how Source programs that make use of imports/exports are evaluated.
+  They are also able to make use of tools such as the stepper and the environment visualiser to visualise the evaluation of Source programs according to the model.
+  This is in contrast to other programming languages where the details of imports/exports are abstracted away from the programmer.
+
 # AST Transformation
 
 The key ideas behind the AST transformation are discussed in this section.
