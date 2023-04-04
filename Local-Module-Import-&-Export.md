@@ -152,7 +152,7 @@ The entrypoint module does not need to be transformed into a function as its env
 ## Controlling Exported Values
 
 For every imported module, we want only the exported values to be available to other modules.
-This is done by having each transformed function returning a structure that contains the module's exported values.
+This is done by having each transformed function return a structure that contains the module's exported values.
 The structure is a pair where the head element is the default export or `null`, and the tail element is a list of pairs.
 Each pair is a mapping where the head element is the name of the value when exported, while the tail element is the identifier that is being exported.
 
