@@ -184,8 +184,8 @@ This has the added benefit of allowing us to rename exported names as can be see
 While an imported module can have many exported values, it is often the case that we are interested in only a subset of them.
 As such, we do not want all exported values to be available in the environment of the module that is importing another module (as that would cause unnecessary name collisions in the environment).
 
-As such, we want to declare only the imported values in the environment.
-To do so, we make use of an `__access_export__` function to lookup the imported value in the structure containing exported values:
+To do so, we want to declare only the imported values in the environment.
+We make use of an `__access_export__` function to lookup the imported value in the structure containing exported values:
 ```js
 // Prelude functions
 function __access_named_export__(named_exports, lookup_name) {
