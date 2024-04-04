@@ -6,6 +6,7 @@ Documentation:
 * [Validity Checker](Validity-Checker)
 * [Type Inferencer](Type-Inference,-in-TypeScript)
 * [Stepper](Stepper)
+* [CSE Machine (WIP)](CSE Machine)
 * [Transpiler](Transpiler)
 * [SVML Specification](SVML-Specification)
 * [WebAssembly Compiler](WebAssembly-Compiler)
