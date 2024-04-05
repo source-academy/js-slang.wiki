@@ -4,5 +4,12 @@ The CSE machine is an evaluation model for Source languages, based on Chapters 3
 
 The code that implements the CSE machine can be found in [src/cse-machine/interpreter.js](https://github.com/source-academy/js-slang/blob/master/src/cse-machine/interpreter.ts).
 
- 
+# Structure
 
+The CSE machine consists of three key components:
+
+- **Control**: A stack that stores syntax tree nodes to be evaluated and instructions to be executed. 
+
+- **Stash**: A stack of values that is manipulated through instructions.
+
+- **Environment**: A structure containing all bindings in the program, as well as enforcing variable scope.
