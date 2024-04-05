@@ -49,4 +49,4 @@ export interface Environment {
 - `callExpression`: the call expression that resulted in the creation of the environment (applicable only to function environments).
 - `head`: An object that contains the variable/function bindings in the environment.
 - `heap`: A `Set<HeapObject>` that contains the objects that are bound to the environment (i.e. not primitive values). Each `HeapObject` is either an `Array` or a `Closure`.
-- `thisContext`: Unused in the current CSE Machine.
+- `thisContext`: Unused in the current version of the CSE machine.
