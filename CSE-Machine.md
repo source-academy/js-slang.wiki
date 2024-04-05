@@ -12,7 +12,7 @@ The CSE machine consists of three key components:
 
 - **Stash**: A stack of values that is manipulated through instructions.
 
-- **Environment**: A structure containing all bindings in the program, organized in terms of scope.
+- **Environments**: Structures containing variable and function bindings within a given scope.
 
 ### Control
 
@@ -25,3 +25,8 @@ The Control stack is represented by the class `Control`, which is an alias for `
 ### Stash
 
 The Stash is represented by the class `Stash`, which is an alias for `Stack<Value>`. Each `Value` represents some intermediate value generated during evaluation of the program.
+     
+
+### Environment
+
+Each Environment in the machine is represented by the class `Environment`, which has the following 
