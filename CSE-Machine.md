@@ -29,4 +29,24 @@ The Stash is represented by the class `Stash`, which is an alias for `Stack<Valu
 
 ### Environment
 
-Each Environment in the machine is represented by the class `Environment`, which has the following 
+Each Environment in the machine is represented by the class `Environment`, which has the following structure:
+
+```ts
+export interface Environment {
+  readonly id: string
+  name: string
+  tail: Environment | null
+  callExpression?: es.CallExpression
+  head: Frame
+  heap: Heap
+  thisContext?: Value
+}
+```
+
+- `id`: A unique identifier for the environment.
+- `name`: A descriptive name of the environment. For example, program environments would have the name `"programEnvironment"`, while function environments would have the name of the respective function.
+- `tail`: A reference to the *enclosing environment* of the environment. The enclosing environment is used to recursively search for variable bindings.
+- `callExpression`: the call expression that resulted in the creation of the environment (applicable only to function environments).
+- `head`: An object that contains the variable/function bindings in the environment.
+- `heap`: A `Set<HeapObject>` that contains the objects that are bound to this environment (i.e. not primitive values). Each `HeapObject` is either an `Array` or a `Closure`.
+- `thisContext`: Unused in the current CSE Machine.
