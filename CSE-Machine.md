@@ -119,7 +119,7 @@ At each step, the CSE machine takes the `ControlItem` at the top of the stack, a
 ```ts
 export function evaluate(program: es.Program, context: Context, options: IOptions)
 ```
-Evaluates the given program using the CSE machine.
+Given a `program` and a `context` object representing an instance of the CSE machine, evaluates the given program using that instance of the CSE machine.
 
 - `program`: An AST node representing the program to be evaluated.
 - `context`: A `Context` object representing an instance of the CSE machine to be used.
@@ -152,7 +152,7 @@ function runCSEMachine(
 ) 
 ```
 
-Given a `context` object representing an instance of the CSE machine, runs the CSE machine on said context until one of the conditions described in [Behavior] happens.
+Given a `context` object representing an instance of the CSE machine, runs the CSE machine on said `context` until one of the conditions described in [Behavior] happens.
 
 - `context`: A `Context` object representing an instance of the CSE machine to be used.
 - `control`: A reference to `context.runtime.control`.
