@@ -18,7 +18,7 @@ The CSE machine consists of three key components:
 
 The Control stack is represented by the class `Control`, which is an alias for `Stack<ControlItem>`. Each `ControlItem` is either:
 
-- A `Node`: an Abstract Syntax Tree node representing part of the program to be evaluated; or
+- A `Node`: an Abstract Syntax Tree (AST) node representing part of the program to be evaluated; or
 - An `Instr`: an instruction to be executed on the machine.
      
 
@@ -46,7 +46,28 @@ export interface Environment {
 - `id`: A unique identifier for the environment.
 - `name`: A descriptive name of the environment. For example, program environments would have the name `"programEnvironment"`, while function environments would have the name of the respective function.
 - `tail`: A reference to the *enclosing environment* of the environment. The enclosing environment is used to recursively search for variable bindings.
-- `callExpression`: the call expression that resulted in the creation of the environment (applicable only to function environments).
+- `callExpression`: An AST node representing the call expression that resulted in the creation of the environment (applicable only to function environments).
 - `head`: An object that contains the variable/function bindings in the environment.
 - `heap`: A `Set<HeapObject>` that contains the objects that are bound to the environment (i.e. not primitive values). Each `HeapObject` is either an `Array` or a `Closure`.
 - `thisContext`: Unused in the current version of the CSE machine.
+
+# Behavior
+
+The machine is run by calling the function `evaluate`. This function sets up the runtime components of the machine, performs some pre-run validation checks, transforms the program for optimization purposes, and finally, calls `runCSEMachine`.
+
+`runCSEMachine` performs the actual task of running the machine. It calls `generateCSEMachineStateStream`, which is a generator function that returns individual evaluation steps of the machine on-demand. (This is similar to streams in SICP.) It then iterates through the returned generator to run the machine. After evaluation is complete, the function returns the top of the `Stash` as the result of evaluating the given program.
+
+At each step, the CSE machine performs the following operations:
+
+# Functions
+
+### `evaluate`
+
+```ts
+export function evaluate(program: es.Program, context: Context, options: IOptions)
+```
+Evaluates the given program using the CSE machine.
+
+- `program`: An AST node representing the program to be evaluated.
+- `context`: An object representing information regarding the current evaluation. In particular, the CSE machine uses the following components of `context`:
+- `[return]`: The result of evaluating the given program.
