@@ -53,7 +53,7 @@ export interface Frame {
   [name: string]: any
 }
 ```
-- `heap`: A `Set<HeapObject>` that contains the objects that are bound to the environment (i.e. not primitive values). Each `HeapObject` is either an `Array` or a `Closure`.
+- `heap`: Contains a `Set<HeapObject>` that contains the objects that are bound to the environment (i.e. not primitive values). Each `HeapObject` is either an `Array` or a `Closure`.
 - `thisContext`: Unused in the current version of the CSE machine.
 
 # State
@@ -95,7 +95,7 @@ export interface Context<T = any> {
 - `nodes`: An array with at most one element: `nodes[0]` is the most recent node evaluated by the machine.
 - `control`: The `Control` stack, as described above.
 - `stash`: The `Stash`, as described above.
-- `objectCount`: The total amount of objects (arrays/functions) that has been created in the machine.
+- `objectCount`: The total amount of objects (environments/arrays/functions) that has been created in the machine.
 - `envStepsTotal`: The total number of steps that has been performed in the current/last evaluation.
 - `changepointSteps`: An array containing the step indices where the machine had a change in environments (creation of environment, creation/modification of bindings).
 
