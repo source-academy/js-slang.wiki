@@ -133,6 +133,31 @@ Used internally and called in `BlockStatement` and `BlockExpression` substituter
 ### `removeDebuggerStatements(program: es.Program): es.Program`
 Takes in a parsed program and recursively removes all instances of debugger statements. It does so by repeatedly calling the internal helper function **`remove`** to detect and filter out statements of type `DebuggerStatement` in the programme. The operation terminates once all debugger statements are removed, returning the then filtered programme.
 
+# Tips for understanding how Stepper works
+
+## Visualisation
+
+In order to visualize the desired content, `console.log(itemYouWantToSee);` can be added to the code. Then use `Inspect` elements in your browser to see the content. (The content should show up after you click Run in the local source academy.)
+
+Common things you may want to observe are: reduction steps (added in `function getEvaluationSteps`), AST of Program (added in `reduceMain`), markers (for checking if the execution reaches that certain branch)
+
+## Demo for visualisation
+(under construction)
+
+## Examples of crafting a valid program
+1. `ast.blockExpression([reduced as es.Statement,...(otherStatements as es.Statement[])])`
+You need to put the statement array as the argument, hence type casting to es.Statement and es.Statement[] is necessary in this case.
+The result is the joining of those two parts together as a new block expression.
+2. `ast.program([ast.expressionStatement(ast.identifier('undefined'))])`
+`ast.program` function takes in an array of statements as an argument; `ast.expressionStatement` function takes in the actual content of the statement. Hence, this example refers to `"undefined;"` as a program string.
+
+## Extra recommended reading
+1. ES Tree
+2. AST Tree
+
+(These two extra materials are strongly recommended since crafting a valid piece of program requires a deep understanding of them.)
+
+
 # Documentation Authors
 Zhao Jingjing @zhaojj2209
 
@@ -141,3 +166,7 @@ Niklas Forsström @NiklasOPF
 Zachary Chua @Zacchua
 
 Peter Jung @petermonky
+
+Feng Yilong @FYL2003
+
+Hans Delano @hanscau
