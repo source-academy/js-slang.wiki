@@ -142,7 +142,17 @@ In order to visualize the desired content, `console.log(itemYouWantToSee);` can 
 Common things you may want to observe are: reduction steps (added in `function getEvaluationSteps`), AST of Program (added in `reduceMain`), markers (for checking if the execution reaches that certain branch)
 
 ## Demo for visualisation
-(under construction)
+You may want to add `console.log("somecontent")` in the code during debugging to help you better visualize how the stepper runs.
+
+The following figures are some basic examples.
+
+<img width="1342" alt="Screenshot 2024-05-13 at 3 38 25 PM" src="https://github.com/source-academy/js-slang/assets/97390773/1952b69f-448c-41d3-a421-3bdf8e3364a8">
+
+We add the line `console.log("Block statement encountered!")` to see whether the program have block statement.
+
+<img width="1512" alt="Screenshot 2024-05-13 at 3 37 25 PM" src="https://github.com/source-academy/js-slang/assets/97390773/c569c972-80cd-4fcc-8a7d-f676d9fb103c">
+
+We can see that the log message is shown on the right, meaning that this line is executed when running the stepper program. This means the block statement written in source academy is detected by the stepper during reduction.
 
 ## Examples of crafting a valid program
 1. `ast.blockExpression([reduced as es.Statement,...(otherStatements as es.Statement[])])`
