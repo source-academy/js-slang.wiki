@@ -1,3 +1,6 @@
+**Note: the lazy evaluation interpreters and transpilers are discontinued.
+They were meant to support SICP JS 4.2, but the textbook shows how to construct an interpreter, so to run the examples, we can simply use a metacircular evaluator, using the `repl` module.**
+
 There are three major evaluation strategies used by programming languages today:
 
 * **Strict** or **call-by-value** evaluation, where all arguments in a function application are evaluated before the function is applied,
