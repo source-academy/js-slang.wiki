@@ -1,6 +1,8 @@
 # Source Programs on the GPU
 
-**Note: This page is still a work in progress!**
+**Note: This feature is discontinued! It relied on a recursive interpreter that is no longer supported.
+It would be interesting to revive the feature, using the CSE machine instead of a recursive interpreter.
+That would be a fun project for the NUS CP3108 course series.**
 
 This page outlines the current work done to write source programs that can be accelerated using a GPU. The documentation will cover the techniques employed to do GPU acceleration and the language syntax to allow this form of acceleration.
 
